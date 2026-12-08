@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050505">
+<title>FlamesChallenge TV · Prototype P1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f6b52c;--gold2:#ffd166;--gold3:#b9781a;--ink:#050505;--text:#fffaf4;--dim:#b3a594;--line:rgba(255,209,102,.32);--disp:Anton,Impact,"Arial Narrow Bold",sans-serif;--body:"DM Sans",system-ui,-apple-system,sans-serif;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--bar:50px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--text);font-family:var(--body);overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+#tv{position:relative;height:100vh;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;background:var(--ink)}
+.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.95}
+.gold{background:linear-gradient(180deg,#fff3cc 0%,#ffd166 30%,#f6b52c 56%,#b9781a 80%,#ffd98a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(50,25,0,.6))}
+
+/* the network bar */
+#bar{position:absolute;left:0;right:0;top:0;z-index:20;height:calc(var(--bar) + var(--st));padding:var(--st) 10px 0;display:flex;align-items:center;gap:10px;background:linear-gradient(#000,#0b0805);border-bottom:1px solid rgba(255,209,102,.18);touch-action:pan-y}
+#brand{display:flex;align-items:center;gap:7px;flex:none}
+#brand img{width:26px;height:26px}
+#brand b{font:400 15px/1 var(--disp);letter-spacing:.06em}
+#brand b span{color:var(--gold2)}
+#chan{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:36px;border-radius:18px;padding:0 6px}
+#chan .arr{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:17px;flex:none}
+#chan .arr:active{background:rgba(255,209,102,.14)}
+#chanTxt{min-width:0;text-align:center;line-height:1.05}
+#chanTxt small{display:block;font-size:9px;font-weight:800;letter-spacing:.24em;color:var(--dim)}
+#chanTxt b{display:block;font:400 15px/1.05 var(--disp);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#guideBtn{flex:none;height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:3px 7px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.chip.live{background:#c8261b;color:#fff}.chip.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+.chip.soon{background:rgba(255,209,102,.16);color:var(--gold2);border:1px solid rgba(255,209,102,.35)}
+.chip.replay{background:rgba(255,255,255,.1);color:#e8dfd2}
+@keyframes blink{50%{opacity:.25}}
+
+/* the picture */
+#screen{position:absolute;left:0;right:0;bottom:0;top:calc(var(--bar) + var(--st));background:#000}
+#screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050505}
+
+/* up next: the premiere */
+.prem{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px calc(26px + var(--sb))}
+.prem .bg{position:absolute;inset:-4%;background:var(--img) center/cover;animation:drift 22s ease-in-out infinite alternate;filter:saturate(1.05)}
+.prem .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.05) 26%,rgba(0,0,0,.55) 52%,#050505 82%)}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
+.prem>*:not(.bg):not(.shade){position:relative}
+.prem .eye{font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.prem h1{font-size:46px;margin-bottom:4px}
+.prem .when{font-size:14px;color:#e9dfcf;margin-bottom:16px}
+.prem .cd{font:400 68px/1 var(--disp);letter-spacing:.04em;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.prem .cdl{font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+.faces{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.faces::-webkit-scrollbar{display:none}
+.face{flex:0 0 auto;width:74px;text-align:center}
+.face i{display:block;width:74px;height:94px;border-radius:8px;background:var(--img) center/cover #111;box-shadow:0 0 0 1.5px rgba(255,217,138,.75),0 10px 24px rgba(0,0,0,.6)}
+.face b{display:block;margin-top:7px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goldBtn{display:block;width:100%;height:52px;border-radius:26px;background:linear-gradient(180deg,#ffe39a,#f6b52c 55%,#c98a1a);color:#1d1203;font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px rgba(246,181,44,.25)}
+.goldBtn.on{background:transparent;color:var(--gold2);border:1.5px solid var(--gold2);box-shadow:none}
+.linkBtn{display:block;margin:14px auto 0;font-size:13px;font-weight:700;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.fine{font-size:11px;color:var(--dim);text-align:center;margin-top:12px;line-height:1.4}
+
+/* channel change */
+#flip{position:absolute;inset:0;z-index:30;pointer-events:none;display:grid;place-items:center;background:#000;opacity:0}
+#flip.go{animation:flip .9s ease-out}
+#flip div{text-align:center}
+#flip small{display:block;font-size:12px;font-weight:800;letter-spacing:.4em;color:var(--gold2);margin-bottom:8px}
+#flip b{display:block;font:400 54px/1 var(--disp);letter-spacing:.04em}
+#flip:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+@keyframes flip{0%{opacity:1}55%{opacity:1}100%{opacity:0}}
+
+/* the guide */
+#guide{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#guide.open{opacity:1;pointer-events:auto}
+#sheet{max-height:86%;overflow-y:auto;background:linear-gradient(#14100b,#090705);border-top:1px solid rgba(255,209,102,.3);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + var(--sb));transform:translateY(100%);transition:transform .35s cubic-bezier(.3,.8,.2,1)}
+#guide.open #sheet{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:2px auto 12px}
+#sheet h2{font:400 26px/1 var(--disp);letter-spacing:.03em;margin-bottom:3px}
+#sheet .sub{font-size:12px;color:var(--dim);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;height:150px;border-radius:14px;overflow:hidden;text-align:left;background:#111;box-shadow:0 0 0 1px rgba(255,209,102,.18)}
+.tile.cur{box-shadow:0 0 0 2px var(--gold2)}
+.tile .im{position:absolute;inset:0;background:var(--img) center/cover}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.88))}
+.tile .t{position:absolute;z-index:1;left:10px;right:10px;bottom:9px}
+.tile .t small{display:block;font-size:9px;font-weight:800;letter-spacing:.22em;color:var(--gold2);margin-bottom:3px}
+.tile .t b{display:block;font:400 19px/1 var(--disp);letter-spacing:.04em;margin-bottom:5px}
+.tile .st{position:absolute;z-index:1;top:9px;left:9px}
+.lineup{margin-top:18px}
+.lineup h3{font-size:10.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 2px;border-top:1px solid rgba(255,255,255,.07);text-align:left}
+.row time{flex:none;width:66px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.row span{flex:1;font-size:14px}
+.row .chip{flex:none}
+
+/* someone's channel is starting while you watch another */
+#alert{position:absolute;left:10px;right:10px;top:calc(var(--bar) + var(--st) + 8px);z-index:22;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:rgba(20,15,9,.96);border:1px solid rgba(255,209,102,.45);box-shadow:0 14px 34px rgba(0,0,0,.6);transform:translateY(-140%);visibility:hidden;pointer-events:none;transition:transform .4s cubic-bezier(.3,.8,.2,1),visibility 0s .4s}
+#alert.in{transform:none;visibility:visible;pointer-events:auto;transition:transform .4s cubic-bezier(.3,.8,.2,1)}
+#alert p{flex:1;font-size:13px;line-height:1.3}
+#alert p b{color:var(--gold2)}
+#alert button{flex:none;height:34px;padding:0 14px;border-radius:17px;background:var(--gold);color:#1d1203;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+#alert .x{background:none;color:var(--dim);padding:0 6px;font-size:18px}
+#toast{position:absolute;left:50%;bottom:calc(30px + var(--sb));z-index:40;transform:translate(-50%,20px);opacity:0;transition:.3s;background:rgba(20,15,9,.97);border:1px solid rgba(255,209,102,.35);padding:10px 16px;border-radius:20px;font-size:13px;white-space:nowrap}
+#toast.in{opacity:1;transform:translate(-50%,0)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px}
+@media (prefers-reduced-motion: reduce){.prem .bg{animation:none}#flip.go{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div id="tv">
+  <div id="bar">
+    <div id="brand"><img src="tv/media/crowned-f.png" alt=""><b>FC<span>TV</span></b></div>
+    <div id="chan"><button class="arr" id="prev" aria-label="Previous channel">‹</button><div id="chanTxt" aria-live="polite"><small></small><b></b></div><button class="arr" id="next" aria-label="Next channel">›</button></div>
+    <button id="guideBtn" aria-haspopup="dialog">Guide</button>
+  </div>
+  <div id="screen"><div id="load">Tuning in…</div></div>
+  <div id="alert" role="status"><p></p><button id="alertGo">Watch</button><button class="x" id="alertX" aria-label="Dismiss">×</button></div>
+  <div id="guide" role="dialog" aria-modal="true" aria-label="Channel guide"><div id="sheet"><div class="grab"></div><h2 class="gold">Tonight on FlamesChallenge TV</h2><p class="sub" id="guideSub"></p><div class="tiles" id="tiles"></div><div class="lineup"><h3>Championship Night lineup</h3><div id="rows"></div></div><p class="fine">Prototype P1 · sample rehearsal data. These are not real members, Championships or results.</p></div></div>
+  <div id="flip"><div><small></small><b></b></div></div>
+  <div id="toast" role="status"></div>
+</div>
+<script>
+/* FlamesChallenge TV · Prototype P1
+   One network, one channel per category. Championship Nights air back to back on one clock: a channel is up next
+   (countdown, contenders, Remind me), live (join where the broadcast is now, or from the beginning) or a replay.
+   Every channel plays the approved Championship Night ceremony. Everything here is SAMPLE rehearsal data:
+   no member, Championship, vote or result is real, and nothing is read from or written to FlamesChallenge. */
+const Q=new URLSearchParams(location.search);
+const HOST=Q.get('host')==='M'?'M':'F';
+const M='tv/media/';
+const NOW=Date.now();
+const min=60000;
+const WRITING={
+  bus:"The driver knows my stop before I reach for the cord. Eleven months of night shifts will do that.\n\nWe never talk. He nods; I nod. Tonight he leaves the doors open a beat longer, like he can tell it was a hard one.\n\nI step down into the cold and the bus waits until my key finds the lock. Then the headlights swing away, and I am home.",
+  garden:"My grandmother kept a garden nobody else could keep alive. After she died we let it go.\n\nThis spring the tomatoes came back on their own, crooked and stubborn, through the gravel by the shed.\n\nI did not plant them. I water them anyway. Some things you inherit are instructions.",
+  inventory:"One coat with a torn pocket. Two letters I never sent. A key to an apartment on Fourth Street that is somebody else's now.\n\nThe moving box says FRAGILE in my mother's handwriting. Inside: a chipped mug, a library card, a photograph of a girl who thought this city would be easy.\n\nI keep the mug. I keep the girl."
+};
+const sampleNote='Sample rehearsal. Not a real Championship, member or result.';
+/* each channel: its Championship Night, when it airs, and its contenders */
+const CHANNELS=[
+  {num:1,cat:'Photography',airAt:NOW-50*1000,champions:[2,1],img:M+'photo-maya.jpg',finalists:[
+    {name:'Aria K.',short:'Aria',kind:'photo',src:M+'photo-aria.jpg',title:'The Edge of the Sea',won:'Into the Wild'},
+    {name:'Jaxon T.',short:'Jaxon',kind:'photo',src:M+'photo-jaxon.jpg',title:'Neon Rain',won:'Beyond the Horizon'},
+    {name:'Maya R.',short:'Maya',kind:'photo',src:M+'photo-maya.jpg',title:'Morning Calm',won:'Light Chasers'}]},
+  {num:2,cat:'Dance',airAt:NOW+3*min,champions:[1],img:M+'dance-salsa.jpg',finalists:[
+    {name:'Devon K.',short:'Devon',kind:'video',src:M+'dance-hiphop.jpg',media:M+'dance-hiphop.mp4',title:'Court Freestyle',dur:5.1},
+    {name:'Lucía M.',short:'Lucía',kind:'video',src:M+'dance-salsa.jpg',media:M+'dance-salsa.mp4',title:'Spin Cycle',dur:5.1},
+    {name:'Elena V.',short:'Elena',kind:'video',src:M+'dance-ballet.jpg',media:M+'dance-ballet.mp4',title:'Adagio in Morning Light',dur:5.1},
+    {name:'Arjun S.',short:'Arjun',kind:'video',src:M+'dance-bollywood.jpg',media:M+'dance-bollywood.mp4',title:'Backyard Bhangra',dur:5.1}]},
+  {num:3,cat:'Music',airAt:NOW-34*min,champions:[2],img:M+'cover-piano.jpg',finalists:[
+    {name:'Sofia L.',short:'Sofia',kind:'audio',src:M+'cover-piano.jpg',media:M+'music-ballad.mp3',title:'Lanterns',dur:20},
+    {name:'Kai R.',short:'Kai',kind:'audio',src:M+'cover-vocal.jpg',media:M+'music-pop.mp3',title:'Northbound',dur:20},
+    {name:'Hannah W.',short:'Hannah',kind:'audio',src:M+'cover-acoustic.jpg',media:M+'music-acoustic.mp3',title:'Porch Light',dur:20}]},
+  {num:4,cat:'Writing',airAt:NOW-18*min,champions:[0],img:'cn-assets/v1/stage/cn-plate-bokeh.jpg',finalists:[
+    {name:'Noor A.',short:'Noor',kind:'text',title:'Last Bus Home',text:WRITING.bus},
+    {name:'Theo B.',short:'Theo',kind:'text',title:'What the Garden Kept',text:WRITING.garden},
+    {name:'June K.',short:'June',kind:'text',title:'Inventory',text:WRITING.inventory}]}
+];
+/* how long each part of a broadcast runs, so everyone joining live lands at the same moment */
+function partSeconds(e){const k=e.kind;if(k==='video')return 4+Math.min(25,e.dur||8)+3;if(k==='audio')return 4+Math.min(25,e.dur||20)+3.5;if(k==='text'){const w=e.text.split(/\s+/).length;return 4+Math.min(18,Math.max(9,w/3.4))+2;}return 4+6.5+2;}
+CHANNELS.forEach(c=>{c.finalists.forEach((e,i)=>{e.userId='sample-'+c.num+'-'+i;e.self=false;e.following=false;e.avatar=null;e.f={};});
+  c.plan=[7.5,11,13,...c.finalists.map(partSeconds),11,11,19,12,c.champions.length?24:16];c.len=c.plan.reduce((a,b)=>a+b,0);});
+const stateOf=(c,t=Date.now())=>t<c.airAt?'soon':t<c.airAt+c.len*1000?'live':'replay';
+const clock=ms=>new Date(ms).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const pad=n=>String(n).padStart(2,'0');
+const left=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+pad(m):m)+':'+pad(x);};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const chipHTML=(c,t)=>{const s=stateOf(c,t);return s==='live'?'<span class="chip live">Live</span>':s==='soon'?`<span class="chip soon">${left(c.airAt-t)}</span>`:'<span class="chip replay">Replay</span>';};
+const reminders=new Set();
+let cur=0,view=null,DOC=null;
+const insets=()=>{const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top);width:env(safe-area-inset-bottom)';document.body.appendChild(p);const r={st:0,sb:p.offsetWidth||0};p.remove();return r;};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('in');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('in'),2600);}
+async function doc(){if(!DOC)DOC=fetch('tv/ceremony-tv.html').then(r=>r.text());return DOC;}
+
+/* ----- tuning ----- */
+function bar(){const c=CHANNELS[cur],t=Date.now();$('#chanTxt').innerHTML=`<small>CH ${c.num} &nbsp;${chipHTML(c,t)}</small><b>${esc(c.cat)}</b>`;}
+function flip(c){const f=$('#flip');f.querySelector('small').textContent='Channel '+c.num;f.querySelector('b').textContent=c.cat;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+async function tune(i,opts={}){cur=(i+CHANNELS.length)%CHANNELS.length;const c=CHANNELS[cur];if(!opts.quiet)flip(c);closeGuide();bar();
+  const scr=$('#screen');scr.innerHTML='';view={c,state:stateOf(c)};
+  if(view.state==='soon'){scr.appendChild(premiere(c));return;}
+  const html=await doc();if(!view||view.c!==c)return;
+  const st=stateOf(c);view.state=st;
+  const cfg={category:c.cat,month:'December',year:2026,finalists:c.finalists.map(e=>Object.assign({},e)),champions:c.champions,host:HOST,assetBase:'cn-assets/v1/',insets:insets(),clipCap:25,
+    reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
+    tv:{mode:st,channel:'CH '+c.num+' '+c.cat,startedAt:c.airAt,plan:c.plan,note:st==='live'?'Aired on one clock for everyone: joining live puts you where the broadcast is now. '+sampleNote:'Aired tonight at '+clock(c.airAt)+'. '+sampleNote}};
+  const f=document.createElement('iframe');f.title=c.cat+' Championship Night';f.setAttribute('allow','autoplay; fullscreen');
+  f.srcdoc=html.replace('__FC_CN_CONFIG__',()=>JSON.stringify(cfg).replace(/</g,'\\u003c'));scr.appendChild(f);view.frame=f;}
+function premiere(c){const el=document.createElement('div');el.className='prem';const r=reminders.has(c.num);
+  el.innerHTML=`<i class="bg" style="--img:url('cn-assets/v1/stage/cn-stage-wide.jpg')"></i><i class="shade"></i>
+   <div class="eye">Up next · Channel ${c.num}</div><h1 class="disp gold">${esc(c.cat)}<br>Championship Night</h1>
+   <p class="when">Premieres ${clock(c.airAt)} · ${c.finalists.length} contenders · one title</p>
+   <div class="cd gold" data-cd="${c.airAt}">${left(c.airAt-Date.now())}</div><div class="cdl">Until the curtain rises</div>
+   <div class="faces">${c.finalists.map(e=>`<div class="face"><i style="--img:url('${e.src||c.img}')"></i><b>${esc(e.name)}</b></div>`).join('')}</div>
+   <button class="goldBtn${r?' on':''}" data-remind="${c.num}">${r?'✓ Reminder set':'Remind me'}</button>
+   ${(()=>{const l=CHANNELS.find(x=>stateOf(x)==='live');return l?`<button class="linkBtn" data-tune="${CHANNELS.indexOf(l)}">While you wait: ${esc(l.cat)} is live now</button>`:'';})()}
+   <p class="fine">${sampleNote}</p>`;
+  if(c.cat==='Writing')el.querySelectorAll('.face i').forEach(i=>i.style.setProperty('--img',"url('cn-assets/v1/stage/cn-plate-bokeh.jpg')"));
+  return el;}
+
+/* ----- the guide ----- */
+function renderGuide(){const t=Date.now(),order=[...CHANNELS].sort((a,b)=>a.airAt-b.airAt);
+  $('#guideSub').textContent=new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})+' · four Championships, back to back';
+  $('#tiles').innerHTML=CHANNELS.map((c,i)=>`<button class="tile${i===cur?' cur':''}" data-tune="${i}"><i class="im" style="--img:url('${c.img}')"></i><span class="st">${chipHTML(c,t)}</span><span class="t"><small>CH ${c.num}</small><b>${esc(c.cat)}</b><small style="color:#e9dfcf;letter-spacing:.06em;font-weight:600">${stateOf(c,t)==='soon'?'Premieres '+clock(c.airAt):stateOf(c,t)==='live'?'On air now':'Aired '+clock(c.airAt)}</small></span></button>`).join('');
+  $('#rows').innerHTML=order.map(c=>`<button class="row" data-tune="${CHANNELS.indexOf(c)}"><time>${clock(c.airAt)}</time><span>CH ${c.num} · ${esc(c.cat)}</span>${chipHTML(c,t)}</button>`).join('');}
+function openGuide(){renderGuide();$('#guide').classList.add('open');}
+function closeGuide(){$('#guide').classList.remove('open');}
+
+/* ----- events ----- */
+document.addEventListener('click',e=>{const tn=e.target.closest('[data-tune]');if(tn){tune(Number(tn.dataset.tune));return;}
+  const rm=e.target.closest('[data-remind]');if(rm){const n=Number(rm.dataset.remind),c=CHANNELS.find(x=>x.num===n);if(reminders.has(n)){reminders.delete(n);toast('Reminder removed');}else{reminders.add(n);toast('We’ll tell you when '+c.cat+' starts');}rm.classList.toggle('on',reminders.has(n));rm.textContent=reminders.has(n)?'✓ Reminder set':'Remind me';}});
+$('#prev').onclick=()=>tune(cur-1);$('#next').onclick=()=>tune(cur+1);
+$('#guideBtn').onclick=openGuide;
+$('#guide').addEventListener('click',e=>{if(e.target.id==='guide')closeGuide();});
+let sx=null;$('#bar').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+$('#bar').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)tune(cur+(dx<0?1:-1));});
+$('#screen').addEventListener('touchstart',e=>{if(!e.target.closest('.prem'))return;sx=e.touches[0].clientX;},{passive:true});
+$('#screen').addEventListener('touchend',e=>{if(sx==null||!e.target.closest('.prem'))return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60)tune(cur+(dx<0?1:-1));});
+let alertFor=null;$('#alertGo').onclick=()=>{const i=alertFor;$('#alert').classList.remove('in');if(i!=null)tune(i);};$('#alertX').onclick=()=>$('#alert').classList.remove('in');
+/* messages from the ceremony: its guide button opens the guide; follow is local in this prototype */
+window.addEventListener('message',ev=>{const d=ev.data;if(!view||!view.frame||ev.source!==view.frame.contentWindow||!d)return;
+  if(d.fcChampNight==='close')openGuide();
+  else if(d.fcChampNight==='follow'){const e=view.c.finalists.find(x=>x.userId===d.userId);if(e)e.following=d.want!==false;view.frame.contentWindow.postMessage({fcChampNightReply:'follow',userId:d.userId,ok:true,following:!!(e&&e.following)},'*');}});
+
+/* ----- the network clock ----- */
+const seen=new Map(CHANNELS.map(c=>[c.num,stateOf(c)]));
+setInterval(()=>{const t=Date.now();bar();
+  document.querySelectorAll('[data-cd]').forEach(el=>{el.textContent=left(Number(el.dataset.cd)-t);});
+  if($('#guide').classList.contains('open'))renderGuide();
+  CHANNELS.forEach((c,i)=>{const s=stateOf(c,t);if(seen.get(c.num)===s)return;seen.set(c.num,s);
+    if(s==='live'){if(view&&view.c===c&&view.state==='soon'){tune(i,{quiet:true});toast(c.cat+' is live now');}
+      else if(reminders.has(c.num)){alertFor=i;$('#alert p').innerHTML=`<b>${esc(c.cat)}</b> Championship Night is live now on channel ${c.num}`;$('#alert').classList.add('in');setTimeout(()=>$('#alert').classList.remove('in'),9000);}}});},1000);
+tune(Number(Q.get('ch')||1)-1,{quiet:true});
+window.__tv={CHANNELS,tune,stateOf,openGuide,cur:()=>cur,view:()=>view};
+</script>
+</body>
+</html>
