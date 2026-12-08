@@ -100,6 +100,23 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .prem.gone{opacity:0;transition:opacity .7s}
 #screen iframe.waiting{opacity:0}
 #screen iframe{transition:opacity .9s}
+/* P3b: the room is a photograph; the countdown is drawn exactly on its television's screen */
+.prem.photo{padding:0;justify-content:flex-end;background:#050403}
+.prem.photo .tvwrap{position:absolute;left:0;top:0;margin:0;max-width:none;width:auto;z-index:0;background:url('tv/media/tv-room.jpg') 0 0/100% 100% no-repeat}
+.prem.photo .tvscreen{position:absolute;left:9.35%;top:22.55%;width:81.2%;height:24.8%;aspect-ratio:auto;border-radius:0;display:grid;place-items:center}
+.prem.photo .tvscreen .bg{inset:0;filter:brightness(.5) saturate(1.1)}
+.prem.photo .tvc small{font-size:9px;margin-bottom:3px}
+.prem.photo .tvc h2{font:400 21px/1 var(--disp);letter-spacing:.04em;margin-bottom:6px}
+.prem.photo .tvc .cd{font-size:50px}
+.prem.photo .tvscreen.final .cd{font-size:72px}
+.prem.photo .tvc em{font-size:11px;margin-top:5px}
+.prem.photo .tvscreen.final small,.prem.photo .tvscreen.final em{display:none}
+.prem.photo .tvwrap{transition:transform 1.5s cubic-bezier(.55,0,.2,1),translate 1.5s cubic-bezier(.55,0,.2,1)}
+.prem.photo .below{position:relative;z-index:1;padding:46px 18px calc(16px + var(--sb));background:linear-gradient(transparent,rgba(5,4,3,.82) 34%,#050403 70%)}
+.prem.photo .below .faces{justify-content:center;margin-bottom:14px}
+.prem.photo .below .face{width:66px}.prem.photo .below .face i{width:66px;height:82px}
+.prem.photo .below .linkBtn{margin-top:10px}
+.prem.photo .below .fine{margin-top:8px}
 /* channel change */
 #flip{position:absolute;inset:0;z-index:30;pointer-events:none;display:grid;place-items:center;background:#000;opacity:0}
 #flip.go{animation:flip .38s ease-out}
@@ -233,20 +250,22 @@ async function mountFrame(c,st,early){const v=view;if(!v||v.c!==c)return;if(earl
     tv:{autoplay:true,mode:st,channel:'CH '+c.num+' '+c.cat,startedAt:c.airAt,startAt:early?c.airAt:0,plan:c.plan,note:st==='live'?'Aired on one clock for everyone: joining live puts you where the broadcast is now. '+sampleNote:'Aired tonight at '+clock(c.airAt)+'. '+sampleNote}};
   const f=document.createElement('iframe');f.title=c.cat+' Championship Night';f.setAttribute('allow','autoplay; fullscreen');if(early)f.className='waiting';
   f.srcdoc=html.replace('__FC_CN_CONFIG__',()=>JSON.stringify(cfg).replace(/</g,'\\u003c'));const scr=$('#screen');scr.insertBefore(f,scr.firstChild);v.frame=f;}
-function premiere(c){const el=document.createElement('div');el.className='prem room';const r=reminders.has(c.num);
+function premiere(c){const el=document.createElement('div');el.className='prem room photo';const r=reminders.has(c.num);
   const live=CHANNELS.find(x=>stateOf(x)==='live');
-  el.innerHTML=`<div class="eye rest">Up next · Channel ${c.num}</div>
-   <i class="wallglow rest"></i><div class="tvwrap"><div class="tvset"><div class="tvscreen"><i class="bg"></i>
+  el.innerHTML=`<div class="tvwrap"><div class="tvscreen"><i class="bg"></i>
      <div class="tvbug"><img src="tv/media/crowned-f.png" alt="">CH ${c.num} · ${esc(c.cat)}</div>
-     <div class="tvc"><small>Championship Night begins in</small><div class="cd gold" data-cd="${c.airAt}">${left(c.airAt-Date.now())}</div><em>Premieres ${clock(c.airAt)}</em></div>
-   </div><span class="logo">FLAMESCHALLENGE</span><i class="led"></i></div><i class="stand rest"></i><i class="console rest"></i><i class="floor rest"></i></div>
-   <div class="rest"><h1 class="disp gold">${esc(c.cat)} Championship</h1>
-   <p class="when">${c.finalists.length} contenders · one title</p>
+     <div class="tvc"><small>Up next · Championship Night</small><h2 class="gold">${esc(c.cat)} Championship</h2><div class="cd gold" data-cd="${c.airAt}">${left(c.airAt-Date.now())}</div><em>Premieres ${clock(c.airAt)} · ${c.finalists.length} contenders · one title</em></div>
+   </div></div>
+   <div class="below rest">
    <div class="faces">${c.finalists.map(e=>`<div class="face"><i style="--img:url('${e.kind==='text'?'cn-assets/v1/stage/cn-plate-bokeh.jpg':e.src||c.img}')"></i><b>${esc(e.name)}</b></div>`).join('')}</div>
    <button class="goldBtn${r?' on':''}" data-remind="${c.num}">${r?'✓ Reminder set':'Remind me'}</button>
    ${live?`<button class="linkBtn" data-tune="${CHANNELS.indexOf(live)}">While you wait: ${esc(live.cat)} is live now</button>`:''}
    <p class="fine">${sampleNote}</p></div>`;
-  return el;}
+  requestAnimationFrame(()=>fitRoom(el));return el;}
+/* the photograph covers the screen area, held to the top so the television keeps its place */
+function fitRoom(el){const wrap=el.querySelector('.tvwrap');if(!wrap)return;const W=el.clientWidth,H=el.clientHeight,ar=941/1672;let w=W,h=W/ar;if(h<H){h=H;w=H*ar;}
+  wrap.style.width=w+'px';wrap.style.height=h+'px';wrap.style.left=((W-w)/2)+'px';wrap.style.top='0px';}
+window.addEventListener('resize',()=>{const el=document.querySelector('.prem.photo');if(el)fitRoom(el);});
 /* The premiere: a few seconds before it airs, the broadcast loads out of sight behind the television and waits for its
    start time. At zero the camera pushes into the screen until it fills the phone, and the broadcast fades up. */
 function premiereTick(c,t){if(!view||view.c!==c||view.state!=='soon')return;const ms=c.airAt-t,prem=document.querySelector('.prem'),scr=prem&&prem.querySelector('.tvscreen');
@@ -257,8 +276,8 @@ function premiereTick(c,t){if(!view||view.c!==c||view.state!=='soon')return;cons
     const zoom=Math.max(sr.width/tvr.width,sr.height/tvr.height)*1.08;prem.style.setProperty('--zoom',zoom.toFixed(2));const wr=prem.querySelector('.tvwrap').getBoundingClientRect();prem.querySelector('.tvwrap').style.transformOrigin=(tvr.left+tvr.width/2-wr.left)+'px '+(tvr.top+tvr.height/2-wr.top)+'px';
     const cx=(sr.left+sr.width/2)-(tvr.left+tvr.width/2),cy=(sr.top+sr.height/2)-(tvr.top+tvr.height/2);prem.querySelector('.tvwrap').style.translate=cx+'px '+cy+'px';
     prem.querySelector('.cd').textContent='Live';prem.classList.add('launch');
-    setTimeout(()=>{view.state='live';if(view.frame)view.frame.classList.remove('waiting');prem.classList.add('gone');bar();},1050);
-    setTimeout(()=>{prem.remove();},1900);}}
+    setTimeout(()=>{view.state='live';if(view.frame)view.frame.classList.remove('waiting');prem.classList.add('gone');bar();},1300);
+    setTimeout(()=>{prem.remove();},2200);}}
 /* ----- the guide ----- */
 function renderGuide(){const t=Date.now(),order=[...CHANNELS].sort((a,b)=>a.airAt-b.airAt);
   $('#guideSub').textContent=new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})+' · four Championships, back to back';

@@ -8,3 +8,4 @@ Everything here is sample rehearsal material. None of it is a real member, entry
 - `music-*.mp3`: short placeholder pieces synthesized in code for this prototype.
 - Writing pieces: written for this prototype.
 - `ceremony-tv.html`: the approved ceremony (staging v1643/v1645) with playback for video, music and writing and the TV landing (join live, start from the beginning, replay).
+- `tv-room.jpg`: the media room image Paul generated with ChatGPT for the up-next screen (8 Dec 2026).
