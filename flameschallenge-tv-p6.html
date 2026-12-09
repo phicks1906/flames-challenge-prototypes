@@ -1480,6 +1480,14 @@ const CH_ID=(crypto.randomUUID&&crypto.randomUUID())||String(Math.random()).slic
 const BAD=/\b(fuck\w*|shit\w*|bitch\w*|cunt\w*|asshole\w*|dick\w*|bastard\w*|slut\w*|whore\w*|nigg\w*|fag\w*|retard\w*)\b/gi;
 const clean=t=>String(t||'').replace(/[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g,'').replace(/\s+/g,' ').trim().slice(0,200).replace(BAD,m=>m[0]+'•'.repeat(m.length-1));
 let chatName='';try{chatName=localStorage.getItem('fctv-chat-name')||'';}catch(_){}
+/* If this browser is signed in to the staging app (same site), use that member's name. Read-only: the session is only read,
+   never refreshed or changed, and an expired one is ignored. */
+let chatAccount=false;
+(async()=>{try{const s=JSON.parse(localStorage.getItem('sb-pcmobielrhdfzivrwvuu-auth-token')||'null');
+  const tok=s&&s.access_token,uid=s&&s.user&&s.user.id;if(!tok||!uid||!(s.expires_at*1000>Date.now()+30000)||!window.supabase||!window.__SB)return;
+  const sb=window.supabase.createClient(window.__SB.url,window.__SB.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'fctv-readonly'},global:{headers:{Authorization:'Bearer '+tok}}});
+  const r=await sb.from('profiles').select('name').eq('id',uid).maybeSingle();const n=clean(r&&r.data&&r.data.name).slice(0,24);
+  if(n){chatName=n;chatAccount=true;paintChat();}}catch(_){}})();
 const muted=new Set();let unread=0,lastChat=0,menuMsg=null;
 const chatOpen=()=>!$('#chatPanel').hidden;
 function chatLine(m,me){const p=document.createElement('p');if(me)p.className='me';const b=document.createElement('b');b.textContent=m.n;p.append(b,document.createTextNode(m.x));p.dataset.k=m.k;return p;}
@@ -1513,7 +1521,7 @@ function paintChat(){const live=mode()==='live',inBroadcast=watching&&cur&&room.
   $('#chatBtn').hidden=!show;$('#chatTick').hidden=!show||!canShare();
   const btn=$('#chatBtn');if(show){const behind=!canShare();btn.classList.toggle('behind',behind);$('#chatLbl').textContent=behind?'Chat is live · Go live':'Chat';$('#chatUnread').textContent=!behind&&unread?String(Math.min(unread,99)):'';}
   if(chatOpen()){if(!live||!inBroadcast){openChat(false);return;}
-    $('#chatSub').textContent=(canShare()?(watchers>1?watchers+' watching · ':'Live · '):'You’re behind live · go live to chat · ')+'messages disappear when the night ends';
+    $('#chatSub').textContent=(chatName?'You’re '+chatName+' · ':'')+(canShare()?(watchers>1?watchers+' watching · ':'Live · '):'You’re behind live · go live to chat · ')+'messages disappear when the night ends';
     const named=!!chatName;$('#chatName').hidden=named;$('#chatIn').hidden=!named;$('#chatSend').textContent=named?'Send':'Join';}}
 
 /* ----- the network clock ----- */
