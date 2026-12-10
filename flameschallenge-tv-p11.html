@@ -1238,11 +1238,10 @@ const RUN=[
     Score.sting('fanfare');at(.5,()=>pop(5),t);at(1.4,()=>pop(6),t);
     at(2.5,()=>{marq.classList.add('up');marq.classList.remove('in');curtain.classList.add('open');app.dataset.cue='show';shot('trophy',4.2,.05);},t);at(3.2,()=>pop(8),t);at(5,()=>Score.set('bed',.6),t);
     await wait(5.7,t);}},
- {ch:'Ash',async run(t){stageOpen(true);app.dataset.cue='show';cards({k:'none',faceUp:0});setHost('full');Score.set('bed');shot('host',1.6);at(.7,()=>L3('Your host','Ash','Championship Night'),t);at(5.2,()=>L3(),t);await say('CN01',t);L3();await wait(.3,t);}},
+ {ch:'Ash',async run(t){stageOpen(true);app.dataset.cue='show';cards({k:'none',faceUp:0});setHost('full');Score.set('bed');shot('host',1.6);at(.7,()=>L3('Your host','Ash','Championship Night'),t);at(5.2,()=>L3(),t);/* P11d: the category opens the night, then the welcome, which ends on 'Let's meet our contenders' */{const ic=INTRO_CODE[CONFIG.category];if(ic&&hasAsh(ic)){await say(ic,t);if(t!==token)return;}}await say('CN01',t);L3();await wait(.3,t);}},
  {ch:'Tonight',async run(t){stageOpen(true);app.dataset.cue='show';L3();showCap('');setHost('off');shot('floor',2.4);
     /* P11c: Ash ends her welcome with "Let's meet our contenders", so the contenders come straight after it, then the category intro */
-    {const top=TOP()+70;sup(PART.n>1?`Category ${PART.seg+1} of ${PART.n} · ${TITLE} Championship`:`${TITLE} Championship`,"Tonight's contenders");cards({k:'row',top,maxH:Math.max(110,Math.min(H*.4,H-top-150-SB)),faceUp:0});pop(7);}await wait(3.4,t);sup();if(t!==token)return;
-    {const ic=INTRO_CODE[CONFIG.category];if(ic&&hasAsh(ic)){cards({k:'none',faceUp:0});setHost('full');shot('host',1.6);await say(ic,t);if(t!==token)return;L3();showCap('');}}}},
+    {const top=TOP()+70;sup(PART.n>1?`Category ${PART.seg+1} of ${PART.n} · ${TITLE} Championship`:`${TITLE} Championship`,"Tonight's contenders");cards({k:'row',top,maxH:Math.max(110,Math.min(H*.4,H-top-150-SB)),faceUp:0});pop(7);}await wait(3.4,t);sup();}},
  ...F.map((e,i)=>({ch:e.short,async run(t){stageOpen(true);app.dataset.cue='show';L3();cards({k:'none'});setHost('full');Score.set('bed');shot('host',1.2);await say(CONT_CODES(N)[i],t);if(t!==token)return;
     showCap('');app.dataset.cue='hero';setHost('off');shot('floor',1.6,0);{const k=KIND(e);$('#actNote').textContent=k==='text'?'Hold the page to read it full screen':'Hold the photograph to see it full screen';actions(k==='photo'||k==='text');}cards({k:'hero',i,top:TOP()+6,bottom:238,grow:true});showing=(KIND(e)==='photo'||KIND(e)==='text')?i:null;
     L3(roleLine(e),e.name,factLine(e),e);
