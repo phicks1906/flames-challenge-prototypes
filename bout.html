@@ -18,9 +18,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .tag{position:fixed;top:calc(var(--st) + 10px);left:50%;transform:translateX(-50%);z-index:90;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);border:1px dashed rgba(255,255,255,.4);padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.45);pointer-events:none}
 #mute{position:fixed;top:calc(var(--st) + 6px);right:12px;z-index:91;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
 #mute svg{width:17px;height:17px;fill:#fff}
-.btn{display:block;width:100%;padding:17px 20px;border-radius:16px;background:linear-gradient(135deg,var(--ember),var(--flame));color:#fff;font-family:Anton,Impact,sans-serif;font-size:21px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 12px 34px rgba(255,70,30,.42)}
-.btn:active{transform:scale(.98)}
-.btn.sec{background:rgba(255,255,255,.1);box-shadow:none;font-family:'DM Sans';font-weight:700;font-size:15px;letter-spacing:0;text-transform:none;padding:14px}
+.btn{display:block;width:calc(100% - 14px);margin:0 auto;padding:16px 20px 15px;border-radius:5px;background:#f7f2ea;color:#140805;font-family:Anton,Impact,sans-serif;font-size:23px;letter-spacing:.05em;text-transform:uppercase;transform:skewX(-9deg);box-shadow:7px 7px 0 var(--ember);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:skewX(-9deg) translate(4px,4px);box-shadow:3px 3px 0 var(--ember)}
+.btn:disabled{opacity:.6}
+.btn.sec{background:transparent;color:#f7f2ea;border:2px solid rgba(247,242,234,.6);box-shadow:none;font-size:16px;letter-spacing:.08em;padding:11px 14px 10px}
+.btn.sec:active{transform:skewX(-9deg) scale(.97);box-shadow:none;background:rgba(255,255,255,.1)}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
 
 /* ---------- card ---------- */
@@ -157,7 +159,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .stake .cd{font-family:Anton;font-size:34px;color:var(--ember);line-height:1;white-space:nowrap}
 .stake .t{font-size:13.5px;line-height:1.35;color:#eadfd3}
 .stake .t b{color:#fff}
-.rbt{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.rbt{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 .skip{font-size:12px;color:var(--quiet);text-align:center;padding:8px;text-decoration:underline;text-underline-offset:3px}
 #rev .lower{margin-top:14px;opacity:0;transition:.4s}#rev .lower.on{opacity:1}
 #close{font-family:Anton;font-size:30px;text-align:center;color:var(--ember);margin-top:10px;min-height:36px;letter-spacing:.04em;text-transform:uppercase}
@@ -180,9 +182,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #win .earn{font-size:13px;color:#eadfd3;margin-bottom:12px;opacity:0;transition:.5s 2.4s}
 #win.on .earn{opacity:1}
 #win .earn b{color:#fff}
-#win .acts{opacity:0;transition:.5s 3s;display:flex;flex-direction:column;gap:9px}
+#win .acts{opacity:0;transition:.5s 3s;display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
 #win.on .acts{opacity:1}
-.row2{display:flex;gap:9px}.row2 .btn{flex:1}
+.row2{display:flex;gap:12px;padding:0 7px}.row2 .btn{flex:1;width:auto;margin:0}
 #embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 #embers i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffb070;box-shadow:0 0 10px 3px rgba(255,120,40,.8);animation:rise linear forwards}
 @keyframes rise{to{transform:translate(var(--dx),-105vh) scale(.3);opacity:0}}
@@ -192,7 +194,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </style>
 </head>
 <body>
-<div class="tag">Sample · v6</div>
+<div class="tag">Sample · v7</div>
 <button id="mute" aria-label="Sound"></button>
 
 <section class="scr on" id="card"><div class="in">
