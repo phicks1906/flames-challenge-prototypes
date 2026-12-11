@@ -282,6 +282,35 @@ body.flow #x{display:block}
 #prof .stats b{font-family:Anton;font-size:26px;font-weight:400;display:block}
 #prof .stats span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);font-weight:700}
 #prof .bio{font-size:14.5px;line-height:1.4;color:#eadfd3;margin-bottom:18px}
+/* v16 entry sheet */
+#ent{position:fixed;inset:0;z-index:95;background:#0b0807;display:none;flex-direction:column}
+#ent.on{display:flex}
+#ent .md{position:relative;flex:0 0 46%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#ent .md img,#ent .md video{width:100%;height:100%;object-fit:contain}
+#ent .md .tx{margin:60px 18px 14px;max-height:calc(100% - 74px);overflow:auto;background:#f4ede2;color:#1b1511;border-radius:14px;padding:16px;font:17px/1.45 Georgia,serif;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+#ent .bd{flex:1;overflow-y:auto;padding:14px 16px 10px}
+#ent .au{display:flex;align-items:center;gap:10px}
+#ent .au .n{font-family:Anton;font-size:24px;text-transform:uppercase;line-height:1}
+#ent .au .r{font-size:12px;color:var(--quiet);margin-top:2px}
+#ent .cap{font-size:14.5px;color:#eadfd3;margin:10px 0 0;line-height:1.4}
+#ent .acts{display:flex;gap:10px;margin:14px 0 6px}
+#ent .acts button{flex:1;padding:11px 8px;border-radius:12px;background:rgba(255,255,255,.07);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px}
+#ent .acts button.on{background:rgba(255,106,44,.2);color:#fff;box-shadow:inset 0 0 0 1.5px #ff6a2c}
+#ent .cm{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+#ent .cm .b{font-size:14px;line-height:1.35}
+#ent .cm .b b{font-weight:700;margin-right:6px}
+#ent .cm .t{font-size:11.5px;color:var(--quiet);margin-top:3px}
+#ent .cmp{display:flex;gap:8px;padding:10px 12px calc(var(--sb) + 10px);border-top:1px solid rgba(255,255,255,.08);background:#0b0807}
+#ent .cmp input{flex:1;background:rgba(255,255,255,.08);border:0;border-radius:99px;padding:12px 16px;color:#fff;font:15px 'DM Sans';user-select:text;-webkit-user-select:text;outline:none}
+#ent .cmp button{font-weight:700;color:#ff6a2c;padding:0 8px}
+#ent .x2{position:absolute;left:12px;top:calc(var(--st) + 6px);z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);font-size:16px}
+.crd{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(135deg,#2a1a08,#120a06);border:1px solid rgba(255,200,87,.4);margin-bottom:12px;width:100%;text-align:left}
+.crd .ic{font-size:30px}
+.crd b{font-family:Anton;font-size:22px;text-transform:uppercase;font-weight:400;display:block;color:#ffc857}
+.crd span{font-size:13px;color:#eadfd3}
+.hof{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.hof div{flex:0 0 auto;width:78px;text-align:center;font-size:12px;color:#eadfd3}
+.hof div b{display:block;font-family:Anton;font-size:18px;color:#ffc857;font-weight:400}
 /* v14 */
 .hero{position:absolute;inset:0;overflow:hidden}
 .hero .bk{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(30px) brightness(.45) saturate(1.3);transition:opacity 1s}
@@ -406,7 +435,7 @@ img.av{object-fit:cover;background:#2a221c}
     <div class="bt"><div class="whoRow" data-person id="wpr"><span class="avw" id="wav"></span><div><div class="who A" id="wn"></div><div class="rkl" id="wrk"></div></div></div><div class="ln" id="wl"></div>
       <div class="you" id="wy"></div>
       <div class="earn" id="we"></div>
-      <div class="acts"><div class="row2"><button class="btn sec" id="follow"></button><button class="btn sec" id="again">More challenges</button></div><button class="btn" id="beat">Think you can beat it?</button></div>
+      <div class="acts"><div class="row2"><button class="btn sec" id="wEntry">🔥 💬 Entry</button><button class="btn sec" id="follow"></button></div><button class="btn sec" id="again" style="width:calc(100% - 14px)">More challenges</button><button class="btn" id="beat">Think you can beat it?</button></div>
     </div>
   </div>
 </section>
@@ -441,11 +470,12 @@ img.av{object-fit:cover;background:#2a221c}
   <button data-tab="you"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.4V21h16v-1.6c0-3-3.6-5.4-8-5.4z"/></svg>You</button>
 </nav>
 <div id="prof"><div class="in" id="profIn"></div></div>
+<div id="ent"><button class="x2" id="entX">✕</button><div class="md" id="entMd"></div><div class="bd" id="entBd"></div><div class="cmp"><input id="entIn" maxlength="300" placeholder="Add a comment…" autocomplete="off"><button id="entSend">Post</button></div></div>
 <div id="flash"></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const A='bout-assets/';
-let REAL=false,ME=null,db=null;const NOW=new Date(),MONTH=NOW.toLocaleDateString([], {month:'long'});
+let REAL=false,ME=null,db=null,HOF=[];const NOW=new Date(),MONTH=NOW.toLocaleDateString([], {month:'long'});
 let CH=[
  {id:'sunset',title:'Paint the sunset',cat:'Art',closeH:21,closeL:'9:00 PM',state:'vote',voted:null,
   ash:"Two at a time. Tap the one you'd hang on your wall. Your final winner gets your vote.",
@@ -498,8 +528,8 @@ function stakeLine(ch){const m0=raceMap(ch.cat);if(!ch.entries.some(e=>m0.get(e.
 function setAcc(cat){const a=ACC[cat]||ACC.Art;document.body.style.setProperty('--ember',a[0]);document.body.style.setProperty('--flame',a[1])}
 function profile(n){const p=P[n]||{w:0},cat=Object.keys(BASE).find(c=>raceMap(c).has(n))||(cur?cur.cat:'Art'),s=standingOf(n,cat);
   $('#profIn').innerHTML=`<div class="hd">${av(n,84)}<div><div class="nm3">${n}</div><div class="rk3">${rankOf(n).toUpperCase()}</div></div></div><div class="stats"><div><b>${p.w}</b><span>Wins</span></div><div><b>${s.pts}</b><span>Dec points</span></div><div><b>${s.place?ordP(s.place):'–'}</b><span>${cat} race</span></div></div>${p.bio?`<div class="bio">${p.bio}</div>`:'<div style="height:4px"></div>'}<div class="row2" style="padding:0 7px"><button class="btn sec" id="pfFollow">${following[n]?'Following ✓':'Follow '+first(n)}</button><button class="btn sec" id="pfClose">Close</button></div>${REAL?'':'<div class="note" style="margin-top:14px;text-align:center">Sample member. Illustrated portrait.</div>'}`;
-  $('#prof').classList.add('on');$('#pfClose').onclick=()=>$('#prof').classList.remove('on');$('#pfFollow').onclick=function(){following[n]=true;this.textContent='Following ✓'}}
-document.addEventListener('click',e=>{if(e.target.id==='prof'){$('#prof').classList.remove('on');return}const p=e.target.closest('[data-person]');if(p&&p.dataset.person){e.stopPropagation();e.preventDefault();profile(p.dataset.person)}},true);
+  $('#prof').classList.add('on');$('#pfClose').onclick=()=>$('#prof').classList.remove('on');$('#pfFollow').onclick=async function(){const on=!following[n];following[n]=on;this.textContent=on?'Following ✓':'Follow '+first(n);if(REAL&&p.uid&&p.uid!==ME){const r=on?await db.from('follows').insert({follower_id:ME,followee_id:p.uid}):await db.from('follows').delete().eq('follower_id',ME).eq('followee_id',p.uid);if(r.error)toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}}}
+document.addEventListener('click',e=>{const en=e.target.closest('[data-entry]');if(en&&cur){const x=cur.entries.find(z=>z.id===en.dataset.entry);if(x){e.stopPropagation();openEntry(x);return}}if(e.target.id==='prof'){$('#prof').classList.remove('on');return}const p=e.target.closest('[data-person]');if(p&&p.dataset.person){e.stopPropagation();e.preventDefault();profile(p.dataset.person)}},true);
 /* ---- sound ---- */
 const SND={};let muted=false;
 ['strike','rise','roll','tada','tension','final'].forEach(k=>{const a=new Audio('cn-assets/v1/audio/cn-'+k+'.mp3');a.preload='auto';SND[k]=a});
@@ -529,6 +559,25 @@ function loadAsh(){try{ASHA=localStorage.getItem(ashKey())==='male'?'male':'fema
 function applyAsh(root){(root||document).querySelectorAll('img').forEach(i=>{if(!i.hasAttribute('data-keep')&&i.getAttribute('src')&&i.getAttribute('src').includes('ash-stills/')&&i.getAttribute('src')!==ASHIMGS[ASHA])i.setAttribute('src',ASHIMGS[ASHA])})}
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)applyAsh(n)}).observe(document.body,{childList:true,subtree:true});
 function setAsh(a){ASHA=a;try{localStorage.setItem(ashKey(),a)}catch(e){}applyAsh()}
+let ENT=null,LIKES={},CMTS={};
+function relT(t){const m=Math.round((Date.now()-new Date(t))/6e4);if(m<1)return 'now';if(m<60)return m+'m';const h=Math.round(m/60);return h<24?h+'h':Math.round(h/24)+'d'}
+async function openEntry(e){ENT=e;stopAll();const md=$('#entMd');
+  if(e.type==='video'&&e.media){md.innerHTML=`<video playsinline controls autoplay src="${e.media}"></video>`;const v=md.querySelector('video');if(/\.m3u8/i.test(e.media)&&!v.canPlayType('application/vnd.apple.mpegurl'))v.outerHTML=`<img src="${e.img}" alt="">`}
+  else if(e.type==='audio'&&e.media)md.innerHTML=`<img src="${e.img}" alt="" style="opacity:.6"><audio controls autoplay src="${e.media}" style="position:absolute;left:16px;right:16px;bottom:16px;width:calc(100% - 32px)"></audio>`;
+  else if(e.txt)md.innerHTML=`<div class="tx">${String(e.txt).replace(/[<>&]/g,'')}</div>`;else md.innerHTML=`<img src="${e.img||''}" alt="">`;
+  paintEntry();$('#ent').classList.add('on');
+  if(REAL&&!LIKES[e.id]){const [lk,cm]=await Promise.all([q(db.from('entry_likes').select('user_id').eq('entry_id',e.id),'likes'),q(db.from('comments').select('id,user_id,body,created_at,author:profiles!comments_user_id_fkey(id,name,avatar)').eq('target_type','entry').eq('target_id',e.id).order('created_at',{ascending:true}),'comments')]);
+    LIKES[e.id]={n:lk.length,mine:lk.some(l=>l.user_id===ME)};CMTS[e.id]=cm.map(c=>({n:(c.author&&c.author.name)||'Member',b:c.body,t:c.created_at,pr:c.author}));if(ENT===e)paintEntry()}
+  if(!REAL){LIKES[e.id]=LIKES[e.id]||{n:Math.floor(Math.random()*20)+2,mine:false};CMTS[e.id]=CMTS[e.id]||[]}}
+function paintEntry(){const e=ENT,lk=LIKES[e.id],cm=CMTS[e.id];
+  $('#entBd').innerHTML=`<div class="au" data-person="${e.n}">${av(e.n,44)}<div><div class="n">${e.n}</div><div class="r">${cur?cur.title+' · ':''}${rankOf(e.n)}</div></div></div>${e.w&&!e.txt?`<div class="cap">${e.w}</div>`:''}<div class="acts"><button id="entLike" class="${lk&&lk.mine?'on':''}">🔥 ${lk?lk.n:'…'}</button><button id="entCm">💬 ${cm?cm.length:'…'}</button><button id="entShare">Share</button></div>${cm?(cm.length?cm.map(c=>`<div class="cm">${c.pr&&c.pr.name&&!P[c.n]?`<span class="avi" style="width:32px;height:32px;font-size:14px;flex:0 0 auto">${c.n[0]}</span>`:av(c.n,32)}<div><div class="b"><b>${c.n.replace(/[<>&]/g,'')}</b>${String(c.b).replace(/[<>&]/g,'')}</div><div class="t">${relT(c.t)}</div></div></div>`).join(''):'<div class="note" style="padding:10px 0">No comments yet. Say something.</div>'):'<div class="note" style="padding:10px 0">Loading comments…</div>'}`;
+  $('#entLike').onclick=toggleLike;$('#entCm').onclick=()=>$('#entIn').focus();$('#entShare').onclick=shareEntry}
+async function toggleLike(){const e=ENT,lk=LIKES[e.id];if(!lk)return;const on=!lk.mine;lk.mine=on;lk.n+=on?1:-1;paintEntry();if(on)tick(990,.08,.08);
+  if(REAL){const r=on?await db.from('entry_likes').insert({entry_id:e.id,user_id:ME}):await db.from('entry_likes').delete().eq('entry_id',e.id).eq('user_id',ME);if(r.error){lk.mine=!on;lk.n+=on?-1:1;paintEntry();toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}}}
+async function postCmt(){const e=ENT,b=$('#entIn').value.trim();if(!b||!e)return;$('#entIn').value='';const me=(S_ME&&S_ME.name)||'You';(CMTS[e.id]=CMTS[e.id]||[]).push({n:me,b,t:new Date().toISOString(),pr:S_ME});paintEntry();
+  if(REAL){const {error}=await db.from('comments').insert({target_type:'entry',target_id:e.id,user_id:ME,body:b});if(error){CMTS[e.id].pop();paintEntry();toast('Staging did not save the comment ('+(error.message||error.code)+').')}}}
+async function shareEntry(){const url='https://phicks1906.github.io/flames-challenge-staging/?c='+encodeURIComponent((cur&&cur.id)||'');try{if(navigator.share){await navigator.share({title:cur?cur.title:'FlamesChallenge',text:`${ENT.n} in ${cur?cur.title:'a challenge'} on FlamesChallenge`,url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){toast(url)}}
+let S_ME=null;
 /* ---- home ---- */
 function avRow(c){return `<div class="ppl"><div class="avs">${c.entries.map(e=>`<span data-person="${e.n}">${av(e.n,38)}</span>`).join('')}</div><div class="nm2">${c.entries.map(e=>first(e.n)).join(' · ')}</div></div>`}
 const FL='<svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/></svg>';
@@ -564,7 +613,11 @@ function renderCrown(){let h=`<div class="brand">FLAMESCHALLENGE</div><h1 class=
   for(const cat of Object.keys(BASE)){const m=new Map(BASE[cat]);const fresh={};if(!REAL)CH.filter(c=>c.state==='done'&&c.cat===cat).forEach(c=>{const w=ranked(c,'fin')[0];m.set(w.n,(m.get(w.n)||0)+points(c).total);fresh[w.n]=points(c).total});
     const rows=[...m].sort((a,b)=>b[1]-a[1]);const levels=[...new Set(rows.map(r=>r[1]))].slice(0,3);
     h+=`<div class="race"><h3>${cat}</h3>${rows.map(([n,s])=>{const p=levels.indexOf(s)+1;return`<div class="r ${p?'q':''}" data-person="${n}"><span class="p">${p||''}</span>${av(n,30)}<span>${n}${fresh[n]?`<em>+${fresh[n]} TONIGHT</em>`:''}</span><span class="sc">${s}</span></div>`}).join('')}</div>`}
-  $('#crownIn').innerHTML=h}
+  const by={};HOF.forEach(r=>{const pr=r.profile||{};const k=pr.id||r.user_id;if(!k)return;(by[k]=by[k]||{n:pr.name||'Member',a:pr.avatar,c:0}).c++});const top=Object.values(by).sort((a,b)=>b.c-a.c).slice(0,12);
+  const night=`<button class="crd" id="cnOpen"><span class="ic">👑</span><span><b>Championship Night</b><span>The top contenders in every category face off January 5, 8 PM ET. Opens in the staging app.</span></span></button>`;
+  h=h.replace('<div class="note" style="margin-bottom:16px">',night+'<div class="note" style="margin-bottom:16px">');
+  if(top.length)h+=`<div class="secth">Hall of Fame</div><div class="hof">${top.map(t=>`<div>${/^https?:/.test(t.a||'')?`<img src="${t.a}" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #ffc857">`:`<span class="avi" style="width:58px;height:58px;font-size:22px;margin:0 auto;border:2px solid #ffc857">${t.n[0]}</span>`}<b>${t.c}</b>${t.n}</div>`).join('')}</div><div class="note">Championship titles. Ten titles earns Legend.</div>`;
+  $('#crownIn').innerHTML=h;const cn=$('#cnOpen');if(cn)cn.onclick=()=>window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')}
 /* ---- routing ---- */
 function goHome(){clearT();stopAll();cur=null;setAcc('Art');renderHome();show('home')}
 function tab(t){if(t==='home')renderHome();if(t==='you')renderYou();if(t==='crown')renderCrown();show(t)}
@@ -627,8 +680,9 @@ function choose(side){if(busy)return;busy=true;$('#quip').classList.remove('on')
     deal()},last?1100:1900)}
 $('#hT').onclick=e=>{if(e.target.closest('.zm'))return;choose('T')};
 $('#hB').onclick=e=>{if(e.target.closest('.zm'))return;choose('B')};
-$$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);const v=$('#lbv'),tx=$('#lbt'),im=$('#lbi');v.style.display=tx.style.display='none';im.style.display='';if(e.type==='video'||e.type==='audio'){im.style.display=e.type==='audio'?'':'none';v.style.display='block';if(e.type==='audio')v.style.cssText+=';top:auto;height:60px;bottom:140px';v.src=e.media;v.play().catch(()=>{})}else if(e.txt){im.style.display='none';tx.style.display='block';tx.textContent=e.txt}im.src=e.img||'';$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
+$$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);openEntry(e);return;const v=$('#lbv'),tx=$('#lbt'),im=$('#lbi');v.style.display=tx.style.display='none';im.style.display='';if(e.type==='video'||e.type==='audio'){im.style.display=e.type==='audio'?'':'none';v.style.display='block';if(e.type==='audio')v.style.cssText+=';top:auto;height:60px;bottom:140px';v.src=e.media;v.play().catch(()=>{})}else if(e.txt){im.style.display='none';tx.style.display='block';tx.textContent=e.txt}im.src=e.img||'';$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
 $('#quip').onclick=e=>{e.stopPropagation();$('#quip').classList.toggle('mini');clearTimeout(choose.q)};
+$('#entX').onclick=()=>{try{$('#entMd video,#entMd audio').forEach(v=>v.pause())}catch(e){}$$('#entMd video,#entMd audio').forEach(v=>v.pause());$('#ent').classList.remove('on')};$('#entSend').onclick=postCmt;$('#entIn').addEventListener('keydown',e=>{if(e.key==='Enter')postCmt()});
 $('#lbx').onclick=()=>{try{$('#lbv').pause()}catch(e){}$('#lb').classList.remove('on')};
 /* ---- lock ---- */
 function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.img})`;$('#lph').style.animation='none';void $('#lph').offsetWidth;$('#lph').style.animation='';
@@ -643,7 +697,7 @@ $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabl
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
   const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);
-  if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} data-person="${e.n}"><span class="mav">${av(e.n,26)}</span></div><div class="md"><div class="n">${e.n}${e.id===pick?'<em>YOUR VOTE</em>':''}<small>${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
+  if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} data-entry="${e.id}"><span class="mav">${av(e.n,26)}</span></div><div class="md"><div class="n">${e.n}${e.id===pick?'<em>YOUR VOTE</em>':''}<small>${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
   E.forEach(e=>{const r=el.querySelector(`[data-r="${e.id}"]`);r.classList.toggle('me',e.id===pick);r.style.transform=`translateY(${sorted.indexOf(e)*80}px)`;r.querySelector('i').style.width=(vals[e.id]/max*100)+'%';r.querySelector('.v').textContent=vals[e.id]})}
 function callout(v){const me=by(pick),s=[...E].sort((a,b)=>v[b.id]-v[a.id]),pos=s.indexOf(me),lead=s[0],gap=v[lead.id]-v[me.id];
   return 'So far: '+(pos===0?(v[s[0].id]===v[s[1].id]?`${me.n} is tied for the lead.`:`${me.n} leads by ${v[s[0].id]-v[s[1].id]}.`):`${me.n} is ${gap} behind ${lead.n.replace(/\.$/,'')}.`)}
@@ -682,10 +736,10 @@ function winner(quiet){const s=ranked(cur,'fin'),w=(cur.winId&&cur.entries.find(
   $('#wph').style.backgroundImage=`url(${w.img})`;$('#wn').textContent=w.n;$('#wav').innerHTML=av(w.n,72);$('#wpr').dataset.person=w.n;$('#wrk').textContent=(()=>{const st=standingOf(w.n,cur.cat);if(!st.place)return rankOf(w.n).toUpperCase();return rankOf(w.n).toUpperCase()+' · NOW '+ordP(st.place).toUpperCase()+' IN '+MONTH.toUpperCase()+' '+cur.cat.toUpperCase()})();$('#wl').textContent=`${w.w?'“'+w.w+'” · ':''}${w.fin} vote${w.fin===1?'':'s'}${cur.coWin?' · co-winner':(s[1]?' · won by '+(w.fin-s[1].fin):'')}`;
   if(cur.voted){const me=cur.entries.find(e=>e.id===cur.voted),pos=s.indexOf(me);$('#wy').style.display='';$('#wy').innerHTML=pos===0?`<b>Your pick won</b>You backed ${first(w.n)} before the final count.`:`<b>Your pick finished ${ordn(pos)}</b>${me.n} ended ${w.fin-me.fin} vote${w.fin-me.fin===1?'':'s'} short of the win.`}else if(cur.mineId){const me=cur.entries.find(e=>e.id===cur.mineId),pos=s.indexOf(me);$('#wy').style.display='';$('#wy').innerHTML=me===w?`<b>You won</b>Your entry took it with ${me.fin} vote${me.fin===1?'':'s'}.`:`<b>You finished ${ordn(pos)}</b>${w.fin-me.fin} vote${w.fin-me.fin===1?'':'s'} short of the win.`}else $('#wy').style.display='none';
   $('#we').innerHTML=cur.real?(pts.total?`${first(w.n)} earned <b>${pts.total} points</b> toward ${MONTH}'s ${cur.cat} Championship.`:'No Championship points for this one.'):`${first(w.n)} earns <b>${pts.total} points</b> toward ${MONTH}'s ${cur.cat} Championship: beat ${pts.opp} competitor${pts.opp===1?'':'s'}, ${pts.voters} voters.`;
-  $('#follow').textContent=following[w.n]?'Following ✓':'Follow '+first(w.n);$('#follow').onclick=function(){following[w.n]=true;this.textContent='Following ✓';toast(`${first(w.n)}'s next entry will show up first for you. Sample only.`)};
+  $('#follow').textContent=following[w.n]?'Following ✓':'Follow '+first(w.n);$('#follow').onclick=async function(){const on=!following[w.n];following[w.n]=on;this.textContent=on?'Following ✓':'Follow '+first(w.n);const u=(P[w.n]||{}).uid;if(REAL&&u&&u!==ME){const r=on?await db.from('follows').insert({follower_id:ME,followee_id:u}):await db.from('follows').delete().eq('follower_id',ME).eq('followee_id',u);if(r.error)toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}else if(!REAL)toast(`${first(w.n)}'s next entry will show up first for you. Sample only.`)};
   $('#win').classList.add('on');if(!quiet){play('tada');T(()=>play('final',.6),900)}
   const em=$('#embers');if(!quiet)for(let i=0;i<46;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.setProperty('--dx',(Math.random()*120-60)+'px');d.style.animationDuration=(2.5+Math.random()*3.5)+'s';d.style.animationDelay=(Math.random()*2.5)+'s';em.appendChild(d)}}
-$('#again').onclick=goHome;
+$('#again').onclick=goHome;$('#wEntry').onclick=()=>{const s2=ranked(cur,'fin'),w=(cur.winId&&cur.entries.find(e=>e.id===cur.winId))||s2[0];openEntry(w)};
 $('#beat').onclick=()=>toast('This would start a new challenge with you as the first contender. Sample only.');
 /* ---- open for entries ---- */
 function openScr(){show('open');$('#oK').textContent=`${cur.cat} · taking entries · closes ${cur.closeL}`;$('#oT').textContent=cur.title;$('#oR').textContent=cur.rule||'';
@@ -717,6 +771,9 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   for(const k in P)delete P[k];const nameOf={};
   const person=pr=>{const n=(pr&&pr.name)||'Member';nameOf[pr&&pr.id]=n;if(!P[n])P[n]={w:wc[pr&&pr.id]||0,avatar:pr&&/^https?:\/\//.test(pr.avatar||'')?pr.avatar:null,uid:pr&&pr.id,bio:''};return n};
   const seen=seenSet(),now=Date.now(),out=[];
+  const myF=await q(db.from('follows').select('followee_id').eq('follower_id',ME),'follows');const myP=(await q(db.from('profiles').select('id,name,avatar').eq('id',ME).limit(1),'me'))[0];S_ME=myP||null;
+  const fset=new Set(myF.map(f=>f.followee_id));setTimeout(()=>{for(const k in P)if(P[k].uid&&fset.has(P[k].uid))following[k]=true},0);
+  HOF=await q(db.from('hall_of_fame').select('*, profile:profiles!hall_of_fame_user_id_fkey(id,name,avatar)'),'hall of fame');
   for(const c of ch){const round=c.sd_phase==='voting'?(c.sd_round||0):0;
     const es=ents.filter(e=>e.challenge_id===c.id&&e.moderation_status!=='rejected'&&(e.sd_round||0)===round).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
     const cnt={};es.forEach(e=>cnt[e.id]=0);let myVote=null;votes.filter(v=>v.challenge_id===c.id&&(v.sd_round||0)===round).forEach(v=>{if(cnt[v.entry_id]!=null)cnt[v.entry_id]++;if(v.voter_id===ME&&cnt[v.entry_id]!=null)myVote=v.entry_id});
@@ -724,7 +781,7 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
     let phase;if(c.sd_phase==='submitting')continue;else if(c.sd_phase==='voting')phase=now<new Date(c.voting_end)?'voting':'closed';else if(c.submission_deadline&&now<new Date(c.submission_deadline))phase='open';else if(es.length<2)continue;else phase=c.voting_end&&now<new Date(c.voting_end)?'voting':'closed';
     const rr=res.find(r=>r.challenge_id===c.id);if(phase==='closed'&&(!rr||!(Number(rr.winner_count)>0)))continue;
     const mine=es.find(e=>e.user_id===ME);
-    const entries=es.map(e=>{const t=e.media_type==='image'?'photo':e.media_type;return{id:e.id,n:person(e.submitter||{id:e.user_id}),w:t==='text'?'':String(e.caption||'').slice(0,44),txt:t==='text'?String(e.caption||''):null,type:t,media:e.media_url,img:prev(e),now:cnt[e.id],fin:cnt[e.id]}});
+    const entries=es.map(e=>{const t=e.media_type==='image'?'photo':e.media_type;return{id:e.id,uid:e.user_id,n:person(e.submitter||{id:e.user_id}),w:t==='text'?'':String(e.caption||'').slice(0,44),txt:t==='text'?String(e.caption||''):null,type:t,media:e.media_url,img:prev(e),now:cnt[e.id],fin:cnt[e.id]}});
     let state;if(phase==='open')state='open';else if(phase==='voting')state=myVote?'voted':'vote';else state=((myVote||mine)&&!seen.has(c.id)&&now-new Date(c.voting_end)<3*864e5)?'result':'done';
     const end=phase==='open'?c.submission_deadline:c.voting_end;
     out.push({real:true,id:c.id,title:c.title,cat:c.category||'Open',rule:c.rules||'',round,state,voted:myVote,mineId:mine&&mine.id,entered:!!mine,closeAt:new Date(end),closeL:fmtT(end),end:new Date(end),champ:!!c.is_championship,entries,winId:cw[0]&&cw[0].entry_id,coWin:cw.length>1,score:cw.reduce((a,w)=>Math.max(a,Number(w.championship_score||0)),0)})}
@@ -741,8 +798,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').textContent='Not connected · v15';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v15':'Sample · v15';renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').textContent='Not connected · v16';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v16':'Sample · v16';renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
