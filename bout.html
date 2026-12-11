@@ -101,7 +101,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @keyframes hit{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(-12deg)}100%{transform:scale(1)}}
 #hint{position:absolute;left:0;right:0;top:50%;margin-top:46px;z-index:7;text-align:center;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px #000;pointer-events:none;animation:blink 2s infinite}
 #quip{position:absolute;left:14px;right:14px;top:calc(var(--st) + 100px);z-index:8;opacity:0;transform:translateY(-10px);transition:.3s;pointer-events:none}
-#quip.on{opacity:1;transform:none}
+#quip.on{opacity:1;transform:none;pointer-events:auto}
+#quip .lower{transition:all .35s;overflow:hidden}
+#quip.mini .lower{backdrop-filter:none;-webkit-backdrop-filter:none;width:56px;padding:5px;border-radius:99px;border-left-width:1px}
+#quip.mini .lower>div{display:none}
 
 /* ---------- lightbox ---------- */
 #lb{z-index:80;background:#000}
@@ -185,7 +188,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </style>
 </head>
 <body>
-<div class="tag">Sample · v4</div>
+<div class="tag">Sample · v5</div>
 <button id="mute" aria-label="Sound"></button>
 
 <section class="scr on" id="card"><div class="in">
@@ -225,10 +228,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </section>
 
 <section class="scr" id="race"><div class="rin">
-  <div class="eyebrow">Your vote is in</div><h2 class="A" id="raceH">The race right now</h2><div class="sub" id="raceS"></div>
+  <div class="eyebrow">Your vote is in · voting still open</div><h2 class="A" id="raceH">Standings so far</h2><div class="sub" id="raceS"></div>
   <div class="rows" id="rowsA"></div>
-  <div class="stake"><div class="cd" id="cd">--:--</div><div class="t"><b>Result at <span class="closeT">9:00 PM</span>.</b> Ash calls it. You can switch your vote until then.</div></div>
-  <div class="rbt"><button class="btn" id="skip">See the result (sample)</button><button class="btn sec" id="remind">Remind me at 9</button></div>
+  <div class="stake"><div class="cd" id="cd">--:--</div><div class="t"><b>Not final.</b> Voting closes at <span class="closeT">9:00 PM</span>, then Ash calls the result. You can switch your vote until then.</div></div>
+  <div class="rbt"><button class="btn" id="remind">Remind me at 9</button><button class="btn sec" id="skip">Sample: skip ahead to 9:00 PM</button><div style="font-size:11.5px;color:var(--quiet);text-align:center">In the real app the final count plays on its own when voting closes.</div></div>
 </div></section>
 
 <section class="scr" id="rev"><div class="rin">
@@ -242,7 +245,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
     <div class="bt"><div class="who A" id="wn"></div><div class="ln" id="wl"></div>
       <div class="you" id="wy"></div>
       <div class="earn" id="we"></div>
-      <div class="acts"><div class="row2"><button class="btn sec" id="follow">Follow Devon</button><button class="btn sec" id="again">Back to tonight</button></div><button class="btn" id="beat">Think you can beat it?</button></div>
+      <div class="acts"><div class="row2"><button class="btn sec" id="follow">Follow Devon</button><button class="btn sec" id="again">More challenges</button></div><button class="btn" id="beat">Think you can beat it?</button></div>
     </div>
   </div>
 </section>
@@ -289,26 +292,27 @@ function deal(){const pair=round===0?[order[0],order[1]]:round===1?[order[2],ord
   setHalf('#hT',pair[0],'inL');setHalf('#hB',pair[1],'inR');pips();play('rise',.4);$('#hint').style.display='';busy=false}
 function startDuel(){clearT();show('duel');order=[...E].sort(()=>Math.random()-.5);round=0;wins=[];champ=null;
   $('#hT').classList.remove('won');$('#hB').classList.remove('won');deal()}
-const QUIPS=["One through. Now the next pair.","Those are your two winners. Pick between them.",""];
+const QUIPS=["One through. Now the next pair.","Those are your top two. Pick between them.",""];
 function choose(side){if(busy)return;busy=true;$('#quip').classList.remove('on');$('#hint').style.display='none';
   const W=side==='T'?$('#hT'):$('#hB'),L=side==='T'?$('#hB'):$('#hT');
   W.classList.add('won');$('#vs').classList.remove('hit');void $('#vs').offsetWidth;$('#vs').classList.add('hit');play('strike',.8);flash();
   champ=by(W.dataset.id);wins.push(champ);
   T(()=>{L.querySelector('.ph').classList.add(side==='T'?'outR':'outL');L.querySelector('.nm').style.opacity=0},350);
-  $('#quipT').textContent=QUIPS[round];if(QUIPS[round])T(()=>$('#quip').classList.add('on'),450);
+  $('#quipT').textContent=QUIPS[round];if(QUIPS[round]){T(()=>{$('#quip').classList.remove('mini');$('#quip').classList.add('on')},450);clearTimeout(choose.q);choose.q=setTimeout(()=>$('#quip').classList.add('mini'),5500)}
   T(()=>{W.classList.remove('won');round++;
     if(round>=3){pick=champ.id;toLock();return}
     deal()},round===2?1100:1900)}
 $('#hT').onclick=e=>{if(e.target.closest('.zm'))return;choose('T')};
 $('#hB').onclick=e=>{if(e.target.closest('.zm'))return;choose('B')};
 $$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);$('#lbi').src=e.img;$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
+$('#quip').onclick=e=>{e.stopPropagation();$('#quip').classList.toggle('mini');clearTimeout(choose.q)};
 $('#lbx').onclick=()=>$('#lb').classList.remove('on');
 /* ---- lock ---- */
 function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.img})`;$('#lph').style.animation='none';void $('#lph').offsetWidth;$('#lph').style.animation='';
   $('#lby').textContent='“'+e.w+'”';$('#lnm').textContent=e.n;$('#lw').textContent=pick===champ.id?'Came through both of your face-offs.':'Your call. One vote, any contender.';
   $('#alts').innerHTML=E.map(x=>`<button data-alt="${x.id}" class="${x.id===pick?'sel':''}" style="background-image:url(${x.img})"><span>${x.n.split(' ')[0]}</span></button>`).join('');
   $$('[data-alt]').forEach(b=>b.onclick=()=>{pick=b.dataset.alt;tick(660);paintLock()})}
-function toLock(){$('#quip').classList.remove('on');show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
+function toLock(){clearTimeout(choose.q);$('#quip').classList.remove('on');show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
 $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabled=true;locked=true;$('#stamp').classList.add('on');play('strike');flash();T(toRace,1300)};
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
@@ -318,7 +322,7 @@ function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.v
 function toRace(){show('race');$('#rowsA').innerHTML='';const v={};E.forEach(e=>v[e.id]=e.now);rows('#rowsA',v);
   const me=by(pick);$('#raceS').textContent='Counting your vote…';
   T(()=>{v[pick]++;rows('#rowsA',v);tick(1040,.12,.1);const s=[...E].sort((a,b)=>v[b.id]-v[a.id]);const pos=s.indexOf(me),lead=s[0],gap=v[lead.id]-v[me.id];
-    $('#raceS').textContent=pos===0?(v[s[0].id]===v[s[1].id]?`${me.n} is tied for the lead.`:`${me.n} leads by ${v[s[0].id]-v[s[1].id]}.`):`${me.n} is ${gap} behind ${lead.n}.`},900)}
+    $('#raceS').textContent='So far: '+(pos===0?(v[s[0].id]===v[s[1].id]?`${me.n} is tied for the lead.`:`${me.n} leads by ${v[s[0].id]-v[s[1].id]}.`):`${me.n} is ${gap} behind ${lead.n.replace(/\.$/,'')}.`)},900)}
 $('#remind').onclick=()=>toast("In the real app you'd get a nudge just before 9. Sample only.");
 $('#skip').onclick=reveal;
 /* ---- reveal ---- */
