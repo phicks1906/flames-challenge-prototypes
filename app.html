@@ -386,6 +386,24 @@ img.av{object-fit:cover;background:#2a221c}
 .ice{color:#6fd0ff}
 #open .btn{box-shadow:7px 7px 0 #4fc3f7}
 #open .btn.sec{box-shadow:none}
+
+/* v20 enter sheet */
+#entr{position:fixed;inset:0;z-index:96;background:#0b0807;display:none;flex-direction:column;padding:calc(var(--st) + 14px) 18px calc(var(--sb) + 16px);overflow-y:auto}
+#entr.on{display:flex}
+#entr .k{font:700 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
+#entr h2{font-family:Anton;font-weight:400;font-size:34px;text-transform:uppercase;margin:6px 0 6px;line-height:1.02}
+#entr .ru{font-size:14px;color:#d8cfc4;line-height:1.4;margin-bottom:16px}
+#entr textarea,#entr input[type=text]{width:100%;background:#141416;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#f3eee6;padding:14px;font:17px/1.5 Georgia,serif;outline:none;user-select:text;-webkit-user-select:text}
+#entr textarea{min-height:220px;resize:none}
+#entr input[type=text]{font:15px 'DM Sans';margin-top:12px}
+#entr .pk{display:block;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));min-height:260px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+#entr .pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#entr .pk .plus{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--ember);display:grid;place-items:center;font:300 32px/1 'DM Sans';color:var(--ember);margin:0 auto 12px}
+#entr .pk b{font-family:Anton;font-weight:400;font-size:24px;text-transform:uppercase;display:block}
+#entr .pk small{display:block;color:rgba(255,255,255,.55);font-size:12px;margin-top:6px}
+#entr .pk .fn{position:relative;z-index:1;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:10px;font-size:13px}
+#entr .nt{font-size:12px;color:var(--quiet);margin:12px 0 16px;line-height:1.4}
+#entr .er{color:#ff8a7a;font-size:13px;min-height:18px;margin-bottom:8px}
 /* v19 structural pass */
 .tagp{display:inline-block;font:700 10px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.12);color:#eadfd3;margin-bottom:6px}
 .hp .ttl,#oT,#iTtl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -406,6 +424,7 @@ img.av{object-fit:cover;background:#2a221c}
 .lower .l,.ashv .l{color:var(--ember)!important}
 .lower .l::after,.ashv .l>span:first-child::before{content:' · Host';color:rgba(255,255,255,.5);letter-spacing:.1em}
 .ashv{border-radius:999px;padding:6px 18px 6px 6px}
+.gal .g{background-color:#141416}
 .gal .g.you{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 60px color-mix(in srgb,var(--flame) 28%,transparent);cursor:pointer}
 .gal .g.you .plus{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--ember);display:grid;place-items:center;font:300 32px/1 'DM Sans';color:var(--ember);margin:0 auto 14px;box-shadow:0 0 26px color-mix(in srgb,var(--ember) 45%,transparent)}
 .gal .g.you b{font-size:26px!important}
@@ -519,6 +538,7 @@ img.av{object-fit:cover;background:#2a221c}
   <button data-tab="you"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.4-8 5.4V21h16v-1.6c0-3-3.6-5.4-8-5.4z"/></svg>You</button>
 </nav>
 <div id="prof"><div class="in" id="profIn"></div></div>
+<div id="entr"><button class="x2" id="enX" style="position:static;margin-bottom:10px">✕</button><div class="k" id="enK"></div><h2 id="enT"></h2><div class="ru" id="enR"></div><div id="enBody"></div><input type="text" id="enCap" maxlength="140" placeholder="Add a short caption." autocomplete="off"><div class="nt" id="enNote"></div><div class="er" id="enErr"></div><button class="btn" id="enGo">Submit my entry</button></div>
 <div id="ent"><button class="x2" id="entX">✕</button><div class="md" id="entMd"></div><div class="bd" id="entBd"></div><div class="cmp"><input id="entIn" maxlength="300" placeholder="Add a comment…" autocomplete="off"><button id="entSend">Post</button></div></div>
 <div id="flash"></div><div id="toast"></div>
 <script>
@@ -626,10 +646,38 @@ function paintEntry(){const e=ENT,lk=LIKES[e.id],cm=CMTS[e.id];
   $('#entLike').onclick=toggleLike;$('#entCm').onclick=()=>$('#entIn').focus();$('#entShare').onclick=shareEntry}
 async function toggleLike(){const e=ENT,lk=LIKES[e.id];if(!lk)return;const on=!lk.mine;lk.mine=on;lk.n+=on?1:-1;paintEntry();if(on)tick(990,.08,.08);
   if(REAL){const r=on?await db.from('entry_likes').insert({entry_id:e.id,user_id:ME}):await db.from('entry_likes').delete().eq('entry_id',e.id).eq('user_id',ME);if(r.error){lk.mine=!on;lk.n+=on?-1:1;paintEntry();toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}}}
-async function postCmt(){const e=ENT,b=$('#entIn').value.trim();if(!b||!e)return;$('#entIn').value='';const me=(S_ME&&S_ME.name)||'You';(CMTS[e.id]=CMTS[e.id]||[]).push({n:me,b,t:new Date().toISOString(),pr:S_ME});paintEntry();
+async function postCmt(){const e=ENT,b=$('#entIn').value.trim();if(!b||!e)return;$('#entIn').value='';const me=(S_ME&&S_ME.name)||'You';if(REAL&&!await modCheck({text:b.slice(0,1000),contentType:'comment'})){toast('That comment was flagged and could not be posted.');return}(CMTS[e.id]=CMTS[e.id]||[]).push({n:me,b,t:new Date().toISOString(),pr:S_ME});paintEntry();
   if(REAL){const {error}=await db.from('comments').insert({target_type:'entry',target_id:e.id,user_id:ME,body:b});if(error){CMTS[e.id].pop();paintEntry();toast('Staging did not save the comment ('+(error.message||error.code)+').')}}}
 async function shareEntry(){const url='https://phicks1906.github.io/flames-challenge-staging/?c='+encodeURIComponent((cur&&cur.id)||'');try{if(navigator.share){await navigator.share({title:cur?cur.title:'FlamesChallenge',text:`${ENT.n} in ${cur?cur.title:'a challenge'} on FlamesChallenge`,url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){toast(url)}}
 let S_ME=null;
+function slotHint(){const m=cur&&cur.mt;return m==='text'?'Written entry':m==='photo'?'One photo, up to 10 MB':m==='audio'?'One audio file, up to 500 MB':m==='video'?'One video, up to 500 MB · under 2 minutes uploads best':'Video or audio up to 500 MB · photos up to 10 MB'}
+/* ---- enter (real, staging) ---- */
+const FN='https://pcmobielrhdfzivrwvuu.supabase.co/functions/v1/moderate-content';
+async function modCheck(payload){try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({userId:ME},payload))});if(!r.ok)return true;const d=await r.json().catch(()=>({}));return !d.blocked}catch(e){return true}}
+let enFile=null,enBusy=false;
+function openEnter(){const mt=cur.mt;enFile=null;enBusy=false;$('#enK').textContent=`${cur.cat} · enter · closes ${cur.closeL}`;$('#enT').textContent=cur.title;$('#enR').textContent=cur.rule||'';$('#enErr').textContent='';$('#enCap').value='';$('#enGo').textContent='Submit my entry';$('#enGo').disabled=false;
+  if(mt==='text'){$('#enBody').innerHTML='<textarea id="enTxt" maxlength="5000" placeholder="Write your entry here."></textarea>';$('#enCap').style.display='none';$('#enNote').textContent='Your words are the entry. One entry per challenge.'}
+  else{const acc=mt==='audio'?'audio/*,.m4a,.mp3,.wav,.aac':'image/*';$('#enBody').innerHTML=`<label class="pk" id="enPk"><input type="file" id="enF" accept="${acc}" style="display:none"><div id="enPh"><div class="plus">+</div><b>${mt==='audio'?'Choose your audio':'Choose your photo'}</b><small>${mt==='audio'?'Up to 500 MB':'Up to 10 MB'}</small></div></label>`;$('#enCap').style.display='';$('#enNote').textContent='One entry per challenge. It appears in the field as soon as it is saved.';
+    $('#enF').onchange=e=>{const f=e.target.files[0];if(!f)return;const max=(mt==='audio'?500:10)*1024*1024;if(f.size>max){$('#enErr').textContent=mt==='audio'?'Audio too large. Max 500 MB.':'Photo too large. Max 10 MB.';e.target.value='';return}$('#enErr').textContent='';enFile=f;$('#enPh').innerHTML=mt==='audio'?`<div class="fn">🎵 ${String(f.name).replace(/[<>&]/g,'')}</div>`:`<img src="${URL.createObjectURL(f)}" alt=""><div class="fn">Tap to choose a different photo</div>`}}
+  $('#entr').classList.add('on')}
+async function submitEnter(){if(enBusy)return;const mt=cur.mt,ch=cur,btn=$('#enGo'),err=m=>{$('#enErr').textContent=m;btn.disabled=false;btn.textContent='Submit my entry';enBusy=false};
+  const txt=mt==='text'?($('#enTxt').value||'').trim():'',cap=mt==='text'?'':($('#enCap').value||'').trim();
+  if(mt==='text'&&!txt)return err('Write your entry first.');if(mt!=='text'&&!enFile)return err(mt==='audio'?'Choose your audio first.':'Choose your photo first.');
+  enBusy=true;btn.disabled=true;$('#enErr').textContent='';btn.textContent='Checking…';
+  const words=mt==='text'?txt:cap;if(words&&!await modCheck({text:words.slice(0,1000),contentType:'entry'}))return err('That text was flagged and could not be posted. Please review the community guidelines.');
+  let mediaUrl=null,path=null;
+  if(mt!=='text'){btn.textContent='Uploading…';const ext=((enFile.name||'').split('.').pop()||(mt==='audio'?'m4a':'jpg')).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12)||'bin';const nonce=Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');path=`${ME}/${Date.now()}-${nonce}.${ext}`;
+    const up=await db.storage.from('challenge-media').upload(path,enFile,{cacheControl:'3600',upsert:false,contentType:enFile.type||undefined});if(up.error)return err('Upload failed: '+(up.error.message||'try again')+'.');
+    mediaUrl=db.storage.from('challenge-media').getPublicUrl(path).data.publicUrl;
+    if(mt==='photo'){btn.textContent='Checking…';if(!await modCheck({imageUrl:mediaUrl,contentType:'entry'})){try{await db.storage.from('challenge-media').remove([path])}catch(e){}return err('That image was flagged and could not be posted. Please review the community guidelines.')}}}
+  btn.textContent='Submitting…';
+  const row={challenge_id:ch.id,user_id:ME,media_url:mediaUrl,media_type:mt,caption:mt==='text'?txt:(cap||null),poster_url:null,media_hash:null,sd_round:0,moderation_status:'clear'};
+  const {data,error}=await db.from('entries').insert(row).select('id').single();
+  if(error){if(path){try{await db.storage.from('challenge-media').remove([path])}catch(e){}}return err(/duplicate|unique/i.test(error.message||'')?"You already have an entry in this challenge.":'Staging did not save the entry ('+(error.message||error.code)+').')}
+  const me=(S_ME&&S_ME.name)||'You';if(!P[me])P[me]={w:0,avatar:S_ME&&/^https?:/.test(S_ME.avatar||'')?S_ME.avatar:null,uid:ME,bio:'',me:true};
+  const e={id:data.id,uid:ME,n:me,w:cap.slice(0,44),txt:mt==='text'?txt:null,type:mt,media:mediaUrl,img:mt==='photo'?mediaUrl:'',now:0,fin:0};
+  ch.entries.push(e);ch.mineId=e.id;ch.entered=true;enBusy=false;$('#entr').classList.remove('on');play('strike',.8);flash();if(cur===ch){E=ch.entries;openScr()}toast("You're in. Your entry is saved on staging.")}
+$('#enX').onclick=()=>{if(!enBusy)$('#entr').classList.remove('on')};$('#enGo').onclick=submitEnter;
 /* ---- home ---- */
 function avRow(c){return `<div class="ppl"><div class="avs">${c.entries.map(e=>`<span data-person="${e.n}">${av(e.n,38)}</span>`).join('')}</div><div class="nm2">${c.entries.map(e=>first(e.n)).join(' · ')}</div></div>`}
 const FL='<svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/></svg>';
@@ -797,11 +845,11 @@ $('#again').onclick=goHome;$('#wEntry').onclick=()=>{const s2=ranked(cur,'fin'),
 $('#beat').onclick=()=>toast('This would start a new challenge with you as the first contender. Sample only.');
 /* ---- open for entries ---- */
 function openScr(){show('open');$('#oK').textContent=`${cur.cat} · taking entries · closes ${cur.closeL}`;$('#oT').textContent=cur.title;$('#oR').textContent=cur.rule||'';
-  const mineFirst=[...E].sort((a,b)=>(b.id===cur.mineId)-(a.id===cur.mineId));$('#oG').innerHTML=mineFirst.map(e=>`<div class="g" ${th(e.img)} data-entry="${e.id}"><div class="c" style="display:flex;gap:10px;align-items:center">${av(e.n,40)}<div><b>${e.id===cur.mineId?'Your entry':e.n}</b><span>${e.id===cur.mineId?'Tap to see it':rankLine(e.n,cur.cat)}</span></div></div></div>`).join('')+(cur.mineId?'':`<div class="g you" data-slot="1"><div>${cur.entered?'<b>You\'re in</b><span>Sample entry</span>':'<div class="plus">+</div><b>Your shot goes here</b><span>Tap to enter</span><small>Video or audio up to 500 MB · photos up to 10 MB<br>Videos under 2 minutes upload best</small>'}</div></div>`);
+  const mineFirst=[...E].sort((a,b)=>(b.id===cur.mineId)-(a.id===cur.mineId));$('#oG').innerHTML=mineFirst.map(e=>`<div class="g" ${th(e.img)} data-entry="${e.id}">${e.txt?`<div style="position:absolute;inset:14px 14px 76px;overflow:hidden;font:15px/1.45 Georgia,serif;color:#f3eee6;white-space:pre-wrap">${String(e.txt).replace(/[<>&]/g,'').slice(0,300)}</div>`:''}<div class="c" style="display:flex;gap:10px;align-items:center">${av(e.n,40)}<div><b>${e.id===cur.mineId?'Your entry':e.n}</b><span>${e.id===cur.mineId?'Tap to see it':rankLine(e.n,cur.cat)}</span></div></div></div>`).join('')+(cur.mineId?'':`<div class="g you" data-slot="1"><div>${cur.entered?'<b>You\'re in</b><span>Sample entry</span>':'<div class="plus">+</div><b>Your shot goes here</b><span>Tap to enter</span><small>'+slotHint()+'</small>'}</div></div>`);
   const n=E.length+(cur.entered&&!cur.mineId?1:0);$('#oA').textContent=!n?'No one is in yet. Be the first.':cur.entered?(n===1?`You're in, and you're the only one so far. Voting opens ${cur.closeL}.`:`You're in. ${n} entries so far. Voting opens ${cur.closeL}.`):`${n===2?'Two':n} in so far. Think you can beat ${n===1?'it':'these'}?`;
   const g=$('#oG'),kids=g.children.length;$('#oDots').innerHTML=kids>1?Array.from({length:kids},(_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';g.scrollLeft=0;g.onscroll=()=>{const w=g.children[0].offsetWidth+12,i=Math.round(g.scrollLeft/w);$$('#oDots i').forEach((d,j)=>d.classList.toggle('on',j===i))};requestAnimationFrame(()=>fitTitles($('#open')));
   $('#oEnter').textContent=cur.entered?(REAL&&!cur.preview?"You're in":"You're in (sample)"):'Enter this challenge';play('rise',.4)}
-$('#oEnter').onclick=()=>{if(REAL&&!cur.preview){if(cur.entered){toast("You're already in this one. Editing your entry happens in the app for now.");return}window.open('https://phicks1906.github.io/flames-challenge-staging/?c='+encodeURIComponent(cur.id),'_blank');return}if(cur.entered){toast('You already entered this sample challenge.');return}cur.entered=true;play('strike',.8);flash();openScr();toast('In the real app this opens your camera or library. Sample only.')};
+$('#oEnter').onclick=()=>{if(REAL&&!cur.preview){if(cur.entered){toast("You're already in this one. Editing your entry happens in the app for now.");return}if(cur.mt==='video'){toast('Video entries still upload in the app for now. Opening it.');window.open('https://phicks1906.github.io/flames-challenge-staging/?c='+encodeURIComponent(cur.id),'_blank');return}openEnter();return}if(cur.entered){toast('You already entered this sample challenge.');return}cur.entered=true;play('strike',.8);flash();openScr();toast('In the real app this opens your camera or library. Sample only.')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-slot]')&&!cur.entered)$('#oEnter').click()});
 $('#oRemind').onclick=()=>toast("In the real app you'd get a nudge when voting opens. Sample only.");
 document.addEventListener('gesturestart',e=>e.preventDefault());
@@ -840,7 +888,7 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
     const entries=es.map(e=>{const t=e.media_type==='image'?'photo':e.media_type;return{id:e.id,uid:e.user_id,n:person(e.submitter||{id:e.user_id}),w:t==='text'?'':String(e.caption||'').slice(0,44),txt:t==='text'?String(e.caption||''):null,type:t,media:e.media_url,img:prev(e),now:cnt[e.id],fin:cnt[e.id]}});
     let state;if(phase==='open')state='open';else if(phase==='voting')state=myVote?'voted':'vote';else state=((myVote||mine)&&!seen.has(c.id)&&now-new Date(c.voting_end)<3*864e5)?'result':'done';
     const end=phase==='open'?c.submission_deadline:c.voting_end;
-    out.push({real:true,id:c.id,title:cleanT(c.title),tag:tagOf(c.title),cat:c.category||'Open',rule:c.rules||'',round,state,voted:myVote,mineId:mine&&mine.id,entered:!!mine,closeAt:new Date(end),closeL:fmtT(end),end:new Date(end),champ:!!c.is_championship,entries,winId:cw[0]&&cw[0].entry_id,coWin:cw.length>1,score:cw.reduce((a,w)=>Math.max(a,Number(w.championship_score||0)),0)})}
+    out.push({real:true,mt:(c.media_type==='image'?'photo':c.media_type)||'photo',id:c.id,title:cleanT(c.title),tag:tagOf(c.title),cat:c.category||'Open',rule:c.rules||'',round,state,voted:myVote,mineId:mine&&mine.id,entered:!!mine,closeAt:new Date(end),closeL:fmtT(end),end:new Date(end),champ:!!c.is_championship,entries,winId:cw[0]&&cw[0].entry_id,coWin:cw.length>1,score:cw.reduce((a,w)=>Math.max(a,Number(w.championship_score||0)),0)})}
   const done=out.filter(c=>c.state==='done').sort((a,b)=>b.end-a.end).slice(0,8);
   CH=[...out.filter(c=>c.state==='result').sort((a,b)=>b.end-a.end).slice(0,3),...out.filter(c=>c.state==='vote'||c.state==='voted').sort((a,b)=>a.end-b.end),...out.filter(c=>c.state==='open').sort((a,b)=>a.end-b.end),...done];
   // month race
@@ -854,8 +902,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').textContent='Not connected · v19';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v19':'Sample · v19';renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').textContent='Not connected · v20';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v20':'Sample · v20';renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
