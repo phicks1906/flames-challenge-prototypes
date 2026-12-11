@@ -185,26 +185,26 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </style>
 </head>
 <body>
-<div class="tag">Sample bout</div>
+<div class="tag">Sample · v4</div>
 <button id="mute" aria-label="Sound"></button>
 
 <section class="scr on" id="card"><div class="in">
   <div class="brand">FLAMESCHALLENGE</div>
-  <h1 class="A">Tonight's<br>card</h1>
-  <div class="ash"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash · your host</div><div class="t">Three bouts on the card. The main event closes at <span class="closeT">9:00 PM</span>, and it's tight.</div></div></div>
+  <h1 class="A">Live<br>tonight</h1>
+  <div class="ash"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash · your host</div><div class="t">Three challenges are live tonight. The big one closes at <span class="closeT">9:00 PM</span>, and it's close.</div></div></div>
   <div class="poster">
     <div class="slices" id="slices"></div><div class="sh"></div>
     <div class="tp"><span class="live"><i></i>Voting now</span><span>Art · Main event</span></div>
     <div class="bt"><div class="ttl A">Paint the<br>sunset</div><div class="mt"><b>4 contenders</b> · <b>212 votes</b> · leader up by 3 · closes <span class="closeT">9:00 PM</span></div><button class="btn" id="enter">Watch &amp; vote</button></div>
   </div>
-  <div class="up"><h3>Also on the card</h3>
+  <div class="up"><h3>Also live tonight</h3>
     <button class="mini" data-mini><div class="tm">10:30<small>PM RESULT</small></div><div><div class="n">30-second footwork</div><div class="s">Dance · 6 contenders · voting now</div></div></button>
     <button class="mini" data-mini><div class="tm">OPEN<small>TAKING ENTRIES</small></div><div><div class="n">Best homemade pasta</div><div class="s">Cooking · 3 in so far · think you can beat them?</div></div></button>
   </div>
 </div></section>
 
 <section class="scr" id="intro"><div class="bg" id="ibg"></div><div class="c"><div class="cat">ART · MAIN EVENT</div><div class="ttl A">Paint the sunset</div><div class="mt">4 contenders · one winner · you decide</div></div>
-  <div class="ashl"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t">Two at a time. Tap the one you'd hang on your wall. Your final winner gets your vote.</div></div></div></div></section>
+  <div class="ashl"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t">Two at a time. Tap the one you'd hang on your wall. Your final winner gets your vote.</div></div></div><div style="text-align:center;font-size:11px;font-weight:700;letter-spacing:.16em;margin-top:14px;animation:blink 2s infinite">TAP TO START</div></div></section>
 
 <section class="scr" id="duel">
   <div class="hd"><div class="q A">Which is better?</div><div class="r"><span id="rnd">Round 1 of 3</span><div class="pips" id="pips"></div></div></div>
@@ -242,7 +242,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
     <div class="bt"><div class="who A" id="wn"></div><div class="ln" id="wl"></div>
       <div class="you" id="wy"></div>
       <div class="earn" id="we"></div>
-      <div class="acts"><div class="row2"><button class="btn sec" id="follow">Follow Devon</button><button class="btn sec" id="again">Back to the card</button></div><button class="btn" id="beat">Think you can beat it?</button></div>
+      <div class="acts"><div class="row2"><button class="btn sec" id="follow">Follow Devon</button><button class="btn sec" id="again">Back to tonight</button></div><button class="btn" id="beat">Think you can beat it?</button></div>
     </div>
   </div>
 </section>
@@ -279,7 +279,7 @@ $('#slices').innerHTML=E.map(e=>`<div style="background-image:url(${e.img})"></d
 $('#ibg').innerHTML=E.map(e=>`<div style="background-image:url(${e.img})"></div>`).join('');
 $$('[data-mini]').forEach(b=>b.onclick=()=>toast('Only the main event is playable in this sample.'));
 $('#enter').onclick=()=>{intro()};
-function intro(){clearT();show('intro');const el=$('#intro');el.innerHTML=el.innerHTML;T(()=>play('strike',.9),450);T(startDuel,6500);el.onclick=()=>{clearT();startDuel()}}
+function intro(){clearT();show('intro');const el=$('#intro');el.innerHTML=el.innerHTML;T(()=>play('strike',.9),450);el.onclick=()=>{clearT();startDuel()}}
 /* ---- duel ---- */
 let order,champ,round,busy,wins;
 function setHalf(h,e,cls){const el=$(h),ph=el.querySelector('.ph');ph.className='ph '+(cls||'');ph.style.backgroundImage=`url(${e.img})`;el.dataset.id=e.id;el.querySelector('.nm').style.opacity=1;el.querySelector('.nm').innerHTML=`<div class="a">${e.n[0]}</div><div><div class="n">${e.n}</div><div class="w">“${e.w}”</div></div>`;if(cls)requestAnimationFrame(()=>requestAnimationFrame(()=>ph.className='ph'))}
@@ -289,16 +289,16 @@ function deal(){const pair=round===0?[order[0],order[1]]:round===1?[order[2],ord
   setHalf('#hT',pair[0],'inL');setHalf('#hB',pair[1],'inR');pips();play('rise',.4);$('#hint').style.display='';busy=false}
 function startDuel(){clearT();show('duel');order=[...E].sort(()=>Math.random()-.5);round=0;wins=[];champ=null;
   $('#hT').classList.remove('won');$('#hB').classList.remove('won');deal()}
-const QUIPS=["One through. Next pair.","Those are your two. Now pick between them.","That's your pick."];
-function choose(side){if(busy)return;busy=true;$('#hint').style.display='none';
+const QUIPS=["One through. Now the next pair.","Those are your two winners. Pick between them.",""];
+function choose(side){if(busy)return;busy=true;$('#quip').classList.remove('on');$('#hint').style.display='none';
   const W=side==='T'?$('#hT'):$('#hB'),L=side==='T'?$('#hB'):$('#hT');
   W.classList.add('won');$('#vs').classList.remove('hit');void $('#vs').offsetWidth;$('#vs').classList.add('hit');play('strike',.8);flash();
   champ=by(W.dataset.id);wins.push(champ);
   T(()=>{L.querySelector('.ph').classList.add(side==='T'?'outR':'outL');L.querySelector('.nm').style.opacity=0},350);
-  $('#quipT').textContent=QUIPS[round];clearTimeout(choose.q);T(()=>$('#quip').classList.add('on'),450);choose.q=setTimeout(()=>$('#quip').classList.remove('on'),4300);
+  $('#quipT').textContent=QUIPS[round];if(QUIPS[round])T(()=>$('#quip').classList.add('on'),450);
   T(()=>{W.classList.remove('won');round++;
     if(round>=3){pick=champ.id;toLock();return}
-    deal()},1900)}
+    deal()},round===2?1100:1900)}
 $('#hT').onclick=e=>{if(e.target.closest('.zm'))return;choose('T')};
 $('#hB').onclick=e=>{if(e.target.closest('.zm'))return;choose('B')};
 $$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);$('#lbi').src=e.img;$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
@@ -308,7 +308,7 @@ function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.i
   $('#lby').textContent='“'+e.w+'”';$('#lnm').textContent=e.n;$('#lw').textContent=pick===champ.id?'Came through both of your face-offs.':'Your call. One vote, any contender.';
   $('#alts').innerHTML=E.map(x=>`<button data-alt="${x.id}" class="${x.id===pick?'sel':''}" style="background-image:url(${x.img})"><span>${x.n.split(' ')[0]}</span></button>`).join('');
   $$('[data-alt]').forEach(b=>b.onclick=()=>{pick=b.dataset.alt;tick(660);paintLock()})}
-function toLock(){clearTimeout(choose.q);$('#quip').classList.remove('on');show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
+function toLock(){$('#quip').classList.remove('on');show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
 $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabled=true;locked=true;$('#stamp').classList.add('on');play('strike');flash();T(toRace,1300)};
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
@@ -334,7 +334,7 @@ function reveal(){clearT();show('rev');$('#win').classList.remove('on');$('#embe
   T(()=>{play('roll',.7);climb(v,hold,fin,3200,()=>{
     $$('#rowsB .rw').forEach(r=>r.classList.toggle('dim',!top2.includes(r.dataset.r)));
     $('#revT').textContent=`It's down to ${s[0].n.split(' ')[0]} and ${s[1].n.split(' ')[0]}. Last votes coming in.`;$('#close').textContent='Too close to call';$('#close').classList.add('pulse');
-    T(()=>{play('roll',.9);climb(hold,fin,fin,2600,()=>{stop('tension');$('#close').classList.remove('pulse');$('#close').textContent=`${s[0].n} by ${fin[s[0].id]-fin[s[1].id]}`;play('strike');flash();T(()=>winner(s,fin,total),1100)})},3400)})},3200)}
+    T(()=>{play('roll',.9);climb(hold,fin,fin,2600,()=>{stop('tension');$('#close').classList.remove('pulse');$('#close').textContent=`${s[0].n} by ${fin[s[0].id]-fin[s[1].id]}`;play('strike');flash();T(()=>winner(s,fin,total),1100)})},4600)})},3600)}
 function climb(from,to,scale,dur,done){const t0=performance.now();const cur={};let last=0,lastO=0,order=[...E].sort((a,b)=>from[b.id]-from[a.id]);
   (function step(t){const p=Math.min(1,(t-t0)/dur);E.forEach(e=>{const jitter=p<1?Math.sin((t/170)+e.fin)*0.04:0;cur[e.id]=Math.round(from[e.id]+(to[e.id]-from[e.id])*Math.min(1,Math.max(0,p*(1+jitter))))});
     if(t-lastO>650){order=[...E].sort((a,b)=>cur[b.id]-cur[a.id]||order.indexOf(a)-order.indexOf(b));lastO=t}rows('#rowsB',cur,{scale,order});if(t-last>90){tick(700+p*500,.03,.035);last=t}
