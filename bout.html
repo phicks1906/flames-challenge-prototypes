@@ -267,7 +267,7 @@ function stop(k){try{SND[k].pause()}catch(e){}}
 function tick(f=880,d=.05,v=.06){if(muted)return;try{tick.c=tick.c||new (window.AudioContext||window.webkitAudioContext)();const c=tick.c,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
 function muteIcon(){$('#mute').innerHTML=muted?'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>'}
 $('#mute').onclick=()=>{muted=!muted;if(muted)Object.values(SND).forEach(a=>a.pause());muteIcon()};muteIcon();
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4200)}
 function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function flash(){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 /* ---- close time ---- */
@@ -279,7 +279,7 @@ $('#slices').innerHTML=E.map(e=>`<div style="background-image:url(${e.img})"></d
 $('#ibg').innerHTML=E.map(e=>`<div style="background-image:url(${e.img})"></div>`).join('');
 $$('[data-mini]').forEach(b=>b.onclick=()=>toast('Only the main event is playable in this sample.'));
 $('#enter').onclick=()=>{intro()};
-function intro(){clearT();show('intro');const el=$('#intro');el.innerHTML=el.innerHTML;T(()=>play('strike',.9),450);T(startDuel,4200);el.onclick=()=>{clearT();startDuel()}}
+function intro(){clearT();show('intro');const el=$('#intro');el.innerHTML=el.innerHTML;T(()=>play('strike',.9),450);T(startDuel,6500);el.onclick=()=>{clearT();startDuel()}}
 /* ---- duel ---- */
 let order,champ,round,busy,wins;
 function setHalf(h,e,cls){const el=$(h),ph=el.querySelector('.ph');ph.className='ph '+(cls||'');ph.style.backgroundImage=`url(${e.img})`;el.dataset.id=e.id;el.querySelector('.nm').style.opacity=1;el.querySelector('.nm').innerHTML=`<div class="a">${e.n[0]}</div><div><div class="n">${e.n}</div><div class="w">“${e.w}”</div></div>`;if(cls)requestAnimationFrame(()=>requestAnimationFrame(()=>ph.className='ph'))}
@@ -295,10 +295,10 @@ function choose(side){if(busy)return;busy=true;$('#hint').style.display='none';
   W.classList.add('won');$('#vs').classList.remove('hit');void $('#vs').offsetWidth;$('#vs').classList.add('hit');play('strike',.8);flash();
   champ=by(W.dataset.id);wins.push(champ);
   T(()=>{L.querySelector('.ph').classList.add(side==='T'?'outR':'outL');L.querySelector('.nm').style.opacity=0},350);
-  $('#quipT').textContent=QUIPS[round];T(()=>$('#quip').classList.add('on'),450);
-  T(()=>{$('#quip').classList.remove('on');W.classList.remove('won');round++;
+  $('#quipT').textContent=QUIPS[round];clearTimeout(choose.q);T(()=>$('#quip').classList.add('on'),450);choose.q=setTimeout(()=>$('#quip').classList.remove('on'),4300);
+  T(()=>{W.classList.remove('won');round++;
     if(round>=3){pick=champ.id;toLock();return}
-    deal()},1700)}
+    deal()},1900)}
 $('#hT').onclick=e=>{if(e.target.closest('.zm'))return;choose('T')};
 $('#hB').onclick=e=>{if(e.target.closest('.zm'))return;choose('B')};
 $$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);$('#lbi').src=e.img;$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
@@ -308,7 +308,7 @@ function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.i
   $('#lby').textContent='“'+e.w+'”';$('#lnm').textContent=e.n;$('#lw').textContent=pick===champ.id?'Came through both of your face-offs.':'Your call. One vote, any contender.';
   $('#alts').innerHTML=E.map(x=>`<button data-alt="${x.id}" class="${x.id===pick?'sel':''}" style="background-image:url(${x.img})"><span>${x.n.split(' ')[0]}</span></button>`).join('');
   $$('[data-alt]').forEach(b=>b.onclick=()=>{pick=b.dataset.alt;tick(660);paintLock()})}
-function toLock(){show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
+function toLock(){clearTimeout(choose.q);$('#quip').classList.remove('on');show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
 $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabled=true;locked=true;$('#stamp').classList.add('on');play('strike');flash();T(toRace,1300)};
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
@@ -334,7 +334,7 @@ function reveal(){clearT();show('rev');$('#win').classList.remove('on');$('#embe
   T(()=>{play('roll',.7);climb(v,hold,fin,3200,()=>{
     $$('#rowsB .rw').forEach(r=>r.classList.toggle('dim',!top2.includes(r.dataset.r)));
     $('#revT').textContent=`It's down to ${s[0].n.split(' ')[0]} and ${s[1].n.split(' ')[0]}. Last votes coming in.`;$('#close').textContent='Too close to call';$('#close').classList.add('pulse');
-    T(()=>{play('roll',.9);climb(hold,fin,fin,2600,()=>{stop('tension');$('#close').classList.remove('pulse');$('#close').textContent=`${s[0].n} by ${fin[s[0].id]-fin[s[1].id]}`;play('strike');flash();T(()=>winner(s,fin,total),1100)})},1900)})},1600)}
+    T(()=>{play('roll',.9);climb(hold,fin,fin,2600,()=>{stop('tension');$('#close').classList.remove('pulse');$('#close').textContent=`${s[0].n} by ${fin[s[0].id]-fin[s[1].id]}`;play('strike');flash();T(()=>winner(s,fin,total),1100)})},3400)})},3200)}
 function climb(from,to,scale,dur,done){const t0=performance.now();const cur={};let last=0,lastO=0,order=[...E].sort((a,b)=>from[b.id]-from[a.id]);
   (function step(t){const p=Math.min(1,(t-t0)/dur);E.forEach(e=>{const jitter=p<1?Math.sin((t/170)+e.fin)*0.04:0;cur[e.id]=Math.round(from[e.id]+(to[e.id]-from[e.id])*Math.min(1,Math.max(0,p*(1+jitter))))});
     if(t-lastO>650){order=[...E].sort((a,b)=>cur[b.id]-cur[a.id]||order.indexOf(a)-order.indexOf(b));lastO=t}rows('#rowsB',cur,{scale,order});if(t-last>90){tick(700+p*500,.03,.035);last=t}
