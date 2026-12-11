@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .half .pick{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;opacity:0;background:rgba(255,90,30,.28);transition:opacity .15s}
 .half.won .pick{opacity:1}
 .pick span{font-family:Anton;font-size:58px;text-transform:uppercase;transform:rotate(-8deg);border:5px solid #fff;padding:2px 18px;border-radius:10px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
-.half.stay::after{content:'YOUR PICK SO FAR';position:absolute;left:16px;top:16px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.14em;background:var(--ember);padding:4px 8px;border-radius:99px}
+._unused{content:'';position:absolute;left:16px;top:16px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.14em;background:var(--ember);padding:4px 8px;border-radius:99px}
 #hT.stay::after{top:calc(var(--st) + 100px)}
 #hB.stay::after{top:calc(12% + 26px)}
 #vs{position:absolute;left:50%;top:50%;z-index:7;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:#000;border:3px solid var(--ember);display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:30px;box-shadow:0 0 0 6px rgba(0,0,0,.55),0 0 40px rgba(255,106,44,.6);pointer-events:none}
@@ -195,7 +195,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div class="poster">
     <div class="slices" id="slices"></div><div class="sh"></div>
     <div class="tp"><span class="live"><i></i>Voting now</span><span>Art · Main event</span></div>
-    <div class="bt"><div class="ttl A">Paint the<br>sunset</div><div class="mt"><b>4 contenders</b> · <b>212 votes</b> · leader up by 3 · closes <span class="closeT">9:00 PM</span></div><button class="btn" id="enter">Enter the bout</button></div>
+    <div class="bt"><div class="ttl A">Paint the<br>sunset</div><div class="mt"><b>4 contenders</b> · <b>212 votes</b> · leader up by 3 · closes <span class="closeT">9:00 PM</span></div><button class="btn" id="enter">Watch &amp; vote</button></div>
   </div>
   <div class="up"><h3>Also on the card</h3>
     <button class="mini" data-mini><div class="tm">10:30<small>PM RESULT</small></div><div><div class="n">30-second footwork</div><div class="s">Dance · 6 contenders · voting now</div></div></button>
@@ -204,12 +204,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </div></section>
 
 <section class="scr" id="intro"><div class="bg" id="ibg"></div><div class="c"><div class="cat">ART · MAIN EVENT</div><div class="ttl A">Paint the sunset</div><div class="mt">4 contenders · one winner · you decide</div></div>
-  <div class="ashl"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t">Two at a time. Tap the one you'd hang on your wall. Last one standing gets your vote.</div></div></div></div></section>
+  <div class="ashl"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t">Two at a time. Tap the one you'd hang on your wall. Your final winner gets your vote.</div></div></div></div></section>
 
 <section class="scr" id="duel">
   <div class="hd"><div class="q A">Which is better?</div><div class="r"><span id="rnd">Round 1 of 3</span><div class="pips" id="pips"></div></div></div>
-  <div class="half" id="hT"><div class="ph"></div><div class="pick"><span>Mine</span></div><div class="nm"></div><button class="zm" data-zoom="T"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
-  <div class="half" id="hB"><div class="ph"></div><div class="pick"><span>Mine</span></div><div class="nm"></div><button class="zm" data-zoom="B"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
+  <div class="half" id="hT"><div class="ph"></div><div class="pick"><span>Picked</span></div><div class="nm"></div><button class="zm" data-zoom="T"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
+  <div class="half" id="hB"><div class="ph"></div><div class="pick"><span>Picked</span></div><div class="nm"></div><button class="zm" data-zoom="B"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
   <div id="vs">VS</div><div id="hint">Tap your pick</div>
   <div id="quip"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t" id="quipT"></div></div></div></div>
 </section>
@@ -217,7 +217,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <section class="scr" id="lb"><button class="x" id="lbx">✕</button><img id="lbi" alt=""><div class="cap"><div class="A" id="lbn" style="font-size:30px"></div><div id="lbw" style="font-size:13px;color:#eadfd3"></div></div></section>
 
 <section class="scr" id="lock"><div class="ph" id="lph"></div><div class="sh"></div>
-  <div class="tp"><div class="eyebrow">Your champion</div></div>
+  <div class="tp"><div class="eyebrow">Your pick</div></div>
   <div id="stamp">Locked</div>
   <div class="bt"><div class="eyebrow" id="lby"></div><div class="big A" id="lnm"></div><div class="w" id="lw"></div>
     <button class="btn" id="lockBtn">Lock in my vote</button>
@@ -228,7 +228,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div class="eyebrow">Your vote is in</div><h2 class="A" id="raceH">The race right now</h2><div class="sub" id="raceS"></div>
   <div class="rows" id="rowsA"></div>
   <div class="stake"><div class="cd" id="cd">--:--</div><div class="t"><b>Result at <span class="closeT">9:00 PM</span>.</b> Ash calls it. You can switch your vote until then.</div></div>
-  <div class="rbt"><button class="btn" id="remind">Remind me at 9</button><button class="skip" id="skip">Sample only: jump ahead to 9:00 PM</button></div>
+  <div class="rbt"><button class="btn" id="skip">See the result (sample)</button><button class="btn sec" id="remind">Remind me at 9</button></div>
 </div></section>
 
 <section class="scr" id="rev"><div class="rin">
@@ -272,7 +272,7 @@ function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function flash(){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 /* ---- close time ---- */
 function closeAt(){const d=new Date();d.setHours(21,0,0,0);if(d-Date.now()<20*60e3)d.setDate(d.getDate()+1);return d}
-function cdTick(){const ms=closeAt()-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);$('#cd').textContent=(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s).padStart(2,'0')}
+function cdTick(){const ms=closeAt()-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);$('#cd').textContent=h?h+'h '+String(m).padStart(2,'0')+'m':m+':'+String(s).padStart(2,'0')}
 setInterval(cdTick,1000);cdTick();
 /* ---- card ---- */
 $('#slices').innerHTML=E.map(e=>`<div style="background-image:url(${e.img})"></div>`).join('');
@@ -281,30 +281,31 @@ $$('[data-mini]').forEach(b=>b.onclick=()=>toast('Only the main event is playabl
 $('#enter').onclick=()=>{intro()};
 function intro(){clearT();show('intro');const el=$('#intro');el.innerHTML=el.innerHTML;T(()=>play('strike',.9),450);T(startDuel,4200);el.onclick=()=>{clearT();startDuel()}}
 /* ---- duel ---- */
-let order,champ,chal,round,busy;
-function setHalf(h,e,cls){const el=$(h),ph=el.querySelector('.ph');ph.className='ph '+(cls||'');ph.style.backgroundImage=`url(${e.img})`;el.dataset.id=e.id;el.querySelector('.nm').innerHTML=`<div class="a">${e.n[0]}</div><div><div class="n">${e.n}</div><div class="w">“${e.w}”</div></div>`;if(cls)requestAnimationFrame(()=>requestAnimationFrame(()=>ph.className='ph'))}
-function pips(){$('#pips').innerHTML=[0,1,2].map(i=>`<i class="${i<round?'on':''}"></i>`).join('');$('#rnd').textContent=`Round ${Math.min(round+1,3)} of 3`}
-function startDuel(){clearT();show('duel');order=[...E].sort(()=>Math.random()-.5);round=0;busy=false;champ=null;
-  $('#hT').classList.remove('stay','won');$('#hB').classList.remove('stay','won');
-  setHalf('#hT',order[0],'inL');setHalf('#hB',order[1],'inR');pips();play('rise',.5);$('#hint').style.display=''}
-const QUIPS=["Bold. Let's see if it survives the next one.","Still standing. One more challenger.","That's your champion."];
+let order,champ,round,busy,wins;
+function setHalf(h,e,cls){const el=$(h),ph=el.querySelector('.ph');ph.className='ph '+(cls||'');ph.style.backgroundImage=`url(${e.img})`;el.dataset.id=e.id;el.querySelector('.nm').style.opacity=1;el.querySelector('.nm').innerHTML=`<div class="a">${e.n[0]}</div><div><div class="n">${e.n}</div><div class="w">“${e.w}”</div></div>`;if(cls)requestAnimationFrame(()=>requestAnimationFrame(()=>ph.className='ph'))}
+const STAGE=['First pair','Second pair','Your final'];
+function pips(){$('#pips').innerHTML=[0,1,2].map(i=>`<i class="${i<round?'on':''}"></i>`).join('');$('#rnd').textContent=STAGE[Math.min(round,2)]}
+function deal(){const pair=round===0?[order[0],order[1]]:round===1?[order[2],order[3]]:(Math.random()<.5?[wins[0],wins[1]]:[wins[1],wins[0]]);
+  setHalf('#hT',pair[0],'inL');setHalf('#hB',pair[1],'inR');pips();play('rise',.4);$('#hint').style.display='';busy=false}
+function startDuel(){clearT();show('duel');order=[...E].sort(()=>Math.random()-.5);round=0;wins=[];champ=null;
+  $('#hT').classList.remove('won');$('#hB').classList.remove('won');deal()}
+const QUIPS=["One through. Next pair.","Those are your two. Now pick between them.","That's your pick."];
 function choose(side){if(busy)return;busy=true;$('#hint').style.display='none';
   const W=side==='T'?$('#hT'):$('#hB'),L=side==='T'?$('#hB'):$('#hT');
   W.classList.add('won');$('#vs').classList.remove('hit');void $('#vs').offsetWidth;$('#vs').classList.add('hit');play('strike',.8);flash();
-  champ=by(W.dataset.id);round++;pips();
+  champ=by(W.dataset.id);wins.push(champ);
   T(()=>{L.querySelector('.ph').classList.add(side==='T'?'outR':'outL');L.querySelector('.nm').style.opacity=0},350);
-  $('#quipT').textContent=QUIPS[round-1];T(()=>$('#quip').classList.add('on'),450);
-  T(()=>{$('#quip').classList.remove('on');W.classList.remove('won');
+  $('#quipT').textContent=QUIPS[round];T(()=>$('#quip').classList.add('on'),450);
+  T(()=>{$('#quip').classList.remove('on');W.classList.remove('won');round++;
     if(round>=3){pick=champ.id;toLock();return}
-    W.classList.add('stay');L.classList.remove('stay');L.querySelector('.nm').style.opacity=1;
-    setHalf('#'+L.id,order[round+1],side==='T'?'inR':'inL');play('rise',.35);busy=false},1700)}
+    deal()},1700)}
 $('#hT').onclick=e=>{if(e.target.closest('.zm'))return;choose('T')};
 $('#hB').onclick=e=>{if(e.target.closest('.zm'))return;choose('B')};
 $$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);$('#lbi').src=e.img;$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
 $('#lbx').onclick=()=>$('#lb').classList.remove('on');
 /* ---- lock ---- */
 function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.img})`;$('#lph').style.animation='none';void $('#lph').offsetWidth;$('#lph').style.animation='';
-  $('#lby').textContent='“'+e.w+'”';$('#lnm').textContent=e.n;$('#lw').textContent=pick===champ.id?'Beat all three challengers in your bracket.':'Your call. One vote, any contender.';
+  $('#lby').textContent='“'+e.w+'”';$('#lnm').textContent=e.n;$('#lw').textContent=pick===champ.id?'Came through both of your face-offs.':'Your call. One vote, any contender.';
   $('#alts').innerHTML=E.map(x=>`<button data-alt="${x.id}" class="${x.id===pick?'sel':''}" style="background-image:url(${x.img})"><span>${x.n.split(' ')[0]}</span></button>`).join('');
   $$('[data-alt]').forEach(b=>b.onclick=()=>{pick=b.dataset.alt;tick(660);paintLock()})}
 function toLock(){show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
