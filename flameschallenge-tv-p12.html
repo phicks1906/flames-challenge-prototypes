@@ -1557,7 +1557,8 @@ function paintGuide(){if($('#guide').hidden)return;const m=mode();$('#gHeadT').t
     if(S[i+1])rows.push(`<div class="gRow brk"><time></time><span class="gc">Commercial break · 90 s</span></div>`);});
   (N.pending||[]).forEach(p=>rows.push(`<div class="gRow soon"><time>—</time><span class="gc"><span><b>${esc(p.category)}</b><small>${esc(p.label||'Pending')}</small></span><i>${esc(p.label||'Pending')}</i></span></div>`));
   const G=$('#gGrid');const st=G.scrollTop;G.innerHTML=rows.join('');G.scrollTop=st;
-  G.querySelectorAll('[data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.g;if(gSel===i){gWatch(i);return;}gSel=i;paintGuide();});
+  /* a tap tunes in: aired and live categories play at once; a later one shows its line-up (it can't be watched before it airs) */
+  G.querySelectorAll('[data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.g;if(gStatus(i)!=='soon'||mode()==='replay'){gWatch(i);return;}gSel=i;paintGuide();});
   const g=S[gSel]||S[seg],s=gStatus(gSel);if(!g)return;
   const act=s==='live'?(gSel===seg&&mode()==='live'?'Back to live':'Watch live'):s==='done'?(gSel===seg?'Back to the broadcast':'Watch from the start'):(m==='replay'?'Watch from the start':`Starts ${clock(g.startAt)}`);
   const lock=s==='soon'&&m!=='replay';
