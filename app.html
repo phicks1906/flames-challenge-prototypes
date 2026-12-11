@@ -282,6 +282,28 @@ body.flow #x{display:block}
 #prof .stats b{font-family:Anton;font-size:26px;font-weight:400;display:block}
 #prof .stats span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);font-weight:700}
 #prof .bio{font-size:14.5px;line-height:1.4;color:#eadfd3;margin-bottom:18px}
+/* v11 create */
+#create{overflow-y:auto;background:radial-gradient(130% 50% at 50% 0%,#2a1208 0%,#100705 50%,#000 100%)}
+#create .in{padding:calc(var(--st) + 50px) 16px calc(var(--sb) + 30px)}
+#create h1{font-size:50px;margin:4px 0 16px}
+#create label{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);margin:22px 0 9px}
+#create input[type=text],#create textarea{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:14px;color:#fff;font:700 19px 'DM Sans';user-select:text;-webkit-user-select:text;outline:none}
+#create textarea{font-weight:500;font-size:15px;min-height:70px;resize:none}
+#create input:focus,#create textarea:focus{border-color:var(--ember)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:9px 13px;border-radius:99px;background:rgba(255,255,255,.08);border:1.5px solid transparent;font-size:14px;font-weight:700;color:#e9dfd3}
+.chips button.on{background:#f7f2ea;color:#140805}
+.chips button small{display:block;font-weight:500;font-size:11px;opacity:.75}
+#cDef{font-size:13.5px;color:#eadfd3;margin-top:10px;min-height:19px}
+#cHint{display:none;margin-top:10px;font-size:13.5px;background:rgba(255,255,255,.08);border-left:3px solid var(--ember);border-radius:8px;padding:9px 11px}
+#cHint b{text-decoration:underline;text-underline-offset:3px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;font-weight:500}
+.tog small{display:block;color:var(--quiet);font-size:12px;font-weight:400}
+.sw{width:48px;height:28px;border-radius:99px;background:#3a332d;position:relative;flex:0 0 auto}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}.sw.on{background:var(--ember)}.sw.on i{transform:translateX(20px)}
+#cPrev{margin:26px 0 18px;border-radius:18px;padding:18px 16px;background:linear-gradient(150deg,var(--flame),#1a0f0a 75%);border:1px solid rgba(255,255,255,.14)}
+#cPrev .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+#cPrev .t{font-family:Anton;font-size:40px;text-transform:uppercase;line-height:1;margin:8px 0}
+#cPrev .m{font-size:13px;color:#f1e6da}
 /* v10 */
 .half .tx{position:absolute;left:18px;right:18px;top:24%;bottom:30%;overflow:hidden;background:#f4ede2;color:#1b1511;border-radius:14px;padding:14px 16px;font:15px/1.4 Georgia,serif;white-space:pre-wrap;display:none;z-index:1}
 #hB .tx{top:20%;bottom:26%}
@@ -370,6 +392,22 @@ img.av{object-fit:cover;background:#2a221c}
   <div class="rbt" style="margin-top:0"><button class="btn" id="oEnter">Enter this challenge</button><button class="btn sec" id="oRemind">Tell me when voting opens</button></div></div>
 </div></section>
 
+<section class="scr" id="create"><div class="in">
+  <div class="eyebrow">Create</div><h1 class="A">Start a<br>challenge</h1>
+  <label>What's the challenge?</label><input type="text" id="cTitle" maxlength="60" placeholder="Best sunset photo this week" autocomplete="off">
+  <div class="chips" id="cIdeas" style="margin-top:10px"></div>
+  <label>Category</label><div class="chips" id="cCats"></div><div id="cDef"></div><div id="cHint"></div>
+  <label>What do people submit?</label><div class="chips" id="cTypes"></div>
+  <label>Rules in one line (optional)</label><textarea id="cRule" maxlength="140" placeholder="One take. No edits."></textarea>
+  <label>How long does it run?</label><div class="chips" id="cTime"></div>
+  <label>Options</label>
+  <div class="tog"><div>I'm competing too<small>Your entry is the first one in</small></div><button class="sw on" data-tog="me"><i></i></button></div>
+  <div class="tog"><div>Tiebreaker<small>A tie at the top goes to a fresh runoff</small></div><button class="sw" data-tog="tb"><i></i></button></div>
+  <div class="tog"><div>Invited people only<small>Private challenges earn no Championship points</small></div><button class="sw" data-tog="pv"><i></i></button></div>
+  <div id="cPrev"></div>
+  <button class="btn" id="cPost">Post challenge</button>
+  <div class="note" style="text-align:center;margin-top:14px" id="cNote"></div>
+</div></section>
 <nav id="nav">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M12 2c1 3.2-1.8 5-1.8 7.6 0 1.3.9 2.2 2 2.2 1.5 0 2.3-1.3 2-3 2.4 1.6 3.8 4.1 3.8 6.6A6 6 0 0 1 6 15.4c0-2.3 1-4.2 2.6-5.7.2 1.4.9 2.3 1.6 2.6C9 9 10.6 4.6 12 2z"/></svg>Arena</button>
   <button data-tab="crown"><svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2.4 13h13.2v2H5.4z"/></svg>Crown</button>
@@ -498,7 +536,35 @@ function openCh(id){cur=CH.find(c=>c.id===id);E=cur.entries;setAcc(cur.cat);pick
   if(cur.state==='vote')return intro();if(cur.state==='voted')return toRace(false);if(cur.state==='result')return reveal();if(cur.state==='done')return winner(true);if(cur.state==='open')return openScr()}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openCh(o.dataset.open);return}const t=e.target.closest('#nav [data-tab]');if(t)tab(t.dataset.tab)});
 $('#x').onclick=()=>{if($('#lb').classList.contains('on')){$('#lbx').click();return}goHome()};
-$('#navCreate').onclick=()=>toast("Create isn't built in this sample yet. It will open here: name the challenge, pick a category, set how long entries and voting run.");
+const CATDEF={Art:'Anything you draw, paint, sculpt or design: canvas, digital, comics, murals.',Photography:'Photos you took yourself, on a camera or a phone.',Music:'Anything you sing, rap, play or produce.',Dance:'Choreography, freestyle and movement of any style.',Writing:'Stories, poems, lyrics on the page, and other written work.',Cooking:'Food and drink you made: the dish, the plating, the recipe.',Style:'Outfits, hair, makeup, nails and personal looks.',Sports:'Skill in a sport: trick shots, plays, dunks, goals.',Fitness:'Strength, endurance and training: lifts, reps, workouts.',Comedy:'Anything made to get a laugh: skits, stand-up, impressions.','Open Division':"Anything that doesn't fit above. Wins count toward your rank, but there's no monthly Championship."};
+const KW={Music:['rap','sing','song','beat','verse','guitar','piano','vocal','hook','cover'],Art:['paint','draw','sketch','comic','mural','sculpt','doodle','canvas'],Photography:['photo','picture','shot','portrait','sunset','selfie'],Dance:['dance','choreo','footwork','moves'],Writing:['story','poem','essay','haiku','write'],Cooking:['cook','recipe','bake','pasta','dish','plate','meal','grill'],Style:['outfit','fit check','makeup','nails','hair','look','sneaker'],Sports:['dunk','trick shot','goal','free throw','three-pointer','juggle','putt'],Fitness:['push-up','pushup','plank','squat','deadlift','workout','pull-up','reps'],Comedy:['joke','funny','skit','impression','stand-up','roast']};
+const IDEAS=['Best sunset photo this week','30-second footwork, one take','Four-line song hook','Plate it like a chef'];
+const TIMES=[['quick','Quick','3h to enter · 3h to vote',3,3],['day','Day','24h to enter · 24h to vote',24,24],['week','Week','3 days to enter · 2 days to vote',72,48]];
+const TYPES=[['photo','Photo'],['video','Video'],['audio','Audio'],['text','Written']];
+let CR={cat:null,type:'photo',time:'day',me:true,tb:false,pv:false};
+function hintCat(t){t=' '+t.toLowerCase()+' ';const hit=Object.keys(KW).filter(c=>KW[c].some(w=>t.includes(w)));return hit.length===1?hit[0]:null}
+function paintCreate(){const title=$('#cTitle').value.trim();
+  $('#cCats').innerHTML=Object.keys(CATDEF).map(c=>`<button data-cat="${c}" class="${CR.cat===c?'on':''}">${c}</button>`).join('');
+  $('#cDef').textContent=CR.cat?CATDEF[CR.cat]:'Pick the one that fits best.';
+  const h=hintCat(title),hb=$('#cHint');if(h&&h!==CR.cat){hb.style.display='block';hb.innerHTML=CR.cat?`This sounds like ${h}. <b data-cat="${h}">Switch to ${h}</b>`:`This sounds like ${h}. <b data-cat="${h}">Use ${h}</b>`}else hb.style.display='none';
+  $('#cTypes').innerHTML=TYPES.map(([k,l])=>`<button data-type="${k}" class="${CR.type===k?'on':''}">${l}</button>`).join('');
+  $('#cTime').innerHTML=TIMES.map(([k,l,d])=>`<button data-time="${k}" class="${CR.time===k?'on':''}">${l}<small>${d}</small></button>`).join('');
+  $$('[data-tog]').forEach(b=>b.classList.toggle('on',!!CR[b.dataset.tog]));
+  const a=ACC[CR.cat]||ACC.Art;$('#create').style.setProperty('--ember',a[0]);$('#create').style.setProperty('--flame',a[1]);
+  const tm=TIMES.find(t=>t[0]===CR.time),ends=new Date(Date.now()+tm[3]*36e5),res=new Date(Date.now()+(tm[3]+tm[4])*36e5);
+  $('#cPrev').innerHTML=`<div class="k">${CR.cat||'Category'} · taking entries${CR.pv?' · invited only':''}</div><div class="t">${title?title.replace(/[<>&]/g,''):'Your challenge'}</div><div class="m">${TYPES.find(t=>t[0]===CR.type)[1]} entries · entries close ${fmtT(ends)} · result ${fmtT(res)}${CR.tb?' · Tiebreaker on':''}</div>`;
+  $('#cNote').textContent=REAL?'This screen is a preview of the new Create. Posting here does not create a challenge on staging yet.':'Sample only. Posting adds it to this sample Arena.'}
+function openCreate(){clearT();stopAll();CR={cat:null,type:'photo',time:'day',me:true,tb:false,pv:false};$('#cTitle').value='';$('#cRule').value='';$('#cIdeas').innerHTML=IDEAS.map(i=>`<button data-idea="${i}">${i}</button>`).join('');paintCreate();show('create');$('#create').scrollTop=0}
+$('#navCreate').onclick=openCreate;
+$('#cTitle').addEventListener('input',paintCreate);
+$('#create').addEventListener('click',e=>{const t=e.target.closest('[data-cat],[data-type],[data-time],[data-tog],[data-idea]');if(!t)return;
+  if(t.dataset.idea){$('#cTitle').value=t.dataset.idea;const h=hintCat(t.dataset.idea);if(h&&!CR.cat)CR.cat=h}
+  if(t.dataset.cat)CR.cat=t.dataset.cat;if(t.dataset.type)CR.type=t.dataset.type;if(t.dataset.time)CR.time=t.dataset.time;if(t.dataset.tog)CR[t.dataset.tog]=!CR[t.dataset.tog];tick(660);paintCreate()});
+$('#cPost').onclick=()=>{const title=$('#cTitle').value.trim();if(title.length<4){toast('Give the challenge a name first.');$('#cTitle').focus();return}if(!CR.cat){toast('Pick a category.');return}
+  const tm=TIMES.find(t=>t[0]===CR.time),ends=new Date(Date.now()+tm[3]*36e5);
+  CH.splice(CH.findIndex(c=>c.state==='done')<0?CH.length:CH.findIndex(c=>c.state==='done'),0,{id:'new'+Date.now(),title:title.replace(/[<>&]/g,''),cat:CR.cat==='Open Division'?'Open':CR.cat,state:'open',entered:CR.me,rule:$('#cRule').value.trim().replace(/[<>&]/g,''),closeL:fmtT(ends),closeAt:ends,end:ends,entries:[],preview:true});
+  play('strike');flash();goHome();const pages=$$('#home .hp'),i=pages.findIndex(p=>p.querySelector('.ttl')&&p.querySelector('.ttl').textContent===title.replace(/[<>&]/g,''));if(i>=0)$('#home').scrollTop=i*$('#home').clientHeight;
+  toast(REAL?'Added to this preview only. It was not posted to staging.':'Posted to the sample Arena.')};
 /* ---- intro ---- */
 function intro(){show('intro');$('#ibg').innerHTML=E.map(e=>`<div ${th(e.img)}></div>`).join('');$('#iCat').textContent=(cur.cat+(cur===mainEvent()?' · Main event':'')).toUpperCase();$('#iTtl').textContent=cur.title;$('#iMt').textContent=stakeLine(cur);$('#iAsh').textContent=cur.ash||((LINES[cur.cat]||'Two at a time. Tap the one you think is better.')+(E.length>2?' Your final winner gets your vote.':' That one gets your vote.'));
   const el=$('#intro');['.cat','.ttl','.mt','.ashl'].forEach(s=>{const n=el.querySelector(s);n.style.animation='none';void n.offsetWidth;n.style.animation=''});T(()=>play('strike',.9),450);el.onclick=()=>{clearT();startDuel()}}
@@ -586,7 +652,7 @@ function openScr(){show('open');$('#oK').textContent=`${cur.cat} · taking entri
   $('#oG').innerHTML=E.map(e=>`<div class="g" ${th(e.img)} data-person="${e.n}"><div class="c" style="display:flex;gap:10px;align-items:center">${av(e.n,40)}<div><b>${e.n}</b><span>${rankLine(e.n,cur.cat)}</span></div></div></div>`).join('')+(E.length?'':'')+`<div class="g you"><div>${cur.entered?'<b>You\'re in</b><span>Sample entry</span>':'<b>Your shot<br>goes here</b><span>Voting opens when entries close</span>'}</div></div>`;
   const n=E.length+(cur.entered?1:0);$('#oA').textContent=!n?'No one is in yet. Be the first.':cur.entered?`You're in. ${n} entries so far. Voting opens ${cur.closeL}.`:`${n===2?'Two':n} in so far. Think you can beat ${n===1?'it':'these'}?`;
   $('#oEnter').textContent=cur.entered?"You're in (sample)":'Enter this challenge';play('rise',.4)}
-$('#oEnter').onclick=()=>{if(REAL){window.open('https://phicks1906.github.io/flames-challenge-staging/?c='+encodeURIComponent(cur.id),'_blank');return}if(cur.entered){toast('You already entered this sample challenge.');return}cur.entered=true;play('strike',.8);flash();openScr();toast('In the real app this opens your camera or library. Sample only.')};
+$('#oEnter').onclick=()=>{if(REAL&&!cur.preview){window.open('https://phicks1906.github.io/flames-challenge-staging/?c='+encodeURIComponent(cur.id),'_blank');return}if(cur.entered){toast('You already entered this sample challenge.');return}cur.entered=true;play('strike',.8);flash();openScr();toast('In the real app this opens your camera or library. Sample only.')};
 $('#oRemind').onclick=()=>toast("In the real app you'd get a nudge when voting opens. Sample only.");
 document.addEventListener('gesturestart',e=>e.preventDefault());
 /* ---- real staging data ---- */
@@ -632,7 +698,7 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   BASE={};Object.keys(agg).sort().forEach(c=>BASE[c]=Object.entries(agg[c]).sort((a,b)=>b[1]-a[1]));
   return true}
 (async()=>{let ok=false;if(!new URLSearchParams(location.search).has('sample')){try{ok=await loadReal()}catch(e){LOADERR.push(String(e.message||e))}}
-  REAL=ok;$('#tag').textContent=ok?'Staging data · v10':'Sample · v10';setAcc('Art');renderHome();show('home');
+  REAL=ok;$('#tag').textContent=ok?'Staging data · v11':'Sample · v11';setAcc('Art');renderHome();show('home');
   if(!ok&&!new URLSearchParams(location.search).has('sample'))toast('Showing sample content. Sign in to the staging app in this browser, then reload, to see real staging data.');
   else if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
