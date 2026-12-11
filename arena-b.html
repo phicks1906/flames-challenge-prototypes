@@ -212,7 +212,7 @@ const S={me:null,profile:null,ch:[],byId:{},follows:new Set(),filter:'all',repla
 const store={get(k,d){try{const v=localStorage.getItem('fcArena:'+(S.me||'anon')+':'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fcArena:'+(S.me||'anon')+':'+k,JSON.stringify(v))}catch(e){}}};
 function toast(t,sub){const el=$('#toast');el.innerHTML=esc(t)+(sub?`<div style="font-size:11px;font-weight:500;color:#666;margin-top:2px">${esc(sub)}</div>`:'');el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function chunk(a,n){const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o}
-async function q(p,label){const {data,error}=await p;if(error){console.warn(label,error);return []}return data||[]}
+const LOADERR=[];async function q(p,label){const {data,error}=await p;if(error){console.warn(label,error);LOADERR.push(label+': '+(error.message||error.code||'failed'));return []}return data||[]}
 async function qIn(table,sel,col,ids,extra){let out=[];for(const c of chunk(ids,60)){let p=db.from(table).select(sel).in(col,c);if(extra)p=extra(p);out=out.concat(await q(p,table))}return out}
 
 /* ---------- time ---------- */
@@ -223,7 +223,7 @@ const ord=n=>n+(['th','st','nd','rd'][((n%100-20)%10)]||['th','st','nd','rd'][n%
 
 /* ---------- media ---------- */
 function preview(e){const u=e.media_url||'';if(e.media_type==='video'){const m=u.match(/\/([0-9a-f-]{36})\/playlist\.m3u8/i);if(m)return u.replace('playlist.m3u8','preview.webp');return e.poster_url||e.thumbnail_url||''}if(e.media_type==='photo'||e.media_type==='image')return u;return e.poster_url||e.thumbnail_url||''}
-function avatar(p,size){const n=(p&&p.name)||'?';if(p&&p.avatar)return`<img class="av" src="${esc(p.avatar)}" alt="" ${size?`style="width:${size}px;height:${size}px"`:''}>`;return`<div class="av" ${size?`style="width:${size}px;height:${size}px"`:''}>${esc(n.trim().charAt(0).toUpperCase())}</div>`}
+function avatar(p,size){const n=(p&&p.name)||'?';if(p&&p.avatar)return`<img class="av" src="${esc(p.avatar)}" alt="" onerror="this.outerHTML='<div class=&quot;av&quot; ${size?`style=&quot;width:${size}px;height:${size}px&quot;`:''}>${esc(n.trim().charAt(0).toUpperCase())}</div>'" ${size?`style="width:${size}px;height:${size}px"`:''}>`;return`<div class="av" ${size?`style="width:${size}px;height:${size}px"`:''}>${esc(n.trim().charAt(0).toUpperCase())}</div>`}
 function thumbHtml(e){if(!e)return'';const t=e.media_type;if(t==='text')return`<div class="txtp" style="position:absolute;inset:0;padding:8px;background:#f4ede2;color:#1b1511;font:12px/1.3 Georgia,serif;overflow:hidden">${esc((e.caption||'').slice(0,160))}</div>`;if(t==='audio')return`<div style="position:absolute;inset:0;background:#050302 url('https://pcmobielrhdfzivrwvuu.supabase.co/storage/v1/object/public/challenge-media/Assets/9E5A42E2-C68E-40DA-8CDD-03A7663211FF.png') center/cover"></div>`;const p=preview(e);return p?`<img src="${esc(p)}" alt="" loading="lazy">`:''}
 
 /* ---------- data ---------- */
@@ -249,9 +249,9 @@ async function load(){
   ch=ch.filter(c=>c.is_public!==false&&!c.group_id);
   const ids=ch.map(c=>c.id);
   const [ents,votes,res,wins]=await Promise.all([
-    qIn('entries','id,challenge_id,user_id,media_url,media_type,poster_url,thumbnail_url,caption,moderation_status,sd_round,created_at, submitter:profiles!entries_user_id_fkey(id,name,avatar)','challenge_id',ids),
+    qIn('entries','*, submitter:profiles!entries_user_id_fkey(id,name,avatar)','challenge_id',ids),
     qIn('entry_votes','challenge_id,entry_id,voter_id,sd_round','challenge_id',ids),
-    qIn('challenge_results','challenge_id,resolution,winner_count,resolved_at,settled_at,valid_ballots','challenge_id',ids),
+    qIn('challenge_results','*','challenge_id',ids),
     qIn('challenge_result_winners','challenge_id,user_id,entry_id,vote_count,is_co_winner','challenge_id',ids)]);
   S.ch=[];S.byId={};
   for(const c of ch){c.allEntries=[];c.votes=[];c.winners=[];c.result=null;S.byId[c.id]=c}
@@ -451,7 +451,7 @@ function renderYou(){
   h+=done.length?`<div class="card" style="padding:4px 14px">${done.map(c=>{const pe=c.mine||c.entries.find(e=>e.id===myPick(c));const won=pe&&isWinner(c,pe);return`<div class="row" data-open="${c.id}"><div class="rt">${thumbHtml(pe)}</div><div><div class="r1">${esc(c.title)}</div><div class="r2">${c.mine?(won?'You won':'You finished '+ord(standing(c,pe))):(won?'Your pick won':'Your pick finished '+(pe?ord(standing(c,pe)):'—'))} · ${ago(c.voting_end)}</div></div></div>`}).join('')}</div>`:`<div class="empty">No results yet.</div>`;
   h+=`</div>`;
   if(fl.length)h+=`<div class="sec"><div class="sech"><h2>Following</h2></div><div class="flist">${fl.map(id=>`<div>${avatar(pm[id])}${esc((pm[id]?.name||'').split(' ')[0])}</div>`).join('')}</div></div>`;
-  h+=`<div class="sec"><div class="sech"><h2>Prototype</h2></div><div class="toggle"><div>Rehearsal: replay finished challenges as if voting were open<div class="note" style="margin:3px 0 0">Real entries and counts; votes stay on this phone.</div></div><button class="sw ${S.replay?'on':''}" data-act="replay"><i></i></button></div><div class="note">Prototype ${MODE}. Reads your staging account; votes and follows here are not saved to FlamesChallenge.</div></div></div>`;
+  h+=`<div class="sec"><div class="sech"><h2>Prototype</h2></div><div class="toggle"><div>Rehearsal: replay finished challenges as if voting were open<div class="note" style="margin:3px 0 0">Real entries and counts; votes stay on this phone.</div></div><button class="sw ${S.replay?'on':''}" data-act="replay"><i></i></button></div>${LOADERR.length?`<div class="note" style="color:#ff9b7a">Some data didn't load: ${esc(LOADERR.join(' · '))}</div>`:''}<div class="note">Prototype ${MODE}. Reads your staging account; votes and follows here are not saved to FlamesChallenge.</div></div></div>`;
   $('#you').innerHTML=h;
 }
 
