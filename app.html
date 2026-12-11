@@ -682,6 +682,7 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
     const cnt={};es.forEach(e=>cnt[e.id]=0);let myVote=null;votes.filter(v=>v.challenge_id===c.id&&(v.sd_round||0)===round).forEach(v=>{if(cnt[v.entry_id]!=null)cnt[v.entry_id]++;if(v.voter_id===ME&&cnt[v.entry_id]!=null)myVote=v.entry_id});
     const cw=wins.filter(w=>w.challenge_id===c.id);cw.forEach(w=>{if(cnt[w.entry_id]!=null&&w.vote_count!=null)cnt[w.entry_id]=Math.max(cnt[w.entry_id],w.vote_count)});
     let phase;if(c.sd_phase==='submitting')continue;else if(c.sd_phase==='voting')phase=now<new Date(c.voting_end)?'voting':'closed';else if(c.submission_deadline&&now<new Date(c.submission_deadline))phase='open';else if(es.length<2)continue;else phase=c.voting_end&&now<new Date(c.voting_end)?'voting':'closed';
+    if(phase==='closed'&&!res.some(r=>r.challenge_id===c.id))continue;
     const mine=es.find(e=>e.user_id===ME);
     const entries=es.map(e=>{const t=e.media_type==='image'?'photo':e.media_type;return{id:e.id,n:person(e.submitter||{id:e.user_id}),w:t==='text'?'':String(e.caption||'').slice(0,44),txt:t==='text'?String(e.caption||''):null,type:t,media:e.media_url,img:prev(e),now:cnt[e.id],fin:cnt[e.id]}});
     let state;if(phase==='open')state='open';else if(phase==='voting')state=myVote?'voted':'vote';else state=((myVote||mine)&&!seen.has(c.id)&&now-new Date(c.voting_end)<14*864e5)?'result':'done';
@@ -698,7 +699,7 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   BASE={};Object.keys(agg).sort().forEach(c=>BASE[c]=Object.entries(agg[c]).sort((a,b)=>b[1]-a[1]));
   return true}
 (async()=>{let ok=false;if(!new URLSearchParams(location.search).has('sample')){try{ok=await loadReal()}catch(e){LOADERR.push(String(e.message||e))}}
-  REAL=ok;$('#tag').textContent=ok?'Staging data · v11':'Sample · v11';setAcc('Art');renderHome();show('home');
+  REAL=ok;$('#tag').textContent=ok?'Staging data · v12':'Sample · v12';setAcc('Art');renderHome();show('home');
   if(!ok&&!new URLSearchParams(location.search).has('sample'))toast('Showing sample content. Sign in to the staging app in this browser, then reload, to see real staging data.');
   else if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
