@@ -667,7 +667,7 @@ function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(seenKey())
 function markSeen(id){try{const s=seenSet();s.add(id);localStorage.setItem(seenKey(),JSON.stringify([...s]))}catch(e){}}
 async function saveVote(ch,entryId){const {error}=await db.from('entry_votes').upsert({challenge_id:ch.id,entry_id:entryId,voter_id:ME,sd_round:ch.round||0},{onConflict:'challenge_id,voter_id'});if(error)toast('Staging did not record this vote ('+(error.message||error.code)+'). It is kept on this phone only.')}
 async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,lock:async(n,t,fn)=>fn()}});
-  const {data:{session}}=await db.auth.getSession();ME=session&&session.user&&session.user.id;if(!ME)return false;
+  const {data:{session},error:se}=await db.auth.getSession();if(se)LOADERR.push('session: '+se.message);ME=session&&session.user&&session.user.id;if(!ME){if(!LOADERR.length)LOADERR.push('No staging sign-in found in this browser');return false}
   const since=new Date(Date.now()-45*864e5).toISOString();
   let ch=await q(db.from('challenges').select('*').gte('voting_end',since).order('voting_end',{ascending:false}).limit(140),'challenges');
   ch=ch.filter(c=>c.is_public!==false&&!c.group_id&&c.status!=='voided'&&!c.voided_at);const ids=ch.map(c=>c.id);
@@ -698,10 +698,12 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   const catOf={};mr.forEach(r=>catOf[r.challenge_id]=r.category);const agg={};mw.forEach(w=>{const c=catOf[w.challenge_id],sc=Number(w.championship_score||0),n=nameOf[w.user_id];if(!c||!sc||!n)return;(agg[c]=agg[c]||{});agg[c][n]=(agg[c][n]||0)+sc});
   BASE={};Object.keys(agg).sort().forEach(c=>BASE[c]=Object.entries(agg[c]).sort((a,b)=>b[1]-a[1]));
   return true}
-(async()=>{let ok=false;if(!new URLSearchParams(location.search).has('sample')){try{ok=await loadReal()}catch(e){LOADERR.push(String(e.message||e))}}
-  REAL=ok;$('#tag').textContent=ok?'Staging data · v12':'Sample · v12';setAcc('Art');renderHome();show('home');
-  if(!ok&&!new URLSearchParams(location.search).has('sample'))toast('Showing sample content. Sign in to the staging app in this browser, then reload, to see real staging data.');
-  else if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
+(async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
+  if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
+  REAL=ok;setAcc('Art');
+  if(!ok&&!wantSample){$('#tag').textContent='Not connected · v13';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v13':'Sample · v13';renderHome();show('home');
+  if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
 </html>
