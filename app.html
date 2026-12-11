@@ -282,6 +282,32 @@ body.flow #x{display:block}
 #prof .stats b{font-family:Anton;font-size:26px;font-weight:400;display:block}
 #prof .stats span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);font-weight:700}
 #prof .bio{font-size:14.5px;line-height:1.4;color:#eadfd3;margin-bottom:18px}
+/* v14 */
+.hero{position:absolute;inset:0;overflow:hidden}
+.hero .bk{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(30px) brightness(.45) saturate(1.3);transition:opacity 1s}
+.hero .f{position:absolute;left:0;right:0;top:calc(var(--st) + 74px);height:46%;opacity:0;transition:opacity 1s,transform 6s ease-out;transform:scale(1.04)}
+.hero .f.on{opacity:1;transform:scale(1)}
+.hero .f>img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+.hero .f .tc{margin:0 22px;height:100%;overflow:hidden;background:#f4ede2;color:#1b1511;border-radius:16px;padding:16px 18px;font:16px/1.45 Georgia,serif;white-space:pre-wrap;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.hero .f .by{position:absolute;left:16px;bottom:-30px;white-space:nowrap;font-size:12px;font-weight:700;color:#eadfd3;display:flex;gap:7px;align-items:center}
+.hp .ttl{font-size:44px}
+.hp.res .big{font-size:46px}
+.rin h2{font-size:38px}
+#lock .big{font-size:48px}
+.hp .stk{font-size:14px;font-weight:600}
+.ashv{display:flex;gap:12px;align-items:center;background:rgba(8,5,4,.86);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left}
+.ashv .pv{position:relative;width:52px;height:52px;flex:0 0 auto}
+.ashv .pv img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--ember);position:relative;z-index:1}
+.ashv .pv::before,.ashv .pv::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ember);opacity:0;animation:talk 1.8s ease-out infinite}
+.ashv .pv::after{animation-delay:.9s}
+@keyframes talk{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+.ashv .l{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--ember);text-transform:uppercase}
+.ashv .t{font-size:15px;line-height:1.3;font-weight:500}
+.ashv .wave{display:flex;gap:2px;align-items:flex-end;height:12px;margin-left:6px}
+.ashv .wave i{width:3px;background:var(--ember);border-radius:2px;animation:wv .9s ease-in-out infinite}
+.ashv .wave i:nth-child(2){animation-delay:.15s}.ashv .wave i:nth-child(3){animation-delay:.3s}.ashv .wave i:nth-child(4){animation-delay:.45s}
+@keyframes wv{0%,100%{height:3px}50%{height:12px}}
+#quip.mini .ashv>div:last-child{display:none}#quip.mini .ashv{width:68px!important;padding:6px}#quip.mini .lower{width:auto!important}
 /* v11 create */
 #create{overflow-y:auto;background:radial-gradient(130% 50% at 50% 0%,#2a1208 0%,#100705 50%,#000 100%)}
 #create .in{padding:calc(var(--st) + 50px) 16px calc(var(--sb) + 30px)}
@@ -342,14 +368,14 @@ img.av{object-fit:cover;background:#2a221c}
 <section class="scr" id="crown"><div class="in" id="crownIn"></div></section>
 
 <section class="scr" id="intro"><div class="bg" id="ibg"></div><div class="c"><div class="cat" id="iCat"></div><div class="ttl A" id="iTtl"></div><div class="mt" id="iMt"></div></div>
-  <div class="ashl"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t" id="iAsh"></div></div></div><div style="text-align:center;font-size:11px;font-weight:700;letter-spacing:.16em;margin-top:14px;animation:blink 2s infinite">TAP TO START</div></div></section>
+  <div class="ashl"><div id="iAshW"></div><div style="text-align:center;font-size:11px;font-weight:700;letter-spacing:.16em;margin-top:14px;animation:blink 2s infinite">TAP TO START</div></div></section>
 
 <section class="scr" id="duel">
   <div class="hd"><div class="q A">Which is better?</div><div class="r"><span id="rnd"></span><div class="pips" id="pips"></div></div></div>
   <div class="half" id="hT"><div class="ph"></div><div class="tx"></div><div class="vb"></div><div class="pick"><span>Picked</span></div><div class="nm"></div><button class="zm" data-zoom="T"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
   <div class="half" id="hB"><div class="ph"></div><div class="tx"></div><div class="vb"></div><div class="pick"><span>Picked</span></div><div class="nm"></div><button class="zm" data-zoom="B"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
   <div id="vs">VS</div><div id="hint">Tap your pick</div>
-  <div id="quip"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t" id="quipT"></div></div></div></div>
+  <div id="quip"><div class="lower" style="padding:0;border:0;background:none"><div class="ashv" style="width:100%"><div class="pv"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""></div><div><div class="l" style="display:flex;align-items:center">Ash<span class="wave"><i></i><i></i><i></i><i></i></span></div><div class="t" id="quipT"></div></div></div></div></div>
 </section>
 
 <section class="scr" id="lb"><button class="x" id="lbx">✕</button><img id="lbi" alt=""><video id="lbv" playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;background:#000"></video><div id="lbt" style="position:absolute;inset:90px 20px 120px;overflow:auto;display:none;background:#f4ede2;color:#1b1511;border-radius:18px;padding:22px;font:19px/1.5 Georgia,serif;white-space:pre-wrap;user-select:text"></div><div class="cap"><div class="A" id="lbn" style="font-size:30px"></div><div id="lbw" style="font-size:13px;color:#eadfd3"></div></div></section>
@@ -373,7 +399,7 @@ img.av{object-fit:cover;background:#2a221c}
   <div class="eyebrow"><span class="chT"></span> · final</div><h2 class="A">The count</h2><div class="sub" id="revS"></div>
   <div class="rows" id="rowsB"></div>
   <div id="close"></div>
-  <div class="lower" id="revAsh"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t" id="revT"></div></div></div>
+  <div class="lower" id="revAsh" style="padding:0;border:0;background:none;display:block"><div class="ashv"><div class="pv"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""></div><div><div class="l" style="display:flex;align-items:center">Ash<span class="wave"><i></i><i></i><i></i><i></i></span></div><div class="t" id="revT"></div></div></div></div>
 </div>
   <div id="win"><div class="ph" id="wph"></div><div class="sh"></div><div id="embers"></div>
     <div class="tp"><div class="eyebrow chT" style="color:#fff"></div><div class="wd A">Winner</div></div>
@@ -462,13 +488,13 @@ function placeIn(m,n){if(!m.get(n))return 0;const lv=[...new Set([...m.values()]
 function standingOf(n,cat){const m=raceMap(cat);return{pts:m.get(n)||0,place:placeIn(m,n)}}
 function ifWin(ch,n){const m=raceMap(ch.cat);const tot=ch.entries.reduce((a,e)=>a+(e.fin||e.now||0),0),tp=REAL?(tot>=250?22:tot>=100?15:tot>=50?10:tot>=25?6:tot>=10?3:0):15;m.set(n,(m.get(n)||0)+ch.entries.length-1+tp);return placeIn(m,n)}
 const ordP=p=>['','1st','2nd','3rd','4th','5th','6th'][p]||p+'th';
-function rankLine(n,cat){const s=standingOf(n,cat);return rankOf(n)+' · '+(s.place?ordP(s.place)+' in '+MONTH+' '+cat:'no points yet this month')}
-function stakeLine(ch){const c=ch.entries.map(e=>({n:e.n,now:standingOf(e.n,ch.cat).place,win:ifWin(ch,e.n)}));
+function rankLine(n,cat){const s=standingOf(n,cat);return rankOf(n)+(s.place?' · '+ordP(s.place)+' in '+MONTH+' '+cat:'')}
+function stakeLine(ch){const m0=raceMap(ch.cat);if(!ch.entries.some(e=>m0.get(e.n)))return [...m0.values()].some(v=>v>0)?'':`No one in this field has ${MONTH} ${ch.cat} points yet. A win puts them on the board.`;const c=ch.entries.map(e=>({n:e.n,now:standingOf(e.n,ch.cat).place,win:ifWin(ch,e.n)}));
   const take=c.filter(x=>x.win===1&&x.now!==1),def=c.find(x=>x.now===1);
   if(take.length&&def)return `${first(take[0].n)} takes 1st in ${MONTH} ${ch.cat} with a win. ${first(def.n)} is defending it.`;
   if(take.length)return `${first(take[0].n)} takes 1st in ${MONTH} ${ch.cat} with a win.`;
   const in3=c.filter(x=>x.win<=3&&(x.now===0||x.now>3));if(in3.length)return `${first(in3[0].n)} moves into the top three in ${MONTH} ${ch.cat} with a win.`;
-  return `Points toward the ${MONTH} ${ch.cat} Championship are on the line.`}
+  return ''}
 function setAcc(cat){const a=ACC[cat]||ACC.Art;document.body.style.setProperty('--ember',a[0]);document.body.style.setProperty('--flame',a[1])}
 function profile(n){const p=P[n]||{w:0},cat=Object.keys(BASE).find(c=>raceMap(c).has(n))||(cur?cur.cat:'Art'),s=standingOf(n,cat);
   $('#profIn').innerHTML=`<div class="hd">${av(n,84)}<div><div class="nm3">${n}</div><div class="rk3">${rankOf(n).toUpperCase()}</div></div></div><div class="stats"><div><b>${p.w}</b><span>Wins</span></div><div><b>${s.pts}</b><span>Dec points</span></div><div><b>${s.place?ordP(s.place):'–'}</b><span>${cat} race</span></div></div>${p.bio?`<div class="bio">${p.bio}</div>`:'<div style="height:4px"></div>'}<div class="row2" style="padding:0 7px"><button class="btn sec" id="pfFollow">${following[n]?'Following ✓':'Follow '+first(n)}</button><button class="btn sec" id="pfClose">Close</button></div>${REAL?'':'<div class="note" style="margin-top:14px;text-align:center">Sample member. Illustrated portrait.</div>'}`;
@@ -493,21 +519,25 @@ const th=img=>img?`style="background-image:url(${img})"`:`style="background:line
 const ASH='<img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt="">';
 /* ---- main event: tightest race in voting (same idea as the app's existing rule) ---- */
 function mainEvent(){const v=CH.filter(c=>c.state==='vote'||c.state==='voted');if(!v.length)return null;return v.map(c=>{const r=ranked(c,'now'),tot=c.entries.reduce((a,e)=>a+e.now,0);return{c,gap:r[0].now-r[1].now,tot}}).sort((a,b)=>(b.tot>0)-(a.tot>0)||a.gap-b.gap||b.tot-a.tot)[0].c}
+function ashSay(text,clip){return `<div class="ashv" data-ash-clip="${clip||''}"><div class="pv"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""></div><div><div class="l" style="display:flex;align-items:center">Ash<span class="wave"><i></i><i></i><i></i><i></i></span></div><div class="t">${text}</div></div></div>`}
+function heroHtml(c){const es=c.entries.length?c.entries:[];if(!es.length)return `<div class="hero"><div class="bk" style="background:linear-gradient(150deg,var(--flame),#120a06 70%)"></div></div>`;
+  return `<div class="hero"><div class="bk" ${th(es[0].img)}></div>${es.map((e,i)=>`<div class="f ${i===0?'on':''}" data-bk="${e.img||''}">${e.txt?`<div class="tc">${String(e.txt).replace(/[<>&]/g,'').slice(0,400)}</div>`:`<img src="${e.img}" alt="" loading="${i?'lazy':'eager'}" onerror="this.style.opacity=0">`}<div class="by">${av(e.n,22)}${e.n}</div></div>`).join('')}</div>`}
+let heroT=null;function heroCycle(){clearInterval(heroT);heroT=setInterval(()=>{if(!$('#home').classList.contains('on'))return;$$('#home .hero').forEach(h=>{const fs=[...h.querySelectorAll('.f')];if(fs.length<2)return;const i=fs.findIndex(f=>f.classList.contains('on'));fs[i].classList.remove('on');const n=fs[(i+1)%fs.length];n.classList.add('on');if(n.dataset.bk)h.querySelector('.bk').style.backgroundImage=`url(${n.dataset.bk})`})},3800)}
 /* ---- home ---- */
 function avRow(c){return `<div class="ppl"><div class="avs">${c.entries.map(e=>`<span data-person="${e.n}">${av(e.n,38)}</span>`).join('')}</div><div class="nm2">${c.entries.map(e=>first(e.n)).join(' · ')}</div></div>`}
 const FL='<svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/></svg>';
 function accStyle(c){const a=ACC[c.cat]||ACC.Art;return `style="--ember:${a[0]};--flame:${a[1]}"`}
-function renderHome(){const main=mainEvent(),res=CH.filter(c=>c.state==='result'),live=CH.filter(c=>(c.state==='vote'||c.state==='voted')&&c!==main),open=CH.filter(c=>c.state==='open'),done=CH.filter(c=>c.state==='done');
+function renderHome(){const main=mainEvent(),res=CH.filter(c=>c.state==='result').slice(0,1),live=CH.filter(c=>(c.state==='vote'||c.state==='voted')&&c!==main),open=CH.filter(c=>c.state==='open'),done=CH.filter(c=>c.state==='done');
   let h='';
-  res.forEach(c=>{const p=c.entries.find(e=>e.id===(c.voted||c.mineId));h+=`<div class="hp res" ${accStyle(c)}><div class="bg1" ${th(p.img)}></div><div class="sh"></div><div class="tp"><span>${c.cat}</span><span class="pill q">Closed ${c.closeL}</span></div><div class="mid"><div class="ring" ${th(p.img)}></div><div class="eyebrow">${c.title}</div><div class="big A">Your result<br>is in</div><div class="s">${c.voted?`You backed ${p.n}. Did it hold?`:'Your entry was in this one.'}</div><button class="btn" data-open="${c.id}">Watch the count</button></div><div class="swipe">Swipe up for what's on now</div></div>`});
+  res.forEach(c=>{const p=c.entries.find(e=>e.id===(c.voted||c.mineId));h+=`<div class="hp res" ${accStyle(c)}><div class="bg1" ${th(p.img)}></div><div class="sh"></div><div class="tp"><span>${c.cat}</span><span class="pill q">Closed ${c.closeL}</span></div><div class="mid"><div class="ring" ${th(p.img)}></div><div class="eyebrow">${c.title}</div><div class="big A">Your result<br>is in</div><div class="s">${c.voted?`You backed ${p.n}. Did it hold?`:'Your entry was in this one.'}</div><button class="btn" data-open="${c.id}">Watch the result</button></div><div class="swipe">Swipe up for what's on now</div></div>`});
   const votePage=(c,isMain)=>{const r=ranked(c,'now'),tot=c.entries.reduce((a,e)=>a+e.now,0),gap=r[0].now-r[1].now;
-    return `<div class="hp" ${accStyle(c)}><div class="bgs">${c.entries.map(e=>`<div ${th(e.img)}></div>`).join('')}</div><div class="sh"></div><div class="tp"><span class="pill"><i></i>Voting now</span><span>${c.cat}${isMain?' · Main event':''}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="stk">${FL}<span>${stakeLine(c)}</span></div>${avRow(c)}<div class="mt"><b>${tot} votes</b> · ${gap?`${first(r[0].n)} leads by ${gap}`:'tied at the top'} · result at <b>${c.closeL}</b>${c.state==='voted'?' · you voted':''}</div><button class="btn" data-open="${c.id}">${c.state==='voted'?'See standings':'Watch &amp; vote'}</button></div></div>`};
+    return `<div class="hp" ${accStyle(c)}>${heroHtml(c)}<div class="sh"></div><div class="tp"><span class="pill"><i></i>Voting now</span><span>${c.cat}${isMain?' · Main event':''}</span></div><div class="bt"><div class="ttl A">${c.title}</div>${stakeLine(c)?`<div class="stk">${FL}<span>${stakeLine(c)}</span></div>`:''}<div class="mt"><b>${c.entries.length} contenders</b> · <b>${tot} votes</b> · ${gap?`${first(r[0].n)} leads by ${gap}`:'tied at the top'} · result at <b>${c.closeL}</b>${c.state==='voted'?' · you voted':''}</div><button class="btn" data-open="${c.id}">${c.state==='voted'?'See standings':'Watch &amp; vote'}</button></div></div>`};
   if(main)h+=votePage(main,true);
   live.forEach(c=>h+=votePage(c,false));
-  open.forEach(c=>{h+=`<div class="hp" ${accStyle(c)}><div class="bgs">${(c.entries.length?c.entries:[{}]).map(e=>`<div ${th(e.img)}></div>`).join('')}</div><div class="sh"></div><div class="tp"><span class="pill q">Taking entries</span><span>${c.cat}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="stk">${FL}<span>${c.rule||'Open to every member.'}</span></div>${c.entries.length?avRow(c):''}<div class="mt"><b>${c.entries.length+(c.entered?1:0)} in so far</b> · entries close ${c.closeL}${c.entered?' · you entered':''}</div><button class="btn" data-open="${c.id}">${c.entered?"See who's in":'Think you can beat these?'}</button></div></div>`});
-  done.forEach(c=>{const w=ranked(c,'fin')[0];h+=`<div class="hp" ${accStyle(c)}><div class="bg1" ${th(w.img)}></div><div class="sh"></div><div class="tp"><span class="pill q">Decided</span><span>${c.cat}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="ppl" data-person="${w.n}"><div class="avs"><span>${av(w.n,44)}</span></div><div class="nm2"><b style="font-size:16px;color:#fff">${w.n} won</b><br>${rankLine(w.n,c.cat)}${c.voted===w.id?' · your pick':''}</div></div><div class="mt"></div><button class="btn sec" data-open="${c.id}" style="width:calc(100% - 14px)">See the result</button></div></div>`});
+  open.forEach(c=>{h+=`<div class="hp" ${accStyle(c)}>${heroHtml(c)}<div class="sh"></div><div class="tp"><span class="pill q">Taking entries</span><span>${c.cat}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="stk">${FL}<span>${c.rule||'Open to every member.'}</span></div><div class="mt"><b>${c.entries.length+(c.entered?1:0)} in so far</b> · entries close ${c.closeL}${c.entered?' · you entered':''}</div><button class="btn" data-open="${c.id}">${c.entered?"See who's in":'Think you can beat these?'}</button></div></div>`});
+  done.forEach(c=>{const w=ranked(c,'fin')[0];h+=`<div class="hp" ${accStyle(c)}>${heroHtml({entries:[w]})}<div class="sh"></div><div class="tp"><span class="pill q">Decided</span><span>${c.cat}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="ppl" data-person="${w.n}"><div class="avs"><span>${av(w.n,44)}</span></div><div class="nm2"><b style="font-size:16px;color:#fff">${w.n} won</b><br>${rankLine(w.n,c.cat)}${c.voted===w.id?' · your pick':''}</div></div><div class="mt"></div><button class="btn sec" data-open="${c.id}" style="width:calc(100% - 14px)">See the result</button></div></div>`});
   h+=`<div class="hp end"><div style="padding:0 30px"><div class="eyebrow">You're caught up</div><div class="A" style="font-size:44px;margin:8px 0 10px">That's everything on now</div><div class="note" style="font-size:14.5px;margin-bottom:22px">Start a challenge and it shows up here for everyone.</div><button class="btn" id="endCreate">Start a challenge</button></div></div>`;
-  const el=$('#home');el.innerHTML=h;el.scrollTop=0;const ec=$('#endCreate');if(ec)ec.onclick=()=>$('#navCreate').click();
+  const el=$('#home');el.innerHTML=h;el.scrollTop=0;heroCycle();const ec=$('#endCreate');if(ec)ec.onclick=()=>$('#navCreate').click();
   const n=el.querySelectorAll('.hp').length;if(n>1){const f=el.querySelector('.hp:not(.res)');if(f&&!f.querySelector('.swipe')&&el.firstElementChild===f)f.insertAdjacentHTML('beforeend','<div class="swipe">Swipe up for more</div>')}}
 /* ---- you ---- */
 function renderYou(){const wait=CH.filter(c=>c.state==='voted'),res=CH.filter(c=>c.state==='result'),done=CH.filter(c=>c.state==='done'&&c.voted),ent=CH.filter(c=>c.entered&&c.state==='open');
@@ -566,7 +596,7 @@ $('#cPost').onclick=()=>{const title=$('#cTitle').value.trim();if(title.length<4
   play('strike');flash();goHome();const pages=$$('#home .hp'),i=pages.findIndex(p=>p.querySelector('.ttl')&&p.querySelector('.ttl').textContent===title.replace(/[<>&]/g,''));if(i>=0)$('#home').scrollTop=i*$('#home').clientHeight;
   toast(REAL?'Added to this preview only. It was not posted to staging.':'Posted to the sample Arena.')};
 /* ---- intro ---- */
-function intro(){show('intro');$('#ibg').innerHTML=E.map(e=>`<div ${th(e.img)}></div>`).join('');$('#iCat').textContent=(cur.cat+(cur===mainEvent()?' · Main event':'')).toUpperCase();$('#iTtl').textContent=cur.title;$('#iMt').textContent=stakeLine(cur);$('#iAsh').textContent=cur.ash||((LINES[cur.cat]||'Two at a time. Tap the one you think is better.')+(E.length>2?' Your final winner gets your vote.':' That one gets your vote.'));
+function intro(){show('intro');$('#ibg').innerHTML=E.map(e=>`<div ${th(e.img)}></div>`).join('');$('#iCat').textContent=(cur.cat+(cur===mainEvent()?' · Main event':'')).toUpperCase();$('#iTtl').textContent=cur.title;$('#iMt').textContent=stakeLine(cur)||`${E.length} contenders · one winner · you decide`;$('#iAshW').innerHTML=ashSay(cur.ash||((LINES[cur.cat]||'Two at a time. Tap the one you think is better.')+(E.length>2?' Your final winner gets your vote.':' That one gets your vote.')),'FO-'+cur.cat);
   const el=$('#intro');['.cat','.ttl','.mt','.ashl'].forEach(s=>{const n=el.querySelector(s);n.style.animation='none';void n.offsetWidth;n.style.animation=''});T(()=>play('strike',.9),450);el.onclick=()=>{clearT();startDuel()}}
 /* ---- duel ---- */
 let order,round,busy,wins;
@@ -626,8 +656,11 @@ function reveal(){clearT();show('rev');$('#win').classList.remove('on');$('#embe
   const fin={},v={};E.forEach(e=>{fin[e.id]=e.fin;v[e.id]=cur.real?0:e.now});const total=Object.values(fin).reduce((a,b)=>a+b,0);
   rows('#rowsB',v,{scale:fin});$('#revS').textContent=`${total} vote${total===1?'':'s'}. Voting is closed.`;
   $('#revT').textContent=cur.real?"Voting's closed. Let's count them.":`It's ${cur.closeL}. Voting's closed. Let's count them.`;T(()=>$('#revAsh').classList.add('on'),200);
+  const s=[...E].sort((a,b)=>fin[b.id]-fin[a.id]);const top2=[s[0].id,s[1].id];const margin=fin[s[0].id]-fin[s[1].id];
+  const close=total>=6&&margin<=Math.max(2,Math.round(total*.06));
+  if(!close){$('#revT').textContent="Voting's closed. Here's how it finished.";
+    T(()=>{play('roll',.6);climb(v,fin,fin,2200,()=>{$('#close').textContent=margin===0?'A tie at the top':`${s[0].n} by ${margin}`;play('strike');flash();T(()=>winner(false),1000)})},1400);return}
   play('tension',.55,true);
-  const s=[...E].sort((a,b)=>fin[b.id]-fin[a.id]);const top2=[s[0].id,s[1].id];
   const hold={};E.forEach(e=>hold[e.id]=top2.includes(e.id)?Math.max(v[e.id],Math.min(fin[e.id],Math.max(0,fin[s[1].id]-Math.min(4,Math.ceil(fin[s[1].id]/2))))):fin[e.id]);
   T(()=>{play('roll',.7);climb(v,hold,fin,3200,()=>{
     $$('#rowsB .rw').forEach(r=>r.classList.toggle('dim',!top2.includes(r.dataset.r)));
@@ -675,17 +708,17 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   const uids=[...new Set(ents.map(e=>e.user_id))];
   const allW=uids.length?await qIn('challenge_result_winners','user_id,challenge_id','user_id',uids):[];const wc={};allW.forEach(w=>wc[w.user_id]=(wc[w.user_id]||0)+1);
   for(const k in P)delete P[k];const nameOf={};
-  const person=pr=>{const n=(pr&&pr.name)||'Member';nameOf[pr&&pr.id]=n;if(!P[n])P[n]={w:wc[pr&&pr.id]||0,avatar:pr&&pr.avatar,uid:pr&&pr.id,bio:''};return n};
+  const person=pr=>{const n=(pr&&pr.name)||'Member';nameOf[pr&&pr.id]=n;if(!P[n])P[n]={w:wc[pr&&pr.id]||0,avatar:pr&&/^https?:\/\//.test(pr.avatar||'')?pr.avatar:null,uid:pr&&pr.id,bio:''};return n};
   const seen=seenSet(),now=Date.now(),out=[];
   for(const c of ch){const round=c.sd_phase==='voting'?(c.sd_round||0):0;
     const es=ents.filter(e=>e.challenge_id===c.id&&e.moderation_status!=='rejected'&&(e.sd_round||0)===round).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
     const cnt={};es.forEach(e=>cnt[e.id]=0);let myVote=null;votes.filter(v=>v.challenge_id===c.id&&(v.sd_round||0)===round).forEach(v=>{if(cnt[v.entry_id]!=null)cnt[v.entry_id]++;if(v.voter_id===ME&&cnt[v.entry_id]!=null)myVote=v.entry_id});
     const cw=wins.filter(w=>w.challenge_id===c.id);cw.forEach(w=>{if(cnt[w.entry_id]!=null&&w.vote_count!=null)cnt[w.entry_id]=Math.max(cnt[w.entry_id],w.vote_count)});
     let phase;if(c.sd_phase==='submitting')continue;else if(c.sd_phase==='voting')phase=now<new Date(c.voting_end)?'voting':'closed';else if(c.submission_deadline&&now<new Date(c.submission_deadline))phase='open';else if(es.length<2)continue;else phase=c.voting_end&&now<new Date(c.voting_end)?'voting':'closed';
-    if(phase==='closed'&&!res.some(r=>r.challenge_id===c.id))continue;
+    const rr=res.find(r=>r.challenge_id===c.id);if(phase==='closed'&&(!rr||!(Number(rr.winner_count)>0)))continue;
     const mine=es.find(e=>e.user_id===ME);
     const entries=es.map(e=>{const t=e.media_type==='image'?'photo':e.media_type;return{id:e.id,n:person(e.submitter||{id:e.user_id}),w:t==='text'?'':String(e.caption||'').slice(0,44),txt:t==='text'?String(e.caption||''):null,type:t,media:e.media_url,img:prev(e),now:cnt[e.id],fin:cnt[e.id]}});
-    let state;if(phase==='open')state='open';else if(phase==='voting')state=myVote?'voted':'vote';else state=((myVote||mine)&&!seen.has(c.id)&&now-new Date(c.voting_end)<14*864e5)?'result':'done';
+    let state;if(phase==='open')state='open';else if(phase==='voting')state=myVote?'voted':'vote';else state=((myVote||mine)&&!seen.has(c.id)&&now-new Date(c.voting_end)<3*864e5)?'result':'done';
     const end=phase==='open'?c.submission_deadline:c.voting_end;
     out.push({real:true,id:c.id,title:c.title,cat:c.category||'Open',rule:c.rules||'',round,state,voted:myVote,mineId:mine&&mine.id,entered:!!mine,closeAt:new Date(end),closeL:fmtT(end),end:new Date(end),champ:!!c.is_championship,entries,winId:cw[0]&&cw[0].entry_id,coWin:cw.length>1,score:cw.reduce((a,w)=>Math.max(a,Number(w.championship_score||0)),0)})}
   const done=out.filter(c=>c.state==='done').sort((a,b)=>b.end-a.end).slice(0,8);
@@ -701,8 +734,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').textContent='Not connected · v13';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v13':'Sample · v13';renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').textContent='Not connected · v14';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v14':'Sample · v14';renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
