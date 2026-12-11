@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>FlamesChallenge · The Bout (sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ember:#ff6a2c;--flame:#ff2d1f;--ink:#f7f2ea;--quiet:#b3a698;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.A{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+.scr{position:fixed;inset:0;display:none;overflow:hidden;background:#000}
+.scr.on{display:block}
+.tag{position:fixed;top:calc(var(--st) + 10px);left:50%;transform:translateX(-50%);z-index:90;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);border:1px dashed rgba(255,255,255,.4);padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.45);pointer-events:none}
+#mute{position:fixed;top:calc(var(--st) + 6px);right:12px;z-index:91;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+#mute svg{width:17px;height:17px;fill:#fff}
+.btn{display:block;width:100%;padding:17px 20px;border-radius:16px;background:linear-gradient(135deg,var(--ember),var(--flame));color:#fff;font-family:Anton,Impact,sans-serif;font-size:21px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 12px 34px rgba(255,70,30,.42)}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:rgba(255,255,255,.1);box-shadow:none;font-family:'DM Sans';font-weight:700;font-size:15px;letter-spacing:0;text-transform:none;padding:14px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
+
+/* ---------- card ---------- */
+#card{overflow-y:auto;background:radial-gradient(130% 60% at 50% 0%,#40160a 0%,#140806 50%,#000 100%)}
+#card .in{padding:calc(var(--st) + 44px) 16px calc(var(--sb) + 26px)}
+.brand{font-size:12px;font-weight:700;letter-spacing:.2em;color:#fff;opacity:.85}
+#card h1{font-size:58px;margin:6px 0 14px}
+.ash{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.ash img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--ember);flex:0 0 auto}
+.ash .l{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ember);text-transform:uppercase}
+.ash .t{font-size:16px;line-height:1.3;font-weight:500}
+.poster{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#111;box-shadow:0 26px 70px rgba(0,0,0,.7)}
+.slices{position:absolute;inset:0;display:flex}
+.slices div{flex:1;background-size:cover;background-position:center;transform:skewX(-7deg) scale(1.2);margin:0 -1px;border-left:2px solid #000}
+.poster .sh{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 34%,transparent 46%,rgba(0,0,0,.92))}
+.poster .tp{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:6px;background:var(--flame);padding:4px 9px;border-radius:99px}
+.live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.poster .bt{position:absolute;left:16px;right:16px;bottom:16px}
+.poster .ttl{font-size:50px;text-shadow:0 4px 26px rgba(0,0,0,.6)}
+.poster .mt{font-size:13.5px;color:#eadfd3;margin:8px 0 14px}
+.poster .mt b{color:#fff}
+.up{margin-top:22px}
+.up h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);margin:0 0 10px}
+.mini{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);margin-bottom:10px;width:100%;text-align:left}
+.mini .tm{font-family:Anton;font-size:22px;color:var(--ember);width:74px;flex:0 0 auto;line-height:1}
+.mini .tm small{display:block;font-family:'DM Sans';font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--quiet);margin-top:4px}
+.mini .n{font-family:Anton;font-size:21px;text-transform:uppercase;line-height:1.05}
+.mini .s{font-size:12.5px;color:var(--quiet);margin-top:3px}
+
+/* ---------- intro ---------- */
+#intro{display:none;align-items:center;justify-content:center;text-align:center}
+#intro.on{display:flex}
+#intro .bg{position:absolute;inset:-20px;display:flex;filter:blur(3px) brightness(.32);transform:scale(1.1)}
+#intro .bg div{flex:1;background-size:cover;background-position:center}
+#intro .c{position:relative;padding:0 22px}
+#intro .cat{font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--ember);opacity:0;animation:fadeUp .5s .15s forwards}
+#intro .ttl{font-size:84px;margin:10px 0;opacity:0;animation:slam .45s .55s cubic-bezier(.2,1.5,.4,1) forwards}
+#intro .mt{font-size:15px;color:#eadfd3;opacity:0;animation:fadeUp .5s 1.2s forwards}
+#intro .ashl{position:absolute;left:14px;right:14px;bottom:calc(var(--sb) + 28px);opacity:0;animation:fadeUp .5s 1.7s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(2.4)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+.lower{display:flex;gap:12px;align-items:center;background:rgba(10,6,4,.82);border:1px solid rgba(255,106,44,.45);border-left:4px solid var(--ember);padding:10px 12px;border-radius:14px;text-align:left;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lower img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:0 0 auto}
+.lower .l{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--ember);text-transform:uppercase}
+.lower .t{font-size:15px;line-height:1.28;font-weight:500}
+
+/* ---------- duel ---------- */
+#duel .hd{position:absolute;left:0;right:0;top:0;z-index:6;padding:calc(var(--st) + 40px) 16px 26px;background:linear-gradient(rgba(0,0,0,.8),transparent);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#duel .hd .q{font-size:26px}
+#duel .hd .r{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.85;text-align:right}
+.pips{display:flex;gap:4px;margin-top:5px;justify-content:flex-end}
+.pips i{width:16px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}.pips i.on{background:var(--ember)}
+.half{position:absolute;left:0;right:0;height:53%;overflow:hidden;background:#111}
+#hT{top:0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+#hB{bottom:0;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}
+.half .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
+.half .ph.outL{transform:translateX(-105%) rotate(-4deg)}
+.half .ph.outR{transform:translateX(105%) rotate(4deg)}
+.half .ph.inR{transform:translateX(105%)}.half .ph.inL{transform:translateX(-105%)}
+.half .nm{position:absolute;left:16px;z-index:3;display:flex;align-items:center;gap:9px;transition:opacity .25s}
+#hT .nm{bottom:calc(14% + 26px)}#hB .nm{bottom:calc(var(--sb) + 20px)}
+.nm .a{width:34px;height:34px;border-radius:50%;background:#000;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.nm .n{font-family:Anton;font-size:26px;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.8);line-height:1}
+.nm .w{font-size:12px;color:#f1e6da;text-shadow:0 1px 8px rgba(0,0,0,.9);margin-top:2px}
+.half .zm{position:absolute;right:14px;z-index:4;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+#hT .zm{bottom:calc(14% + 24px)}#hB .zm{bottom:calc(var(--sb) + 18px)}
+.zm svg{width:17px;height:17px;fill:#fff}
+.half .pick{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;opacity:0;background:rgba(255,90,30,.28);transition:opacity .15s}
+.half.won .pick{opacity:1}
+.pick span{font-family:Anton;font-size:58px;text-transform:uppercase;transform:rotate(-8deg);border:5px solid #fff;padding:2px 18px;border-radius:10px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+.half.stay::after{content:'YOUR PICK SO FAR';position:absolute;left:16px;top:16px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.14em;background:var(--ember);padding:4px 8px;border-radius:99px}
+#hT.stay::after{top:calc(var(--st) + 100px)}
+#hB.stay::after{top:calc(12% + 26px)}
+#vs{position:absolute;left:50%;top:50%;z-index:7;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:#000;border:3px solid var(--ember);display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:30px;box-shadow:0 0 0 6px rgba(0,0,0,.55),0 0 40px rgba(255,106,44,.6);pointer-events:none}
+#vs.hit{animation:hit .45s}
+@keyframes hit{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(-12deg)}100%{transform:scale(1)}}
+#hint{position:absolute;left:0;right:0;top:50%;margin-top:46px;z-index:7;text-align:center;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px #000;pointer-events:none;animation:blink 2s infinite}
+#quip{position:absolute;left:14px;right:14px;top:calc(var(--st) + 100px);z-index:8;opacity:0;transform:translateY(-10px);transition:.3s;pointer-events:none}
+#quip.on{opacity:1;transform:none}
+
+/* ---------- lightbox ---------- */
+#lb{z-index:80;background:#000}
+#lb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#lb .cap{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 22px);text-shadow:0 2px 12px #000}
+#lb .x{position:absolute;left:12px;top:calc(var(--st) + 6px);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);font-size:18px;z-index:2}
+
+/* ---------- lock ---------- */
+#lock .ph,#rev .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+#lock .ph{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+#lock .sh{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),transparent 30%,transparent 42%,rgba(0,0,0,.93) 78%)}
+#lock .tp{position:absolute;left:16px;right:16px;top:calc(var(--st) + 46px)}
+#lock .bt{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 20px)}
+#lock .big{font-size:60px;margin:4px 0 2px}
+#lock .w{color:#eadfd3;font-size:14px;margin-bottom:16px}
+#lock .alts{display:flex;gap:8px;margin:12px 0 0}
+#lock .alts button{flex:1;aspect-ratio:1;border-radius:12px;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.25);position:relative;overflow:hidden}
+#lock .alts button.sel{border-color:var(--ember);box-shadow:0 0 0 2px var(--ember)}
+#lock .alts span{position:absolute;left:0;right:0;bottom:0;font-size:10px;font-weight:700;background:rgba(0,0,0,.65);padding:3px 0;text-align:center}
+#lock .al{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);font-weight:700;margin-top:16px}
+#stamp{position:absolute;left:50%;top:40%;z-index:9;transform:translate(-50%,-50%) rotate(-10deg) scale(3);opacity:0;font-family:Anton;font-size:70px;text-transform:uppercase;color:#fff;border:7px solid #fff;border-radius:14px;padding:0 22px;white-space:nowrap;pointer-events:none;background:rgba(255,60,20,.35)}
+#stamp.on{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{to{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:85}
+#flash.on{animation:flash .5s}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+
+/* ---------- race / reveal ---------- */
+#race,#rev{background:radial-gradient(130% 60% at 50% 0%,#3a1408 0%,#120705 55%,#000 100%)}
+.rin{position:absolute;inset:0;padding:calc(var(--st) + 46px) 16px calc(var(--sb) + 18px);display:flex;flex-direction:column}
+.rin h2{font-size:44px;margin:6px 0 4px}
+.rin .sub{font-size:14.5px;color:#eadfd3;min-height:20px}
+.rows{position:relative;margin-top:18px;height:316px;flex:0 0 auto}
+.rw{position:absolute;left:0;right:0;height:70px;display:flex;align-items:center;gap:12px;transition:transform .6s cubic-bezier(.3,1.2,.4,1),opacity .4s}
+.rw .th{width:56px;height:70px;border-radius:10px;background-size:cover;background-position:center;flex:0 0 auto;border:2px solid transparent}
+.rw.me .th{border-color:var(--ember)}
+.rw .md{flex:1;min-width:0}
+.rw .n{font-family:Anton;font-size:21px;text-transform:uppercase;line-height:1;display:flex;gap:8px;align-items:center}
+.rw .n em{font:700 9.5px 'DM Sans';letter-spacing:.12em;background:var(--ember);padding:3px 6px;border-radius:99px;font-style:normal}
+.rw .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.rw .bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--ember),var(--flame));transition:width .5s}
+.rw .v{font-family:Anton;font-size:30px;width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.rw.dim{opacity:.35}
+.stake{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.stake .cd{font-family:Anton;font-size:34px;color:var(--ember);line-height:1;white-space:nowrap}
+.stake .t{font-size:13.5px;line-height:1.35;color:#eadfd3}
+.stake .t b{color:#fff}
+.rbt{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.skip{font-size:12px;color:var(--quiet);text-align:center;padding:8px;text-decoration:underline;text-underline-offset:3px}
+#rev .lower{margin-top:14px;opacity:0;transition:.4s}#rev .lower.on{opacity:1}
+#close{font-family:Anton;font-size:30px;text-align:center;color:var(--ember);margin-top:10px;min-height:36px;letter-spacing:.04em;text-transform:uppercase}
+#close.pulse{animation:blink .7s infinite}
+/* winner takeover */
+#win{position:absolute;inset:0;z-index:20;opacity:0;pointer-events:none;transition:opacity .5s;background:#000}
+#win.on{opacity:1;pointer-events:auto}
+#win .ph{animation:none;transform:scale(1.25);transition:transform 6s ease-out}
+#win.on .ph{transform:scale(1.04)}
+#win .sh{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 28%,transparent 36%,rgba(0,0,0,.95) 72%)}
+#win .tp{position:absolute;left:0;right:0;top:calc(var(--st) + 52px);text-align:center}
+#win .wd{font-size:92px;color:#fff;text-shadow:0 0 50px rgba(255,90,30,.9),0 6px 30px rgba(0,0,0,.6);transform:scale(.3);opacity:0}
+#win.on .wd{animation:slam .5s .25s cubic-bezier(.2,1.5,.4,1) forwards}
+#win .bt{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 16px)}
+#win .who{font-size:46px}
+#win .ln{font-size:14.5px;color:#eadfd3;margin-top:4px}
+#win .you{margin:12px 0;padding:12px 14px;border-radius:14px;background:rgba(255,106,44,.16);border:1px solid rgba(255,106,44,.5);font-size:15px;font-weight:500;opacity:0;transform:translateY(12px);transition:.5s 1.8s}
+#win.on .you{opacity:1;transform:none}
+#win .you b{font-family:Anton;font-size:22px;text-transform:uppercase;display:block;font-weight:400;letter-spacing:.02em}
+#win .earn{font-size:13px;color:#eadfd3;margin-bottom:12px;opacity:0;transition:.5s 2.4s}
+#win.on .earn{opacity:1}
+#win .earn b{color:#fff}
+#win .acts{opacity:0;transition:.5s 3s;display:flex;flex-direction:column;gap:9px}
+#win.on .acts{opacity:1}
+.row2{display:flex;gap:9px}.row2 .btn{flex:1}
+#embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#embers i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffb070;box-shadow:0 0 10px 3px rgba(255,120,40,.8);animation:rise linear forwards}
+@keyframes rise{to{transform:translate(var(--dx),-105vh) scale(.3);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(var(--sb) + 22px);transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#fff;color:#111;font-size:14px;font-weight:600;padding:11px 16px;border-radius:14px;z-index:95;max-width:88%;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="tag">Sample bout</div>
+<button id="mute" aria-label="Sound"></button>
+
+<section class="scr on" id="card"><div class="in">
+  <div class="brand">FLAMESCHALLENGE</div>
+  <h1 class="A">Tonight's<br>card</h1>
+  <div class="ash"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash · your host</div><div class="t">Three bouts on the card. The main event closes at <span class="closeT">9:00 PM</span>, and it's tight.</div></div></div>
+  <div class="poster">
+    <div class="slices" id="slices"></div><div class="sh"></div>
+    <div class="tp"><span class="live"><i></i>Voting now</span><span>Art · Main event</span></div>
+    <div class="bt"><div class="ttl A">Paint the<br>sunset</div><div class="mt"><b>4 contenders</b> · <b>212 votes</b> · leader up by 3 · closes <span class="closeT">9:00 PM</span></div><button class="btn" id="enter">Enter the bout</button></div>
+  </div>
+  <div class="up"><h3>Also on the card</h3>
+    <button class="mini" data-mini><div class="tm">10:30<small>PM RESULT</small></div><div><div class="n">30-second footwork</div><div class="s">Dance · 6 contenders · voting now</div></div></button>
+    <button class="mini" data-mini><div class="tm">OPEN<small>TAKING ENTRIES</small></div><div><div class="n">Best homemade pasta</div><div class="s">Cooking · 3 in so far · think you can beat them?</div></div></button>
+  </div>
+</div></section>
+
+<section class="scr" id="intro"><div class="bg" id="ibg"></div><div class="c"><div class="cat">ART · MAIN EVENT</div><div class="ttl A">Paint the sunset</div><div class="mt">4 contenders · one winner · you decide</div></div>
+  <div class="ashl"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t">Two at a time. Tap the one you'd hang on your wall. Last one standing gets your vote.</div></div></div></div></section>
+
+<section class="scr" id="duel">
+  <div class="hd"><div class="q A">Which is better?</div><div class="r"><span id="rnd">Round 1 of 3</span><div class="pips" id="pips"></div></div></div>
+  <div class="half" id="hT"><div class="ph"></div><div class="pick"><span>Mine</span></div><div class="nm"></div><button class="zm" data-zoom="T"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
+  <div class="half" id="hB"><div class="ph"></div><div class="pick"><span>Mine</span></div><div class="nm"></div><button class="zm" data-zoom="B"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button></div>
+  <div id="vs">VS</div><div id="hint">Tap your pick</div>
+  <div id="quip"><div class="lower"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t" id="quipT"></div></div></div></div>
+</section>
+
+<section class="scr" id="lb"><button class="x" id="lbx">✕</button><img id="lbi" alt=""><div class="cap"><div class="A" id="lbn" style="font-size:30px"></div><div id="lbw" style="font-size:13px;color:#eadfd3"></div></div></section>
+
+<section class="scr" id="lock"><div class="ph" id="lph"></div><div class="sh"></div>
+  <div class="tp"><div class="eyebrow">Your champion</div></div>
+  <div id="stamp">Locked</div>
+  <div class="bt"><div class="eyebrow" id="lby"></div><div class="big A" id="lnm"></div><div class="w" id="lw"></div>
+    <button class="btn" id="lockBtn">Lock in my vote</button>
+    <div class="al">Or back someone else</div><div class="alts" id="alts"></div></div>
+</section>
+
+<section class="scr" id="race"><div class="rin">
+  <div class="eyebrow">Your vote is in</div><h2 class="A" id="raceH">The race right now</h2><div class="sub" id="raceS"></div>
+  <div class="rows" id="rowsA"></div>
+  <div class="stake"><div class="cd" id="cd">--:--</div><div class="t"><b>Result at <span class="closeT">9:00 PM</span>.</b> Ash calls it. You can switch your vote until then.</div></div>
+  <div class="rbt"><button class="btn" id="remind">Remind me at 9</button><button class="skip" id="skip">Sample only: jump ahead to 9:00 PM</button></div>
+</div></section>
+
+<section class="scr" id="rev"><div class="rin">
+  <div class="eyebrow">Paint the sunset · final</div><h2 class="A" id="revH">The count</h2><div class="sub" id="revS"></div>
+  <div class="rows" id="rowsB"></div>
+  <div id="close"></div>
+  <div class="lower" id="revAsh"><img src="cn-assets/v1/ash-stills/cn-ash-male-still.webp" alt=""><div><div class="l">Ash</div><div class="t" id="revT"></div></div></div>
+</div>
+  <div id="win"><div class="ph" id="wph"></div><div class="sh"></div><div id="embers"></div>
+    <div class="tp"><div class="eyebrow" style="color:#fff">Paint the sunset</div><div class="wd A">Winner</div></div>
+    <div class="bt"><div class="who A" id="wn"></div><div class="ln" id="wl"></div>
+      <div class="you" id="wy"></div>
+      <div class="earn" id="we"></div>
+      <div class="acts"><div class="row2"><button class="btn sec" id="follow">Follow Devon</button><button class="btn sec" id="again">Back to the card</button></div><button class="btn" id="beat">Think you can beat it?</button></div>
+    </div>
+  </div>
+</section>
+<div id="flash"></div><div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=[
+ {id:'a',n:'Maya R.',w:'Harbor Light',img:'bout-assets/s1.jpg',now:58,fin:79},
+ {id:'b',n:'Devon C.',w:'Blue Ridge',img:'bout-assets/s2.jpg',now:61,fin:82},
+ {id:'c',n:'Aria K.',w:'Rush Hour',img:'bout-assets/s3.jpg',now:55,fin:71},
+ {id:'d',n:'Rico D.',w:'Dry Heat',img:'bout-assets/s4.jpg',now:38,fin:44}];
+const by=id=>E.find(e=>e.id===id);
+let pick=null,locked=false,timers=[];
+const T=(f,ms)=>timers.push(setTimeout(f,ms));
+const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+/* ---- sound ---- */
+const SND={};let muted=false;
+['strike','rise','roll','tada','tension','final'].forEach(k=>{const a=new Audio('cn-assets/v1/audio/cn-'+k+'.mp3');a.preload='auto';SND[k]=a});
+function play(k,vol=1,loop=false){if(muted)return;const a=SND[k];if(!a)return;try{a.pause();a.currentTime=0;a.volume=vol;a.loop=loop;a.play().catch(()=>{})}catch(e){}}
+function stop(k){try{SND[k].pause()}catch(e){}}
+function tick(f=880,d=.05,v=.06){if(muted)return;try{tick.c=tick.c||new (window.AudioContext||window.webkitAudioContext)();const c=tick.c,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function muteIcon(){$('#mute').innerHTML=muted?'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>'}
+$('#mute').onclick=()=>{muted=!muted;if(muted)Object.values(SND).forEach(a=>a.pause());muteIcon()};muteIcon();
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function flash(){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+/* ---- close time ---- */
+function closeAt(){const d=new Date();d.setHours(21,0,0,0);if(d-Date.now()<20*60e3)d.setDate(d.getDate()+1);return d}
+function cdTick(){const ms=closeAt()-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);$('#cd').textContent=(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s).padStart(2,'0')}
+setInterval(cdTick,1000);cdTick();
+/* ---- card ---- */
+$('#slices').innerHTML=E.map(e=>`<div style="background-image:url(${e.img})"></div>`).join('');
+$('#ibg').innerHTML=E.map(e=>`<div style="background-image:url(${e.img})"></div>`).join('');
+$$('[data-mini]').forEach(b=>b.onclick=()=>toast('Only the main event is playable in this sample.'));
+$('#enter').onclick=()=>{intro()};
+function intro(){clearT();show('intro');const el=$('#intro');el.innerHTML=el.innerHTML;T(()=>play('strike',.9),450);T(startDuel,4200);el.onclick=()=>{clearT();startDuel()}}
+/* ---- duel ---- */
+let order,champ,chal,round,busy;
+function setHalf(h,e,cls){const el=$(h),ph=el.querySelector('.ph');ph.className='ph '+(cls||'');ph.style.backgroundImage=`url(${e.img})`;el.dataset.id=e.id;el.querySelector('.nm').innerHTML=`<div class="a">${e.n[0]}</div><div><div class="n">${e.n}</div><div class="w">“${e.w}”</div></div>`;if(cls)requestAnimationFrame(()=>requestAnimationFrame(()=>ph.className='ph'))}
+function pips(){$('#pips').innerHTML=[0,1,2].map(i=>`<i class="${i<round?'on':''}"></i>`).join('');$('#rnd').textContent=`Round ${Math.min(round+1,3)} of 3`}
+function startDuel(){clearT();show('duel');order=[...E].sort(()=>Math.random()-.5);round=0;busy=false;champ=null;
+  $('#hT').classList.remove('stay','won');$('#hB').classList.remove('stay','won');
+  setHalf('#hT',order[0],'inL');setHalf('#hB',order[1],'inR');pips();play('rise',.5);$('#hint').style.display=''}
+const QUIPS=["Bold. Let's see if it survives the next one.","Still standing. One more challenger.","That's your champion."];
+function choose(side){if(busy)return;busy=true;$('#hint').style.display='none';
+  const W=side==='T'?$('#hT'):$('#hB'),L=side==='T'?$('#hB'):$('#hT');
+  W.classList.add('won');$('#vs').classList.remove('hit');void $('#vs').offsetWidth;$('#vs').classList.add('hit');play('strike',.8);flash();
+  champ=by(W.dataset.id);round++;pips();
+  T(()=>{L.querySelector('.ph').classList.add(side==='T'?'outR':'outL');L.querySelector('.nm').style.opacity=0},350);
+  $('#quipT').textContent=QUIPS[round-1];T(()=>$('#quip').classList.add('on'),450);
+  T(()=>{$('#quip').classList.remove('on');W.classList.remove('won');
+    if(round>=3){pick=champ.id;toLock();return}
+    W.classList.add('stay');L.classList.remove('stay');L.querySelector('.nm').style.opacity=1;
+    setHalf('#'+L.id,order[round+1],side==='T'?'inR':'inL');play('rise',.35);busy=false},1700)}
+$('#hT').onclick=e=>{if(e.target.closest('.zm'))return;choose('T')};
+$('#hB').onclick=e=>{if(e.target.closest('.zm'))return;choose('B')};
+$$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);$('#lbi').src=e.img;$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
+$('#lbx').onclick=()=>$('#lb').classList.remove('on');
+/* ---- lock ---- */
+function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.img})`;$('#lph').style.animation='none';void $('#lph').offsetWidth;$('#lph').style.animation='';
+  $('#lby').textContent='“'+e.w+'”';$('#lnm').textContent=e.n;$('#lw').textContent=pick===champ.id?'Beat all three challengers in your bracket.':'Your call. One vote, any contender.';
+  $('#alts').innerHTML=E.map(x=>`<button data-alt="${x.id}" class="${x.id===pick?'sel':''}" style="background-image:url(${x.img})"><span>${x.n.split(' ')[0]}</span></button>`).join('');
+  $$('[data-alt]').forEach(b=>b.onclick=()=>{pick=b.dataset.alt;tick(660);paintLock()})}
+function toLock(){show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
+$('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabled=true;locked=true;$('#stamp').classList.add('on');play('strike');flash();T(toRace,1300)};
+/* ---- rows ---- */
+function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
+  const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);
+  if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" style="background-image:url(${e.img})"></div><div class="md"><div class="n">${e.n}${e.id===pick?'<em>YOUR VOTE</em>':''}</div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
+  E.forEach(e=>{const r=el.querySelector(`[data-r="${e.id}"]`);r.classList.toggle('me',e.id===pick);r.style.transform=`translateY(${sorted.indexOf(e)*80}px)`;r.querySelector('i').style.width=(vals[e.id]/max*100)+'%';r.querySelector('.v').textContent=vals[e.id]})}
+function toRace(){show('race');$('#rowsA').innerHTML='';const v={};E.forEach(e=>v[e.id]=e.now);rows('#rowsA',v);
+  const me=by(pick);$('#raceS').textContent='Counting your vote…';
+  T(()=>{v[pick]++;rows('#rowsA',v);tick(1040,.12,.1);const s=[...E].sort((a,b)=>v[b.id]-v[a.id]);const pos=s.indexOf(me),lead=s[0],gap=v[lead.id]-v[me.id];
+    $('#raceS').textContent=pos===0?(v[s[0].id]===v[s[1].id]?`${me.n} is tied for the lead.`:`${me.n} leads by ${v[s[0].id]-v[s[1].id]}.`):`${me.n} is ${gap} behind ${lead.n}.`},900)}
+$('#remind').onclick=()=>toast("In the real app you'd get a nudge just before 9. Sample only.");
+$('#skip').onclick=reveal;
+/* ---- reveal ---- */
+function reveal(){clearT();show('rev');$('#win').classList.remove('on');$('#embers').innerHTML='';$('#rowsB').innerHTML='';$('#close').textContent='';$('#close').classList.remove('pulse');$('#revAsh').classList.remove('on');
+  const fin={};E.forEach(e=>fin[e.id]=e.fin+(e.id===pick?1:0));const total=Object.values(fin).reduce((a,b)=>a+b,0);
+  const v={};E.forEach(e=>v[e.id]=e.now+(e.id===pick?1:0));rows('#rowsB',v,{scale:fin});
+  $('#revH').textContent='The count';$('#revS').textContent=`${total} votes. Polls are closed.`;
+  $('#revT').textContent="It's 9 o'clock. Voting's closed. Let's count them.";T(()=>$('#revAsh').classList.add('on'),200);
+  play('tension',.55,true);
+  const s=[...E].sort((a,b)=>fin[b.id]-fin[a.id]);const top2=[s[0].id,s[1].id];
+  // phase 1: everyone climbs to ~88% of final, top two hold just short
+  const hold={};E.forEach(e=>hold[e.id]=top2.includes(e.id)?Math.min(fin[e.id],fin[s[1].id]-4):fin[e.id]);
+  T(()=>{play('roll',.7);climb(v,hold,fin,3200,()=>{
+    $$('#rowsB .rw').forEach(r=>r.classList.toggle('dim',!top2.includes(r.dataset.r)));
+    $('#revT').textContent=`It's down to ${s[0].n.split(' ')[0]} and ${s[1].n.split(' ')[0]}. Last votes coming in.`;$('#close').textContent='Too close to call';$('#close').classList.add('pulse');
+    T(()=>{play('roll',.9);climb(hold,fin,fin,2600,()=>{stop('tension');$('#close').classList.remove('pulse');$('#close').textContent=`${s[0].n} by ${fin[s[0].id]-fin[s[1].id]}`;play('strike');flash();T(()=>winner(s,fin,total),1100)})},1900)})},1600)}
+function climb(from,to,scale,dur,done){const t0=performance.now();const cur={};let last=0,lastO=0,order=[...E].sort((a,b)=>from[b.id]-from[a.id]);
+  (function step(t){const p=Math.min(1,(t-t0)/dur);E.forEach(e=>{const jitter=p<1?Math.sin((t/170)+e.fin)*0.04:0;cur[e.id]=Math.round(from[e.id]+(to[e.id]-from[e.id])*Math.min(1,Math.max(0,p*(1+jitter))))});
+    if(t-lastO>650){order=[...E].sort((a,b)=>cur[b.id]-cur[a.id]||order.indexOf(a)-order.indexOf(b));lastO=t}rows('#rowsB',cur,{scale,order});if(t-last>90){tick(700+p*500,.03,.035);last=t}
+    if(p<1)requestAnimationFrame(step);else{rows('#rowsB',to,{scale});done()}})(t0)}
+function winner(s,fin,total){const w=s[0],me=by(pick),pos=s.indexOf(me);
+  $('#wph').style.backgroundImage=`url(${w.img})`;$('#wn').textContent=w.n;$('#wl').textContent=`“${w.w}” · ${fin[w.id]} votes · won by ${fin[w.id]-fin[s[1].id]}`;
+  $('#wy').innerHTML=pos===0?`<b>Your pick won</b>You backed ${w.n.split(' ')[0]} before the final count.`:`<b>Your pick finished ${['1st','2nd','3rd','4th'][pos]}</b>${me.n} ended ${fin[w.id]-fin[me.id]} vote${fin[w.id]-fin[me.id]===1?'':'s'} short of the win.`;
+  $('#we').innerHTML=`${w.n.split(' ')[0]} earns <b>25 points</b> toward December's Art Championship: beat 3 competitors, ${total} voters.`;
+  $('#follow').textContent='Follow '+w.n.split(' ')[0];
+  $('#win').classList.add('on');play('tada');T(()=>play('final',.6),900);
+  const em=$('#embers');for(let i=0;i<46;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.setProperty('--dx',(Math.random()*120-60)+'px');d.style.animationDuration=(2.5+Math.random()*3.5)+'s';d.style.animationDelay=(Math.random()*2.5)+'s';em.appendChild(d)}}
+$('#follow').onclick=function(){this.textContent='Following ✓';toast('Their next entry will lead your card. Sample only.')};
+$('#again').onclick=()=>{Object.values(SND).forEach(a=>a.pause());clearT();show('card')};
+$('#beat').onclick=()=>toast('This would open a new sunset challenge with you as the first contender. Sample only.');
+document.addEventListener('gesturestart',e=>e.preventDefault());
+</script>
+</body>
+</html>
