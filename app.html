@@ -697,6 +697,7 @@ body:has(#crown.on) #mute{display:none}
 .yhead .yr{display:flex;align-items:center;flex-wrap:wrap}
 .ynx{display:flex;align-items:center;gap:10px;margin-top:2px}.ynx .rki{opacity:.55;margin:0}
 #prof .hd .rk3{display:flex;align-items:center}
+#prof{z-index:97!important}
 /* v61 profile */
 .pban{height:190px!important}
 .pwg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
@@ -1171,12 +1172,12 @@ function profile(n){const p=P[n]||{w:0},cats=Object.keys(BASE).filter(c=>raceMap
   <div class="pbody"><div class="pav ${hk?'hof':''}" ${p.avatar?`data-lb="${p.avatar}"`:''}>${av0(n,96)}</div>
   <div class="pnm A">${n}</div>
   <div class="prk ${hk?'hof':''}">${rankImg(rankKey(n),40)}<span>${rankOf(n)}</span>${isMe(n)?'<em>That\'s you</em>':''}</div>
-  <div class="pst">${tl?stat(tl,tl===1?'Title':'Titles',1):''}${stat(p.w,p.w===1?'Win':'Wins')}${stat(s.pts,MONTH.slice(0,3)+' points')}${stat(s.place?ordP(s.place):'–','in '+cat)}</div>
+  <div class="pst">${tl?stat(tl,tl===1?'Title':'Titles',1):''}${stat(p.w,p.w===1?'Win':'Wins')}${s.pts||s.place?stat(s.pts,MONTH.slice(0,3)+' points')+stat(s.place?ordP(s.place):'–','in '+cat):stat(work.length,work.length===1?'Entry':'Entries')}</div>
   ${p.bio?`<div class="bio">${p.bio}</div>`:''}
   ${isMe(n)?'':`<button class="btn" id="pfFollow" style="margin-bottom:20px">${following[n]?'Following ✓':'Follow '+first(n)}</button>`}
-  ${work.length?`<div class="pwl">${isMe(n)?'Your':first(n)+"'s"} entries · ${work.length}</div><div class="pwg">${work.slice(0,9).map(x=>`<button data-open="${x.c.id}" class="${x.won?'won':''}"><i ${vis(x)?`style="background-image:url('${x.e.img}')"`:`style="background:linear-gradient(150deg,${(ACC[x.c.cat]||ACC.Art)[1]},#141110)"`}>${vis(x)?'':`<u>${x.e.type==='text'?'✍️':x.e.type==='audio'?'🎧':'🎬'}</u>`}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('')}</div>`:''}
+  ${work.length?`<div class="pwl">${isMe(n)?'Your':first(n)+"'s"} entries · ${work.length}</div><div class="pwg">${work.slice(0,9).map(x=>`<button data-open="${x.c.id}" class="${x.won?'won':''}"><i ${vis(x)?`data-fit="${x.e.img}" style="background-image:url('${x.e.img}')"`:`style="background:linear-gradient(150deg,${(ACC[x.c.cat]||ACC.Art)[1]},#141110)"`}>${vis(x)?'':`<u>${x.e.type==='text'?'✍️':x.e.type==='audio'?'🎧':'🎬'}</u>`}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('')}</div>`:''}
   ${REAL?'':'<div class="note" style="margin-top:12px;text-align:center">Sample member. Illustrated portrait.</div>'}</div>`;
-  $$('#profIn [data-open]').forEach(b=>b.addEventListener('click',()=>$('#prof').classList.remove('on')));
+  $$('#profIn [data-open]').forEach(b=>b.addEventListener('click',()=>$('#prof').classList.remove('on')));setTimeout(()=>$$('#profIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
   $('#prof').classList.add('on');$('#pfClose').onclick=()=>$('#prof').classList.remove('on');if($('#pfFollow'))$('#pfFollow').onclick=async function(){const on=!following[n];following[n]=on;this.textContent=on?'Following ✓':'Follow '+first(n);if(REAL&&p.uid&&p.uid!==ME){const r=on?await db.from('follows').insert({follower_id:ME,followee_id:p.uid}):await db.from('follows').delete().eq('follower_id',ME).eq('followee_id',p.uid);if(r.error)toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}}}
 document.addEventListener('click',e=>{const L=e.target.closest('[data-lb]');if(L){e.stopPropagation();$('#lb img').src=L.dataset.lb;$('#lb').classList.add('on');return}if(e.target.closest('#lb')){e.stopPropagation();$('#lb').classList.remove('on');return}const en=e.target.closest('[data-entry]');if(en&&cur){const x=cur.entries.find(z=>z.id===en.dataset.entry);if(x){e.stopPropagation();openEntry(x);return}}if(e.target.id==='prof'){$('#prof').classList.remove('on');return}const p=e.target.closest('[data-person]');if(p&&p.dataset.person){e.stopPropagation();e.preventDefault();profile(p.dataset.person)}},true);
 /* ---- sound ---- */
@@ -1383,7 +1384,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 61</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 62</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 const CN_DATE=new Date('2027-01-05T20:00:00-05:00');
 function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e5)),cats=[];
@@ -1552,8 +1553,8 @@ $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabl
   const isNew=changed;cur.voted=pick;cur.state='voted';if(REAL&&changed)saveVote(cur,pick);$('#stamp').classList.add('on');play('strike');flash();T(()=>toRace(isNew),1300)};
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
-  const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);el.style.height=(E.length*90)+'px';
-  if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} data-entry="${e.id}"></div><div class="md"><div class="n">${e.n}${e.id===cur.mineId?'<em>YOUR ENTRY</em>':e.id===pick?'<em>YOUR VOTE</em>':''}<small data-person="${e.n}">${rankImg(rankKey(e.n),18)}${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
+  const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);el.style.height=(E.length*90)+'px';if(!el.children.length)setTimeout(()=>el.querySelectorAll('[data-fit]').forEach(x=>fitBg(x,x.dataset.fit)),80);
+  if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} ${e.img?`data-fit="${e.img}"`:''} data-entry="${e.id}"></div><div class="md"><div class="n">${e.n}${e.id===cur.mineId?'<em>YOUR ENTRY</em>':e.id===pick?'<em>YOUR VOTE</em>':''}<small data-person="${e.n}">${rankImg(rankKey(e.n),18)}${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
   E.forEach(e=>{const r=el.querySelector(`[data-r="${e.id}"]`);r.classList.toggle('me',e.id===pick||e.id===cur.mineId);r.style.transform=`translateY(${sorted.indexOf(e)*90}px)`;r.classList.toggle('ld',sorted[0]===e&&vals[e.id]>0&&!(sorted[1]&&vals[sorted[1].id]===vals[e.id]));r.querySelector('i').style.width=(vals[e.id]/max*100)+'%';r.querySelector('.v').textContent=vals[e.id]})}
 function raceSay(t){$('#raceAsh').innerHTML=ashSay(t,'standings')}
 function raceLine(v){if(cur.mineId){const c2={...cur,entries:E.map(e=>({...e,now:v[e.id]}))};return myLine(c2)}return pick?callout(v):''}
@@ -1665,8 +1666,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v61';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v61':'Sample · v61';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v62';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v62':'Sample · v62';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
