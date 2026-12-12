@@ -387,6 +387,9 @@ img.av{object-fit:cover;background:#2a221c}
 #open .btn{box-shadow:7px 7px 0 #4fc3f7}
 #open .btn.sec{box-shadow:none}
 
+#rev .rin>.eyebrow,#rev .rin>.sub{display:none}
+#revAsh .l{display:none!important}
+
 /* v31 inside screens */
 #intro .bg{filter:blur(14px) brightness(.38)!important}
 #intro .bg div{flex:1}
@@ -559,10 +562,10 @@ img.av{object-fit:cover;background:#2a221c}
 </div>
   <div id="win"><div class="ph" id="wph"></div><div class="sh"></div><div id="embers"></div>
     <div class="tp"><div class="eyebrow chT" style="color:#fff"></div><div class="wd A">Winner</div></div>
-    <div class="bt"><div class="whoRow" data-person id="wpr"><span class="avw" id="wav"></span><div><div class="who A" id="wn"></div><div class="rkl" id="wrk"></div></div></div><div class="ln" id="wl"></div>
+    <div class="bt"><div class="whoRow" data-person id="wpr"><span class="avw" id="wav"></span><div><div class="who A" id="wn"></div><div class="rkl" id="wrk"></div></div></div><div class="ln" id="wl" style="display:none"></div><div class="aa" id="wAsh" style="margin:12px 0 14px"></div>
       <div class="you" id="wy"></div>
       <div class="earn" id="we"></div>
-      <div class="acts"><div class="row2"><button class="btn sec" id="wEntry">🔥 💬 Entry</button><button class="btn sec" id="follow"></button></div><button class="btn sec" id="again" style="width:calc(100% - 14px)">More challenges</button><button class="btn" id="beat">Think you can beat it?</button></div>
+      <div class="acts"><button class="btn" id="again">More challenges</button><div class="row2"><button class="btn sec" id="wEntry">See the entry</button><button class="btn sec" id="follow"></button></div><button id="beat" style="display:none"></button></div>
     </div>
   </div>
 </section>
@@ -758,12 +761,14 @@ $('#enX').onclick=()=>{if(!enBusy)$('#entr').classList.remove('on')};$('#enGo').
 function avRow(c){return `<div class="ppl"><div class="avs">${c.entries.map(e=>`<span data-person="${e.n}">${av(e.n,38)}</span>`).join('')}</div><div class="nm2">${c.entries.map(e=>first(e.n)).join(' · ')}</div></div>`}
 const FL='<svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/></svg>';
 function accStyle(c){const a=ACC[c.cat]||ACC.Art;return `style="--ember:${a[0]};--flame:${a[1]}"`}
+function myStand(c,key){const me=c.entries.find(e=>e.id===c.mineId);if(!me)return null;const k=key||'now',s=[...c.entries].sort((a,b)=>b[k]-a[k]),tot=s.reduce((a,e)=>a+e[k],0),top=s[0][k],pos=s.filter(e=>e[k]>me[k]).length+1,tied=s.filter(e=>e[k]===me[k]).length>1,lead=s[0];return{me,tot,pos,tied,gap:top-me[k],ahead:pos===1&&s[1]?me[k]-s[1][k]:0,lead}}
+function myLine(c){const m=myStand(c);if(!m)return '';if(!m.tot)return 'No votes on yours yet.';if(m.pos===1)return m.tied?"You're tied for the lead.":`You lead by ${m.ahead}.`;return `You're ${ordn(m.pos-1)||m.pos+'th'}, ${m.gap} behind ${first(m.lead.n)}.`}
 function ashArena(c,kind){const r=c.entries.length>1?ranked(c,'now'):[],tot=c.entries.reduce((a,e)=>a+(e.now||0),0),gap=r.length>1?r[0].now-r[1].now:0,t=(/^\d/.test(c.closeL)?'at ':'')+c.closeL;
   if(kind==='res')return c.voted&&c.voted===c.mineId?'Your entry\'s result is in.':c.voted?'Your pick\'s result is in.':'Your entry\'s result is in.';
   if(kind==='done'){const w=ranked(c,'fin')[0];return isMe(w.n)?'You won this one.':`${first(w.n)} won this one.`}
   if(kind==='open'){const n=c.entries.length+(c.entered&&!c.mineId?1:0);if(c.entered)return `You're in. Voting opens ${t}.`;return n?`${n} in so far. Entries close ${t}.`:`Nobody's in yet. Entries close ${t}.`}
-  if(c.state==='voted')return `Your vote's in. Result ${t}.`;
-  if(c.mineId)return `You're in this one. Voting ends ${t}.`;
+  if(c.state==='voted'&&!c.mineId)return `Your vote's in. Result ${t}.`;
+  if(c.mineId)return `${myLine(c)} Voting ends ${t}.`;
   if(!tot)return `No votes yet. Voting ends ${t}.`;
   if(!gap)return `It's tied. Voting ends ${t}.`;
   if(gap<=2)return `${first(r[0].n)} leads by ${gap}. Voting ends ${t}.`;
@@ -772,7 +777,7 @@ function renderHome(){const main=mainEvent(),res=CH.filter(c=>c.state==='result'
   let h='';
   res.forEach(c=>{const p=c.entries.find(e=>e.id===(c.voted||c.mineId));h+=`<div class="hp res" ${accStyle(c)}>${heroHtml({entries:[p]})}<div class="sh"></div><div class="tp"><span></span><span>${c.cat}${mtTag(c)}</span></div><div class="mid"><div class="big A">${c.title}</div><div class="aa">${ashSay(ashArena(c,'res'),'arena-result')}</div><button class="btn" data-open="${c.id}">Watch the result</button></div><div class="swipe">Swipe up for what's on now</div></div>`});
   const votePage=(c,isMain)=>{const r=ranked(c,'now'),tot=c.entries.reduce((a,e)=>a+e.now,0),gap=r[0].now-r[1].now;
-    return `<div class="hp" ${accStyle(c)}>${heroHtml(c)}<div class="sh"></div><div class="tp"><span style="display:flex;gap:6px">${c.champ?'<span class="pill ch">👑 Championship</span>':''}${c.mineId?'<span class="pill" style="background:#f7f2ea;color:#140805">You\'re in it</span>':''}</span><span>${c.cat}${isMain?' · Main event':''}${mtTag(c)}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="aa">${ashSay(ashArena(c,'vote'),'arena-vote')}</div><button class="btn" data-open="${c.id}">${c.state==='voted'?'See standings':'Watch &amp; vote'}</button></div></div>`};
+    return `<div class="hp" ${accStyle(c)}>${heroHtml(c.mineId?{...c,entries:[...c.entries].sort((a,b)=>(b.id===c.mineId)-(a.id===c.mineId))}:c)}<div class="sh"></div><div class="tp"><span style="display:flex;gap:6px">${c.champ?'<span class="pill ch">👑 Championship</span>':''}${c.mineId?'<span class="pill" style="background:#f7f2ea;color:#140805">You\'re in it</span>':''}</span><span>${c.cat}${isMain?' · Main event':''}${mtTag(c)}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="aa">${ashSay(ashArena(c,'vote'),'arena-vote')}</div><button class="btn" data-open="${c.id}">${c.mineId?"See how you're doing":c.state==='voted'?'See standings':'Watch &amp; vote'}</button></div></div>`};
   if(main)h+=votePage(main,true);
   live.forEach(c=>h+=votePage(c,false));
   open.forEach(c=>{h+=`<div class="hp" ${accStyle(c)}>${heroHtml(c)}<div class="sh"></div><div class="tp"><span style="display:flex;gap:6px">${c.entered?'<span class="pill" style="background:#f7f2ea;color:#140805">✓ You\'re in</span>':''}</span><span>${c.cat}${mtTag(c)}</span></div><div class="bt"><div class="ttl A">${c.title}</div><div class="aa">${ashSay(ashArena(c,'open'),'arena-open')}</div><button class="btn" data-open="${c.id}">${c.entered?'See the field':mtAsk(c)}</button></div></div>`});
@@ -793,7 +798,7 @@ function renderYou(){const wait=CH.filter(c=>c.state==='voted'),res=CH.filter(c=
   h+=done.length?done.map(c=>{const r=ranked(c,'fin'),p=c.entries.find(e=>e.id===c.voted),pos=r.indexOf(p);return`<button class="mini" data-open="${c.id}"><div class="th" ${th(p.img)}></div><div><div class="n">${c.title}</div><div class="s">${pos===0?'Your pick won':'Your pick finished '+ordn(pos)} · ${r[0].n} took it</div></div><span class="chev">›</span></button>`}).join(''):`<div class="emp">None yet.</div>`;
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div><div class="note" style="margin-top:8px">Same setting as the app. Changing it here changes it there.</div>`;
   h+=`<div class="note" style="margin-top:24px">${REAL?'Reading your staging account. Votes you lock in here are recorded on staging. Follows are not saved.'+(LOADERR.length?' Not loaded: '+LOADERR.join(' · '):''):'Everything here is sample content. Reload the page to reset it.'}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 31</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 32</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 function renderCrown(){let h=`<div class="brand">FLAMESCHALLENGE</div><h1 class="A">${MONTH}<br>race</h1><div class="note" style="margin-bottom:16px">Every eligible public win earns points in its category. At month end, the top three score levels in each category, ties included, go to Championship Night. Positions aren't final until then.</div>`;
   for(const cat of Object.keys(BASE)){const m=new Map(BASE[cat]);const fresh={};if(!REAL)CH.filter(c=>c.state==='done'&&c.cat===cat).forEach(c=>{const w=ranked(c,'fin')[0];m.set(w.n,(m.get(w.n)||0)+points(c).total);fresh[w.n]=points(c).total});
@@ -811,7 +816,7 @@ function goHome(){clearT();stopAll();cur=null;setAcc('Art');renderHome();show('h
 function tab(t){if(t==='home')renderHome();if(t==='you')renderYou();if(t==='crown')renderCrown();show(t)}
 function openCh(id){cur=CH.find(c=>c.id===id);E=cur.entries;setAcc(cur.cat);pick=cur.voted||null;champ=null;clearT();stopAll();
   $$('.closeT').forEach(e=>e.textContent=cur.closeL);$$('.chT').forEach(e=>e.textContent=cur.title);
-  if(cur.state==='vote')return intro();if(cur.state==='voted')return toRace(false);if(cur.state==='result')return reveal();if(cur.state==='done')return winner(true);if(cur.state==='open')return openScr()}
+  if(cur.state==='vote'&&cur.mineId)return toRace(false);if(cur.state==='vote')return intro();if(cur.state==='voted')return toRace(false);if(cur.state==='result')return reveal();if(cur.state==='done')return winner(true);if(cur.state==='open')return openScr()}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openCh(o.dataset.open);return}const t=e.target.closest('#nav [data-tab]');if(t)tab(t.dataset.tab)});
 $('#x').onclick=()=>{if($('#lb').classList.contains('on')){$('#lbx').click();return}goHome()};
 const CATDEF={Art:'Anything you draw, paint, sculpt or design: canvas, digital, comics, murals.',Photography:'Photos you took yourself, on a camera or a phone.',Music:'Anything you sing, rap, play or produce.',Dance:'Choreography, freestyle and movement of any style.',Writing:'Stories, poems, lyrics on the page, and other written work.',Cooking:'Food and drink you made: the dish, the plating, the recipe.',Style:'Outfits, hair, makeup, nails and personal looks.',Sports:'Skill in a sport: trick shots, plays, dunks, goals.',Fitness:'Strength, endurance and training: lifts, reps, workouts.',Comedy:'Anything made to get a laugh: skits, stand-up, impressions.','Open Division':"Anything that doesn't fit above. Wins count toward your rank, but there's no monthly Championship."};
@@ -848,7 +853,7 @@ function intro(){show('intro');{const h0=E.find(e=>e.img)||E[0];$('#ibg').innerH
   const el=$('#intro');['.cat','.ttl','.mt','.ashl'].forEach(s=>{const n=el.querySelector(s);n.style.animation='none';void n.offsetWidth;n.style.animation=''});T(()=>play('strike',.9),450);el.onclick=()=>{clearT();startDuel()}}
 /* ---- duel ---- */
 let order,round,busy,wins;
-function setHalf(h,e,cls){const el=$(h),ph=el.querySelector('.ph');ph.className='ph '+(cls||'');ph.style.backgroundImage=e.img?`url(${e.img})`:'linear-gradient(135deg,#2a2018,#0c0806)';el.dataset.id=e.id;const tx=el.querySelector('.tx');tx.style.display=e.txt?'block':'none';tx.textContent=e.txt||'';el.querySelector('.vb').style.display=(e.type==='video'||e.type==='audio')?'flex':'none';el.querySelector('.nm').style.opacity=1;el.querySelector('.nm').dataset.person=e.n;el.querySelector('.nm').innerHTML=`<div class="a">${av(e.n,40)}</div><div><div class="n">${e.n}</div><div class="rk">${rankLine(e.n,cur.cat)}</div>${e.w?`<div class="w">“${e.w}”</div>`:''}</div>`;if(cls)requestAnimationFrame(()=>requestAnimationFrame(()=>ph.className='ph'))}
+function setHalf(h,e,cls){const el=$(h),ph=el.querySelector('.ph');ph.className='ph '+(cls||'');ph.style.backgroundImage=e.img?`url(${e.img})`:'linear-gradient(135deg,#2a2018,#0c0806)';el.dataset.id=e.id;const tx=el.querySelector('.tx');tx.style.display=e.txt?'block':'none';tx.textContent=e.txt||'';el.querySelector('.vb').style.display=(e.type==='video'||e.type==='audio')?'flex':'none';el.querySelector('.nm').style.opacity=1;el.querySelector('.nm').dataset.person=e.n;el.querySelector('.nm').innerHTML=`<div class="a">${av(e.n,40)}</div><div><div class="n">${e.n}</div><div class="rk">${rankLine(e.n,cur.cat)}</div></div>`;if(cls)requestAnimationFrame(()=>requestAnimationFrame(()=>ph.className='ph'))}
 let pool,total;
 function stageName(){if(total===1)return 'Head to head';if(round>=total-1)return 'Your final';return round===0?'First pair':'Second pair'}
 function pips(){$('#pips').innerHTML=Array.from({length:total},(_,i)=>`<i class="${i<round?'on':''}"></i>`).join('');$('#rnd').textContent=stageName()}
@@ -885,22 +890,21 @@ $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabl
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
   const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);
-  if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} data-entry="${e.id}"><span class="mav">${av(e.n,26)}</span></div><div class="md"><div class="n">${e.n}${e.id===pick?'<em>YOUR VOTE</em>':''}<small>${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
-  E.forEach(e=>{const r=el.querySelector(`[data-r="${e.id}"]`);r.classList.toggle('me',e.id===pick);r.style.transform=`translateY(${sorted.indexOf(e)*80}px)`;r.querySelector('i').style.width=(vals[e.id]/max*100)+'%';r.querySelector('.v').textContent=vals[e.id]})}
+  if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} data-entry="${e.id}"><span class="mav">${av(e.n,26)}</span></div><div class="md"><div class="n">${e.n}${e.id===cur.mineId?'<em>YOUR ENTRY</em>':e.id===pick?'<em>YOUR VOTE</em>':''}<small>${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
+  E.forEach(e=>{const r=el.querySelector(`[data-r="${e.id}"]`);r.classList.toggle('me',e.id===pick||e.id===cur.mineId);r.style.transform=`translateY(${sorted.indexOf(e)*80}px)`;r.querySelector('i').style.width=(vals[e.id]/max*100)+'%';r.querySelector('.v').textContent=vals[e.id]})}
 function raceSay(t){$('#raceAsh').innerHTML=ashSay(t,'standings')}
+function raceLine(v){if(cur.mineId){const c2={...cur,entries:E.map(e=>({...e,now:v[e.id]}))};return myLine(c2)}return pick?callout(v):''}
+function raceBtns(){const mine=!!cur.mineId,voted=!!cur.voted;let h='';if(mine&&!voted)h=`<button class="btn" id="rVote">Cast my vote</button><div class="row2"><button class="btn sec" id="rShare">Share my entry</button><button class="btn sec" id="more1">More challenges</button></div>`;else if(mine)h=`<button class="btn" id="rShare">Share my entry</button><div class="row2"><button class="btn sec" id="change">Change my vote</button><button class="btn sec" id="more1">More challenges</button></div>`;else h=`<button class="btn" id="more1">More challenges</button><button class="btn sec" id="change" style="width:calc(100% - 14px)">Change my vote</button>`;h+='<button class="skip" id="skip"></button>';$('#race .rbt').innerHTML=h;const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};on('#rVote',()=>{clearT();stopAll();intro()});on('#rShare',()=>shareCh(cur.entries.find(e=>e.id===cur.mineId)));on('#change',()=>{clearT();stopAll();champ=null;pick=cur.voted;toLock()});on('#more1',goHome);on('#skip',()=>reveal())}
+async function shareCh(e){const url='https://phicks1906.github.io/flames-challenge-staging/?c='+encodeURIComponent(cur.id);try{if(navigator.share){await navigator.share({title:cur.title,text:`Vote for my entry in ${cur.title} on FlamesChallenge`,url});return}}catch(x){return}try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(x){toast(url)}}
 function callout(v){const me=by(pick),s=[...E].sort((a,b)=>v[b.id]-v[a.id]),pos=s.indexOf(me),lead=s[0],gap=v[lead.id]-v[me.id];
   return (pos===0?(v[s[0].id]===v[s[1].id]?`${me.n} is tied for the lead.`:`${me.n} leads by ${v[s[0].id]-v[s[1].id]}.`):`${me.n} is ${gap} behind ${lead.n.replace(/\.$/,'')}.`)}
-function toRace(addVote){clearT();show('race');$('#rowsA').innerHTML='';$('#raceK').textContent=cur.title;$('#cd').textContent=leftTxt(cur.closeH);$('#remind').textContent='Remind me at '+cur.closeL;$('#skip').textContent='Sample: skip ahead to '+cur.closeL;$('#skip').style.display=cur.real?'none':'';
+function toRace(addVote){clearT();show('race');raceBtns();$('#rowsA').innerHTML='';$('#raceK').textContent=cur.title;$('#cd').textContent=leftTxt(cur.closeH);$('#skip').textContent='Sample: skip ahead to '+cur.closeL;$('#skip').style.display=cur.real?'none':'';
   const zero={},v={};E.forEach(e=>{zero[e.id]=0;v[e.id]=e.now});if(addVote)v[pick]--;
   rows('#rowsA',zero,{scale:v,order:[...E]});raceSay('Counting…');play('roll',.6);
-  T(()=>climb(zero,v,v,2000,()=>{if(!addVote){raceSay(callout(v)+' Final '+((/^\d/.test(cur.closeL)?'at ':'')+cur.closeL)+'.');return}
+  T(()=>climb(zero,v,v,2000,()=>{if(!addVote){raceSay(raceLine(v)+' Final '+((/^\d/.test(cur.closeL)?'at ':'')+cur.closeL)+'.');return}
     raceSay('Adding your vote.');
     T(()=>{v[pick]++;rows('#rowsA',v);const r=$(`#rowsA [data-r="${pick}"]`);r.classList.remove('bump');void r.offsetWidth;r.classList.add('bump');
-      const p=document.createElement('span');p.className='plus';p.textContent='+1';r.appendChild(p);setTimeout(()=>p.remove(),1500);play('strike',.8);raceSay(callout(v)+' Final '+((/^\d/.test(cur.closeL)?'at ':'')+cur.closeL)+'.')},700)},'#rowsA'),350)}
-$('#remind').onclick=()=>toast("In the real app you'd get a nudge just before voting closes. Sample only.");
-$('#change').onclick=()=>{clearT();stopAll();champ=null;pick=cur.voted;toLock()};
-$('#more1').onclick=goHome;
-$('#skip').onclick=()=>reveal();
+      const p=document.createElement('span');p.className='plus';p.textContent='+1';r.appendChild(p);setTimeout(()=>p.remove(),1500);play('strike',.8);raceSay(raceLine(v)+' Final '+((/^\d/.test(cur.closeL)?'at ':'')+cur.closeL)+'.')},700)},'#rowsA'),350)}
 /* ---- reveal ---- */
 function reveal(){clearT();show('rev');$('#win').classList.remove('on');$('#embers').innerHTML='';$('#rowsB').innerHTML='';$('#close').textContent='';$('#close').classList.remove('pulse');$('#revAsh').classList.remove('on');
   const fin={},v={};E.forEach(e=>{fin[e.id]=e.fin;v[e.id]=cur.real?0:e.now});const total=Object.values(fin).reduce((a,b)=>a+b,0);
@@ -926,6 +930,11 @@ function winner(quiet){const s=ranked(cur,'fin'),w=(cur.winId&&cur.entries.find(
   if(cur.voted&&cur.voted!==cur.mineId){const me=cur.entries.find(e=>e.id===cur.voted),pos=s.indexOf(me);$('#wy').style.display='';$('#wy').innerHTML=pos===0?`<b>Your pick won</b>You backed ${first(w.n)} before the final count.`:`<b>Your pick finished ${ordn(pos)}</b>${me.n} ended ${w.fin-me.fin} vote${w.fin-me.fin===1?'':'s'} short of the win.`}else if(cur.mineId){const me=cur.entries.find(e=>e.id===cur.mineId),pos=s.indexOf(me);$('#wy').style.display='';$('#wy').innerHTML=me===w?`<b>You won</b>Your entry took it with ${me.fin} vote${me.fin===1?'':'s'}.`:`<b>You finished ${ordn(pos)}</b>${w.fin-me.fin} vote${w.fin-me.fin===1?'':'s'} short of the win.`}else $('#wy').style.display='none';
   $('#we').innerHTML=cur.real?(pts.total?`${first(w.n)} earned <b>${pts.total} points</b> toward ${MONTH}'s ${cur.cat} Championship.`:'No Championship points for this one.'):`${first(w.n)} earns <b>${pts.total} points</b> toward ${MONTH}'s ${cur.cat} Championship: beat ${pts.opp} competitor${pts.opp===1?'':'s'}, ${pts.voters} voters.`;
   $('#follow').style.display=isMe(w.n)?'none':'';$('#follow').textContent=following[w.n]?'Following ✓':'Follow '+first(w.n);$('#follow').onclick=async function(){const on=!following[w.n];following[w.n]=on;this.textContent=on?'Following ✓':'Follow '+first(w.n);const u=(P[w.n]||{}).uid;if(REAL&&u&&u!==ME){const r=on?await db.from('follows').insert({follower_id:ME,followee_id:u}):await db.from('follows').delete().eq('follower_id',ME).eq('followee_id',u);if(r.error)toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}else if(!REAL)toast(`${first(w.n)}'s next entry will show up first for you. Sample only.`)};
+  {const m=myStand(cur,'fin');let t;const marg=s[1]?w.fin-s[1].fin:0,pl=pts.total?` +${pts.total} points.`:'';
+    if(m)t=m.me===w?`You won${cur.coWin?' (shared)':''}.${pl}`:`You finished ${ordn(m.pos-1)||m.pos+'th'}, ${m.gap} short.`;
+    else if(cur.voted){const me=cur.entries.find(e=>e.id===cur.voted),pos=s.indexOf(me);t=me===w?`Your pick won${marg?' by '+marg:''}.`:`Your pick finished ${ordn(pos)||(pos+1)+'th'}.`}
+    else t=cur.coWin?`${first(w.n)} shares the win.`:`${first(w.n)} won${marg?' by '+marg:''}.${pl}`;
+    $('#wAsh').innerHTML=ashSay(t,'winner');$('#wy').style.display='none';$('#we').style.display='none'}
   $('#win').classList.add('on');if(!quiet){play('tada');T(()=>play('final',.6),900)}
   const em=$('#embers');if(!quiet)for(let i=0;i<46;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.setProperty('--dx',(Math.random()*120-60)+'px');d.style.animationDuration=(2.5+Math.random()*3.5)+'s';d.style.animationDelay=(Math.random()*2.5)+'s';em.appendChild(d)}}
 $('#again').onclick=goHome;$('#wEntry').onclick=()=>{const s2=ranked(cur,'fin'),w=(cur.winId&&cur.entries.find(e=>e.id===cur.winId))||s2[0];openEntry(w)};
@@ -990,8 +999,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v31';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v31':'Sample · v31';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v32';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v32':'Sample · v32';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
