@@ -476,7 +476,7 @@ img.av{object-fit:cover;background:#2a221c}
 .stage .glow{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 46%,rgba(255,200,87,.5),rgba(255,120,30,.16) 45%,transparent 72%),linear-gradient(transparent 70%,#080504)}
 .stage .rays{position:absolute;left:50%;top:48%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.16) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 58%);mask:radial-gradient(circle,#000 8%,transparent 58%);animation:rspin 70s linear infinite}
 @keyframes rspin{to{transform:rotate(360deg)}}
-.stage>*:not(.rays):not(.glow):not(.sbg){position:relative}
+.stage>*:not(.rays):not(.glow):not(.sbg):not(.splate){position:relative}
 .sk{font:700 12px 'DM Sans';letter-spacing:.24em;text-transform:uppercase;color:#ffe2a0}
 .sh{font-size:48px;line-height:1;margin-top:8px;background:linear-gradient(180deg,#fff6cf 8%,#ffc857 48%,#c07a1c 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(60,25,0,.7)) drop-shadow(0 0 22px rgba(255,190,70,.45))}
 .ss{font:600 15px/1.4 'DM Sans';color:#f3e6d2;margin-top:12px}
@@ -589,6 +589,51 @@ img.crn{width:128%;left:-14%;margin-left:0;top:-41%;height:auto;max-width:none;f
 .md .mi{position:absolute;right:-10px;bottom:-10px;width:38px!important;height:38px!important;border-radius:0!important;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.8))}
 .tier.t0 .md .mi{width:52px!important;height:52px!important;right:-14px;bottom:-12px}
 .tier.t0 .tm b{font-size:18px}.tier.t0 .tm small{font-size:14px}
+/* v50: the Championship Night stage, plinths, plaques, insignia everywhere */
+.avk{position:relative;display:inline-block;line-height:0;vertical-align:middle;flex:0 0 auto}
+.avk .rkb{position:absolute;right:-18%;bottom:-16%;object-fit:contain;border-radius:0!important;box-shadow:none!important;background:none!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.85));pointer-events:none;z-index:2}
+.pface .avk .rkb{right:-10%;bottom:-8%}
+.stage.art{background:#050302}
+.stage .splate{position:absolute;inset:0;background:url(cn-assets/v1/stage/cn-plate-host.jpg) center bottom/cover no-repeat}
+.stage .splate.tr{background-image:url(cn-assets/v1/stage/cn-plate-trophy.jpg);background-position:center top;background-size:cover}.stage .splate.tr{top:64px}.stage.hofst.art{height:calc(100vw * 1.5 + 40px)!important;max-height:680px!important}.pcol b,.pcol small{text-shadow:0 2px 8px #000,0 0 14px #000}
+.stage.art .glow{background:linear-gradient(#080504 0%,rgba(8,5,4,.78) 14%,rgba(8,5,4,.15) 34%,transparent 60%,rgba(8,5,4,.0) 90%,#080504 100%),radial-gradient(55% 34% at 50% 44%,rgba(255,200,87,.28),transparent 75%)!important}
+.stage.seq.art{padding-bottom:46px}
+.stage.hofst.art{padding:78px 20px 0;height:calc(100vw * 1.5);max-height:640px}.stage.hofst.art .sh,.stage.hofst.art .sk{text-shadow:none}.stage.hofst.art .ss{display:none}
+.stage.hofst.art .glow{background:linear-gradient(#080504 0%,rgba(8,5,4,.7) 12%,rgba(8,5,4,.35) 26%,transparent 38%,transparent 86%,#080504 100%)!important}
+.stage.hofst.art .ss{max-width:300px;margin-left:auto;margin-right:auto;text-shadow:0 2px 10px #000}
+.stage>*:not(.rays):not(.glow):not(.sbg):not(.splate){position:relative}
+.pods::after{display:none}
+.ped{background:linear-gradient(90deg,#000,#1d1711 22%,#2f261c 50%,#17120d 78%,#000)!important;box-shadow:inset 0 0 0 1px rgba(255,200,87,.18),0 -12px 34px -10px var(--rimg)!important;-webkit-box-reflect:below 0 linear-gradient(transparent 55%,rgba(0,0,0,.35));padding-top:18px!important;border-radius:3px 3px 0 0!important;overflow:visible!important}
+.ped::before{content:'';position:absolute;left:-3px;right:-3px;top:0;height:8px;border-radius:3px;background:linear-gradient(180deg,#fff6cf,var(--rim) 45%,#7a4d10);box-shadow:0 0 16px var(--rimg)}
+.ped::after{left:8%!important;top:auto!important;bottom:10px;width:84%!important;height:2px!important;background:linear-gradient(90deg,transparent,var(--rim),transparent)!important;animation:none!important;opacity:.7}
+.p1 .ped{height:124px!important;margin:0 2px}.p2 .ped{height:84px!important;margin-left:4px}.p3 .ped{height:60px!important;margin-right:4px}
+.cdn{margin-top:-8px!important;position:relative;background:linear-gradient(135deg,rgba(40,26,8,.92),rgba(14,9,5,.92))!important}
+.tsec{margin-top:34px}.hsub{font:600 16px/1.4 'DM Sans';color:#f3e6d2;text-align:center;margin:-6px 0 18px}
+.tsec .th{border-bottom:1px solid rgba(255,200,87,.35);padding-bottom:12px;margin-bottom:16px}
+.tsec .th b{font-size:30px;color:#ffc857}.tsec.t0 .th b{font-size:42px;background:linear-gradient(180deg,#fff6cf,#ffc857 50%,#c07a1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tsec.t0 .th .ins{width:92px;height:92px}
+.plqs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plqs.big{grid-template-columns:repeat(2,1fr);gap:12px}
+.plq{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,#4a3312,#120c06 75%);box-shadow:0 0 0 1.5px #ffc857,0 0 0 4px #1a1208,0 0 0 5px rgba(255,200,87,.45),0 14px 30px rgba(0,0,0,.6);animation:plin .6s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes plin{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.plq .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plq .mono{position:absolute;inset:0 0 22% 0;display:grid;place-items:center;font-size:64px;background:linear-gradient(180deg,#fff3b8,#ffc857 55%,#8a5a12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plqs.big .plq .mono{font-size:104px}
+.plq .pi{position:absolute;left:6px;top:6px;width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,.9))}
+.plqs.big .plq .pi{width:60px;height:60px}
+.plq .pb{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 9px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85) 45%)}
+.plq .pb b{display:block;font-size:17px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plqs.big .plq .pb b{font-size:26px}
+.plq .pb span{display:block;font:700 10.5px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;color:#ffe2a0;margin-top:2px}
+.plq .pb span i{font-style:normal;font-size:17px;letter-spacing:0;color:#ffc857;margin-right:2px}
+.plqs.big .plq .pb span i{font-size:26px}
+.plq::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);transform:translateX(-100%);animation:plsh 6s ease-in-out 1.5s infinite}
+@keyframes plsh{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.plq.open{box-shadow:none;border:2px dashed rgba(255,226,160,.4);background:rgba(255,200,87,.04)}
+.plq.open::after{display:none}.plq.open .mono{opacity:.5}
+.tsec.t0 .plqs{position:relative}
+@media (prefers-reduced-motion:reduce){.plq,.plq::after{animation:none!important}}
+
 
 
 
@@ -930,8 +975,11 @@ const P={'Maya R.':{w:4,sk:'#c98b6b',h:'#2b1a12',s:1,bg:'#7a2e12',sh:'#f2e6d8',b
  'Skyler R.':{w:0,sk:'#a86a45',h:'#231510',s:2,bg:'#1f4a4a',sh:'#f2e6d8',bio:'New this month.'},
  'Leo M.':{w:1,sk:'#caa07f',h:'#2a2a2a',s:0,bg:'#3a1f12',sh:'#9ad0ff',bio:'Storm chaser. One win in Photography.'},
  'Kai W.':{w:0,sk:'#8a5a3a',h:'#101010',s:3,bg:'#12304a',sh:'#f2f2f2',bio:'First entry on FlamesChallenge.'}};
-const rankOf=n=>{const w=(P[n]||{}).w||0;return w>=5?'Inferno':w>=3?'Blaze':'Spark'};
-function av(n,sz){const p=P[n]||{};if(p.avatar)return `<img class="av" src="${p.avatar}" width="${sz}" height="${sz}" alt="" onerror="this.style.visibility='hidden'">`;if(!p.sk)return `<span class="avi" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${(n||'?').trim()[0].toUpperCase()}</span>`;const H={0:`<path d="M27 42c-2-17 8-27 23-27s25 10 23 27c-6-9-13-12-23-12s-17 3-23 12z" fill="${p.h}"/>`,1:`<path d="M24 74V40c0-16 9-25 26-25s26 9 26 25v34h-9V42H33v32z" fill="${p.h}"/>`,2:`<circle cx="50" cy="35" r="27" fill="${p.h}"/>`,3:`<path d="M26 46c-3-19 8-31 25-31 14 0 24 8 25 23-10 2-22-1-30-9-4 8-10 13-20 17z" fill="${p.h}"/>`}[p.s];const back=p.s===1||p.s===2;
+let _tc=null,_tcN=-1;function titlesOf(n){if(_tcN!==HOF.length){_tc={};HOF.forEach(r=>{const k=(r.profile&&r.profile.id)||r.user_id;if(k)_tc[k]=(_tc[k]||0)+1});_tcN=HOF.length}const p=P[n]||{};return (p.uid&&_tc[p.uid])||p.t||0}
+const hofKey=t=>t>=40?'goat':t>=30?'immortal':t>=20?'icon':t>=10?'legend':'';const HOFNAME={goat:'G.O.A.T.',immortal:'Immortal',icon:'Icon',legend:'Legend'};
+const rankOf=n=>{const k=hofKey(titlesOf(n));if(k)return HOFNAME[k];const w=(P[n]||{}).w||0;return w>=5?'Inferno':w>=3?'Blaze':'Spark'};
+function av(n,sz){const k=sz>=30?hofKey(titlesOf(n)):'';if(!k)return av0(n,sz);const b=Math.max(18,Math.round(sz*.44));return `<span class="avk" style="width:${sz}px;height:${sz}px">${av0(n,sz)}<img class="rkb" src="bout-assets/rank-${k}.png" style="width:${b}px;height:${b}px" alt="${HOFNAME[k]}"></span>`}
+function av0(n,sz){const p=P[n]||{};if(p.avatar)return `<img class="av" src="${p.avatar}" width="${sz}" height="${sz}" alt="" onerror="this.style.visibility='hidden'">`;if(!p.sk)return `<span class="avi" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${(n||'?').trim()[0].toUpperCase()}</span>`;const H={0:`<path d="M27 42c-2-17 8-27 23-27s25 10 23 27c-6-9-13-12-23-12s-17 3-23 12z" fill="${p.h}"/>`,1:`<path d="M24 74V40c0-16 9-25 26-25s26 9 26 25v34h-9V42H33v32z" fill="${p.h}"/>`,2:`<circle cx="50" cy="35" r="27" fill="${p.h}"/>`,3:`<path d="M26 46c-3-19 8-31 25-31 14 0 24 8 25 23-10 2-22-1-30-9-4 8-10 13-20 17z" fill="${p.h}"/>`}[p.s];const back=p.s===1||p.s===2;
   return `<svg class="av" viewBox="0 0 100 100" width="${sz}" height="${sz}"><rect width="100" height="100" fill="${p.bg}"/>${back?H:''}<path d="M12 100c2-20 16-28 38-28s36 8 38 28z" fill="${p.sh}"/><rect x="43" y="58" width="14" height="18" rx="6" fill="${p.sk}"/><ellipse cx="50" cy="44" rx="17" ry="20" fill="${p.sk}"/>${back?(p.s===1?`<path d="M33 40c2-12 8-17 17-17s15 5 17 17c-6-5-11-7-17-7s-11 2-17 7z" fill="${p.h}"/>`:''):H}</svg>`}
 const by=id=>E.find(e=>e.id===id);
 const T=(f,ms)=>timers.push(setTimeout(f,ms));
@@ -1141,7 +1189,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 49</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 50</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 const CN_DATE=new Date('2027-01-05T20:00:00-05:00');
 function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e5)),cats=[];
@@ -1176,8 +1224,8 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
       const top=s?`<button class="pface ${me?'me':''}" data-person="${s[0][0]}">${i===0?CROWN:''}${av(s[0][0],sz)}</button><b>${me?'You':first(s[0][0])}${s.length>1?` +${s.length-1}`:''}</b><small>${s[0][1]} pts</small>`:`<span class="pface open" style="width:${sz}px;height:${sz}px">${i===0?CROWN:''}?</span><b class="op">Open</b><small>&nbsp;</small>`;
       return `<div class="pcol ${k}">${top}<div class="ped"><i>${i+1}</i></div></div>`};
     h+=`<div class="cchips">${cats.map(x=>`<button data-cat="${x.cat}" class="${x.cat===c.cat?'on':''}">${x.cat}${x.mine&&x.mine<=3?' ★':''}</button>`).join('')}</div>
-    <div class="stage seq">${bg?`<div class="sbg" style="background-image:url('${bg}')"></div>`:''}<div class="rays"></div><div class="glow"></div>
-      <div class="sk">${MONTH} Championship</div><div class="sh A" style="font-size:${c.cat.length>10?33:c.cat.length>7?40:48}px;white-space:nowrap">The ${c.cat} crown</div>${bg?`<div class="scap">${bgWho}</div>`:''}
+    <div class="stage seq art"><div class="splate"></div><div class="glow"></div>
+      <div class="sk">${MONTH} Championship</div><div class="sh A" style="font-size:${c.cat.length>10?33:c.cat.length>7?40:48}px;white-space:nowrap">The ${c.cat} crown</div>
       <div class="pods">${pod(1)}${pod(0)}${pod(2)}</div>
     </div>
     <div class="cw2">
@@ -1190,11 +1238,12 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
     const by={};HOF.forEach(r=>{const pr=r.profile||{};const k=pr.id||r.user_id;if(!k)return;(by[k]=by[k]||{id:k,n:pr.name||'Member',a:pr.avatar,c:0}).c++});const all=Object.values(by).sort((x,y)=>y.c-x.c);
     const tiers=[['G.O.A.T.',40,104,'goat'],['Immortal',30,84,'immortal'],['Icon',20,72,'icon'],['Legend',10,64,'legend']];const mineT=(all.find(t=>t.id===ME)||{c:0}).c;
     const nextT=[...tiers].reverse().find(t=>mineT<t[1]);
-    h+=`<div class="stage hofst"><div class="rays"></div><div class="glow"></div><div class="sk">Champions forever</div><div class="sh A">Hall of Fame</div><div class="ss">Win 10 Championship titles and your name stays here.</div></div><div class="cw2">`;
+    h+=`<div class="stage hofst art"><div class="splate tr"></div><div class="glow"></div><div class="sk">Champions forever</div><div class="sh A">Hall of Fame</div><div class="ss">Win 10 Championship titles and your name stays here.</div></div><div class="cw2"><div class="hsub">Win 10 Championship titles and your name stays here.</div>`;
     if(REAL||mineT)h+=`<div class="ypath"><div><div class="l">Your path</div><div class="v"><b class="A">${mineT}</b> title${mineT===1?'':'s'}${nextT?` · ${nextT[1]-mineT} to ${nextT[0]}`:''}</div><div class="nb"><i style="width:${nextT?Math.max(3,Math.round(mineT/nextT[1]*100)):100}%"></i></div></div>${nextT?`<img src="bout-assets/rank-${nextT[3]}.png" alt="">`:''}</div>`;
     h+=`<div class="ladder">${[...tiers].reverse().map(([nm,min,sz,key])=>{const up=key==='goat'?1e9:tiers[tiers.findIndex(t=>t[3]===key)-1][1],n=all.filter(t=>t.c>=min&&t.c<up).length;return `<button data-tier="${key}"><img src="bout-assets/rank-${key}.png" alt=""><b>${nm}</b><span>${min} titles</span><i>${n?n+' in':'open'}</i></button>`}).join('<em></em>')}</div>`;
+    const plq=(t,key,d)=>`<div class="plq" style="animation-delay:${d}s">${/^https?:/.test(t.a||'')?`<span class="mono A">${String(t.n)[0]}</span><img class="ph" src="${t.a}" alt="" onerror="this.remove()">`:`<span class="mono A">${String(t.n)[0]}</span>`}<img class="pi" src="bout-assets/rank-${key}.png" alt=""><div class="pb"><b class="A">${String(t.n).split(' ')[0]}</b><span><i class="A">${t.c}</i> titles</span></div></div>`;
     tiers.forEach(([nm,min,sz,key],ti)=>{const up=ti?tiers[ti-1][1]:1e9,mem=all.filter(t=>t.c>=min&&t.c<up);
-      h+=`<div class="tier t${ti}" id="tier-${key}">${ti===0?'<div class="trays"></div>':''}<div class="th"><img class="ins" src="bout-assets/rank-${key}.png" alt=""><div><b class="A">${nm}</b><span>${min}+ titles</span></div></div>${mem.length?`<div class="tm">${mem.map(t=>`<div><span class="md">${face(t.n,t.a,sz)}<img class="mi" src="bout-assets/rank-${key}.png" alt=""></span><b>${String(t.n).split(' ')[0]}</b><small>${t.c} titles</small></div>`).join('')}</div>`:`<div class="tm"><div><span class="md open" style="width:${sz}px;height:${sz}px">?</span><b class="op">First seat is open</b></div></div>`}</div>`});
+      h+=`<div class="tsec t${ti}" id="tier-${key}"><div class="th"><img class="ins" src="bout-assets/rank-${key}.png" alt=""><div><b class="A">${nm}</b><span>${min}+ titles</span></div></div><div class="plqs ${ti===0?'big':''}">${mem.length?mem.map((t,k)=>plq(t,key,.1+k*.12)).join(''):`<div class="plq open"><span class="mono A">?</span><div class="pb"><b class="A">Open</b><span>First seat</span></div></div>`}</div></div>`});
     const near=all.filter(t=>t.c<10).slice(0,5);
     if(near.length)h+=`<div class="plab">Closest to the Hall</div>${near.map(t=>`<div class="nr"><span class="md">${face(t.n,t.a,40)}</span><b>${String(t.n).split(' ')[0]}</b><div class="nb"><i style="width:${t.c*10}%"></i></div><small>${t.c}/10</small></div>`).join('')}`;
     h+=`<button class="clink" id="crHow">How the title race works</button></div>`;
@@ -1421,8 +1470,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v49';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v49':'Sample · v49';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v50';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v50':'Sample · v50';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
