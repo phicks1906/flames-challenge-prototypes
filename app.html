@@ -387,6 +387,23 @@ img.av{object-fit:cover;background:#2a221c}
 #open .btn{box-shadow:7px 7px 0 #4fc3f7}
 #open .btn.sec{box-shadow:none}
 
+/* v31 inside screens */
+#intro .bg{filter:blur(14px) brightness(.38)!important}
+#intro .bg div{flex:1}
+#quip{left:20px!important;right:20px!important;top:auto!important;display:flex;justify-content:center}
+#quip.qT{top:24%!important}
+#quip.qB{top:70%!important}
+#quip .ashv{width:auto!important;display:inline-flex}
+#quip .ashv .l{display:none!important}
+#quip .ashv .t{font-size:17px;font-weight:700}
+.aa .ashv{background:rgba(8,5,4,.72);width:auto;display:inline-flex;max-width:100%}
+.aa .ashv .l{display:none!important}
+.aa .ashv .t{font-size:15px;font-weight:600}
+.aa .ashv .pv,.aa .ashv .pv img{width:40px;height:40px}
+#intro .ashl .ashv .l{display:none!important}
+#intro .ashl{text-align:center}
+#intro .ashl .ashv{display:inline-flex;width:auto}
+
 /* v30 quieter chrome */
 #tag{display:none}
 #tag.show{display:block}
@@ -520,18 +537,18 @@ img.av{object-fit:cover;background:#2a221c}
 <section class="scr" id="lb"><button class="x" id="lbx">✕</button><img id="lbi" alt=""><video id="lbv" playsinline controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;background:#000"></video><div id="lbt" style="position:absolute;inset:90px 20px 120px;overflow:auto;display:none;background:#f4ede2;color:#1b1511;border-radius:18px;padding:22px;font:19px/1.5 Georgia,serif;white-space:pre-wrap;user-select:text"></div><div class="cap"><div class="A" id="lbn" style="font-size:30px"></div><div id="lbw" style="font-size:13px;color:#eadfd3"></div></div></section>
 
 <section class="scr" id="lock"><div class="ph" id="lph"></div><div class="sh"></div>
-  <div class="tp"><div class="eyebrow">Your pick</div></div>
+  
   <div id="stamp">Locked</div>
-  <div class="bt"><div class="eyebrow" id="lby"></div><div class="pr" data-person id="lpr"><span id="lav"></span><div><div class="big A" id="lnm" style="margin:0"></div><div class="rkl" id="lrk"></div></div></div><div class="w" id="lw"></div>
+  <div class="bt"><div class="eyebrow" id="lby"></div><div class="pr" data-person id="lpr"><span id="lav"></span><div><div class="big A" id="lnm" style="margin:0"></div><div class="rkl" id="lrk"></div></div></div><div class="w" id="lw" style="display:none"></div><div class="aa" id="lAsh" style="margin:12px 0 14px"></div>
     <button class="btn" id="lockBtn">Lock in my vote</button>
-    <div class="al">Or back someone else</div><div class="alts" id="alts"></div></div>
+    <div class="alts" id="alts"></div></div>
 </section>
 
 <section class="scr" id="race"><div class="rin">
-  <div class="eyebrow"><span id="raceK"></span> · voting still open</div><h2 class="A">Standings so far</h2><div class="sub" id="raceS"></div>
+  <span id="raceK" style="display:none"></span><h2 class="A">Standings so far</h2><div class="sub" id="raceS" style="display:none"></div>
   <div class="rows" id="rowsA"></div>
-  <div class="stake"><div class="cd" id="cd"></div><div class="t"><b>Not final.</b> Voting closes at <span class="closeT"></span>, then Ash calls the result.</div></div>
-  <div class="rbt"><button class="btn" id="remind">Remind me</button><div class="row2"><button class="btn sec" id="change">Change my vote</button><button class="btn sec" id="more1">More challenges</button></div><button class="skip" id="skip"></button></div>
+  <div class="stake" style="display:none"><div class="cd" id="cd"></div><span class="closeT"></span></div><div class="aa" id="raceAsh" style="margin-top:auto"></div>
+  <div class="rbt"><button class="btn" id="more1">More challenges</button><button class="btn sec" id="change" style="width:calc(100% - 14px)">Change my vote</button><button id="remind" style="display:none"></button><button class="skip" id="skip"></button></div>
 </div></section>
 
 <section class="scr" id="rev"><div class="rin">
@@ -776,7 +793,7 @@ function renderYou(){const wait=CH.filter(c=>c.state==='voted'),res=CH.filter(c=
   h+=done.length?done.map(c=>{const r=ranked(c,'fin'),p=c.entries.find(e=>e.id===c.voted),pos=r.indexOf(p);return`<button class="mini" data-open="${c.id}"><div class="th" ${th(p.img)}></div><div><div class="n">${c.title}</div><div class="s">${pos===0?'Your pick won':'Your pick finished '+ordn(pos)} · ${r[0].n} took it</div></div><span class="chev">›</span></button>`}).join(''):`<div class="emp">None yet.</div>`;
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div><div class="note" style="margin-top:8px">Same setting as the app. Changing it here changes it there.</div>`;
   h+=`<div class="note" style="margin-top:24px">${REAL?'Reading your staging account. Votes you lock in here are recorded on staging. Follows are not saved.'+(LOADERR.length?' Not loaded: '+LOADERR.join(' · '):''):'Everything here is sample content. Reload the page to reset it.'}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 30</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 31</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 function renderCrown(){let h=`<div class="brand">FLAMESCHALLENGE</div><h1 class="A">${MONTH}<br>race</h1><div class="note" style="margin-bottom:16px">Every eligible public win earns points in its category. At month end, the top three score levels in each category, ties included, go to Championship Night. Positions aren't final until then.</div>`;
   for(const cat of Object.keys(BASE)){const m=new Map(BASE[cat]);const fresh={};if(!REAL)CH.filter(c=>c.state==='done'&&c.cat===cat).forEach(c=>{const w=ranked(c,'fin')[0];m.set(w.n,(m.get(w.n)||0)+points(c).total);fresh[w.n]=points(c).total});
@@ -827,7 +844,7 @@ $('#cPost').onclick=()=>{const title=$('#cTitle').value.trim();if(title.length<4
   play('strike');flash();goHome();const pages=$$('#home .hp'),i=pages.findIndex(p=>p.querySelector('.ttl')&&p.querySelector('.ttl').textContent===title.replace(/[<>&]/g,''));if(i>=0)$('#home').scrollTop=i*$('#home').clientHeight;
   toast(REAL?'Added to this preview only. It was not posted to staging.':'Posted to the sample Arena.')};
 /* ---- intro ---- */
-function intro(){show('intro');$('#ibg').innerHTML=E.map(e=>`<div ${th(e.img)}></div>`).join('');$('#iCat').textContent=(cur.cat+(cur===mainEvent()?' · Main event':'')).toUpperCase();$('#iTtl').textContent=cur.title;requestAnimationFrame(()=>fitTitles($('#intro')));$('#iMt').textContent=stakeLine(cur)||`${E.length} contenders · one winner · you decide`;$('#iAshW').innerHTML=ashSay(cur.ash||((LINES[cur.cat]||'Two at a time. Tap the one you think is better.')+(E.length>2?' Your final winner gets your vote.':' That one gets your vote.')),'FO-'+cur.cat);
+function intro(){show('intro');{const h0=E.find(e=>e.img)||E[0];$('#ibg').innerHTML=`<div ${th(h0&&h0.img)}></div>`}$('#iCat').textContent=(cur.cat+(cur===mainEvent()?' · Main event':'')).toUpperCase();$('#iTtl').textContent=cur.title;requestAnimationFrame(()=>fitTitles($('#intro')));$('#iMt').textContent='';$('#iAshW').innerHTML=ashSay(E.length>2?'Two at a time. Tap the better one.':'Tap the better one.','FO-'+cur.cat);
   const el=$('#intro');['.cat','.ttl','.mt','.ashl'].forEach(s=>{const n=el.querySelector(s);n.style.animation='none';void n.offsetWidth;n.style.animation=''});T(()=>play('strike',.9),450);el.onclick=()=>{clearT();startDuel()}}
 /* ---- duel ---- */
 let order,round,busy,wins;
@@ -839,16 +856,16 @@ function deal(){const n=pool.length;let pair;if(round===0)pair=[pool[0],pool[1]]
   if(round>0&&Math.random()<.5)pair.reverse();setHalf('#hT',pair[0],'inL');setHalf('#hB',pair[1],'inR');pips();play('rise',.4);$('#hint').style.display='';busy=false}
 function startDuel(){clearT();show('duel');pool=[...E].sort(()=>Math.random()-.5).slice(0,4);total=pool.length-1;round=0;wins=[];champ=null;$('#quip').classList.remove('on');
   $('#hT').classList.remove('won');$('#hB').classList.remove('won');deal()}
-function quipFor(){if(round>=total-1)return '';if(pool.length===3)return 'One through. Now the last challenger.';return round===0?'One through. Now the next pair.':'Those are your top two. Pick between them.'}
+function quipFor(){if(round>=total-1)return '';if(pool.length===3)return 'Now the last one.';return round===0?'Now the next pair.':'Your top two.'}
 function choose(side){if(busy)return;busy=true;$('#quip').classList.remove('on');$('#hint').style.display='none';
   const W=side==='T'?$('#hT'):$('#hB'),L=side==='T'?$('#hB'):$('#hT');
   W.classList.add('won');$('#vs').classList.remove('hit');void $('#vs').offsetWidth;$('#vs').classList.add('hit');play('strike',.8);flash();
   champ=by(W.dataset.id);if(pool.length===3&&round===1)wins=[champ];else wins.push(champ);
   T(()=>{L.querySelector('.ph').classList.add(side==='T'?'outR':'outL');L.querySelector('.nm').style.opacity=0;L.querySelector('.tx').style.display='none';L.querySelector('.vb').style.display='none'},350);
-  const q=quipFor();$('#quipT').textContent=q;if(q){T(()=>{$('#quip').classList.remove('mini');$('#quip').classList.add('on')},450);clearTimeout(choose.q);choose.q=setTimeout(()=>$('#quip').classList.add('mini'),5500)}
+  const q=quipFor();$('#quipT').textContent=q;if(q){$('#quip').classList.toggle('qB',side==='T');$('#quip').classList.toggle('qT',side!=='T');T(()=>{$('#quip').classList.remove('mini');$('#quip').classList.add('on')},500)}
   const last=round>=total-1;T(()=>{W.classList.remove('won');round++;
-    if(round>=total){pick=champ.id;toLock();return}
-    deal()},last?1100:1900)}
+    $('#quip').classList.remove('on');if(round>=total){pick=champ.id;toLock();return}
+    deal()},last?1100:(q?2900:1900))}
 $('#hT').onclick=e=>{if(e.target.closest('.zm'))return;choose('T')};
 $('#hB').onclick=e=>{if(e.target.closest('.zm'))return;choose('B')};
 $$('[data-zoom]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=by((b.dataset.zoom==='T'?$('#hT'):$('#hB')).dataset.id);openEntry(e);return;const v=$('#lbv'),tx=$('#lbt'),im=$('#lbi');v.style.display=tx.style.display='none';im.style.display='';if(e.type==='video'||e.type==='audio'){im.style.display=e.type==='audio'?'':'none';v.style.display='block';if(e.type==='audio')v.style.cssText+=';top:auto;height:60px;bottom:140px';v.src=e.media;v.play().catch(()=>{})}else if(e.txt){im.style.display='none';tx.style.display='block';tx.textContent=e.txt}im.src=e.img||'';$('#lbn').textContent=e.n;$('#lbw').textContent='“'+e.w+'”';$('#lb').classList.add('on')});
@@ -857,7 +874,7 @@ $('#entX').onclick=()=>{try{$('#entMd video,#entMd audio').forEach(v=>v.pause())
 $('#lbx').onclick=()=>{try{$('#lbv').pause()}catch(e){}$('#lb').classList.remove('on')};
 /* ---- lock ---- */
 function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.img})`;$('#lph').style.animation='none';void $('#lph').offsetWidth;$('#lph').style.animation='';
-  $('#lby').textContent=e.w?'“'+e.w+'”':'';$('#lnm').textContent=e.n;$('#lav').innerHTML=av(e.n,64);$('#lpr').dataset.person=e.n;$('#lrk').textContent=rankLine(e.n,cur.cat)+(ifWin(cur,e.n)===1?' · takes 1st with a win':'');$('#lw').textContent=champ&&pick===champ.id?(total>1?'Came through your face-offs.':'Your pick in the head to head.'):cur.voted===pick?'This is your current vote.':'Your call. One vote, any contender.';
+  $('#lby').textContent='';$('#lAsh').innerHTML=ashSay(cur.voted?(cur.voted===pick?'This is your vote.':'Switch to this one?'):(E.length>2?'Lock it in, or tap another.':'Lock it in?'),'lock');$('#lnm').textContent=e.n;$('#lav').innerHTML=av(e.n,64);$('#lpr').dataset.person=e.n;$('#lrk').textContent=rankOf(e.n);$('#lw').textContent=champ&&pick===champ.id?(total>1?'Came through your face-offs.':'Your pick in the head to head.'):cur.voted===pick?'This is your current vote.':'Your call. One vote, any contender.';
   $('#lockBtn').textContent=cur.voted?(cur.voted===pick?'Keep my vote':'Switch my vote'):'Lock in my vote';
   $('#alts').innerHTML=E.map(x=>`<button data-alt="${x.id}" class="${x.id===pick?'sel':''}" ${th(x.img)}><span>${first(x.n)}</span></button>`).join('');
   $$('[data-alt]').forEach(b=>b.onclick=()=>{pick=b.dataset.alt;tick(660);paintLock()})}
@@ -870,15 +887,16 @@ function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.v
   const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);
   if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} data-entry="${e.id}"><span class="mav">${av(e.n,26)}</span></div><div class="md"><div class="n">${e.n}${e.id===pick?'<em>YOUR VOTE</em>':''}<small>${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
   E.forEach(e=>{const r=el.querySelector(`[data-r="${e.id}"]`);r.classList.toggle('me',e.id===pick);r.style.transform=`translateY(${sorted.indexOf(e)*80}px)`;r.querySelector('i').style.width=(vals[e.id]/max*100)+'%';r.querySelector('.v').textContent=vals[e.id]})}
+function raceSay(t){$('#raceAsh').innerHTML=ashSay(t,'standings')}
 function callout(v){const me=by(pick),s=[...E].sort((a,b)=>v[b.id]-v[a.id]),pos=s.indexOf(me),lead=s[0],gap=v[lead.id]-v[me.id];
-  return 'So far: '+(pos===0?(v[s[0].id]===v[s[1].id]?`${me.n} is tied for the lead.`:`${me.n} leads by ${v[s[0].id]-v[s[1].id]}.`):`${me.n} is ${gap} behind ${lead.n.replace(/\.$/,'')}.`)}
+  return (pos===0?(v[s[0].id]===v[s[1].id]?`${me.n} is tied for the lead.`:`${me.n} leads by ${v[s[0].id]-v[s[1].id]}.`):`${me.n} is ${gap} behind ${lead.n.replace(/\.$/,'')}.`)}
 function toRace(addVote){clearT();show('race');$('#rowsA').innerHTML='';$('#raceK').textContent=cur.title;$('#cd').textContent=leftTxt(cur.closeH);$('#remind').textContent='Remind me at '+cur.closeL;$('#skip').textContent='Sample: skip ahead to '+cur.closeL;$('#skip').style.display=cur.real?'none':'';
   const zero={},v={};E.forEach(e=>{zero[e.id]=0;v[e.id]=e.now});if(addVote)v[pick]--;
-  rows('#rowsA',zero,{scale:v,order:[...E]});$('#raceS').textContent='Counting the votes so far…';play('roll',.6);
-  T(()=>climb(zero,v,v,2000,()=>{if(!addVote){$('#raceS').textContent=callout(v);return}
-    $('#raceS').textContent='Adding your vote…';
+  rows('#rowsA',zero,{scale:v,order:[...E]});raceSay('Counting…');play('roll',.6);
+  T(()=>climb(zero,v,v,2000,()=>{if(!addVote){raceSay(callout(v)+' Final '+((/^\d/.test(cur.closeL)?'at ':'')+cur.closeL)+'.');return}
+    raceSay('Adding your vote.');
     T(()=>{v[pick]++;rows('#rowsA',v);const r=$(`#rowsA [data-r="${pick}"]`);r.classList.remove('bump');void r.offsetWidth;r.classList.add('bump');
-      const p=document.createElement('span');p.className='plus';p.textContent='+1';r.appendChild(p);setTimeout(()=>p.remove(),1500);play('strike',.8);$('#raceS').textContent=callout(v)},700)},'#rowsA'),350)}
+      const p=document.createElement('span');p.className='plus';p.textContent='+1';r.appendChild(p);setTimeout(()=>p.remove(),1500);play('strike',.8);raceSay(callout(v)+' Final '+((/^\d/.test(cur.closeL)?'at ':'')+cur.closeL)+'.')},700)},'#rowsA'),350)}
 $('#remind').onclick=()=>toast("In the real app you'd get a nudge just before voting closes. Sample only.");
 $('#change').onclick=()=>{clearT();stopAll();champ=null;pick=cur.voted;toLock()};
 $('#more1').onclick=goHome;
@@ -972,8 +990,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v30';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v30':'Sample · v30';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v31';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v31':'Sample · v31';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
