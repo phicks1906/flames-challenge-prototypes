@@ -716,7 +716,7 @@ body:has(#crown.on) #mute{display:none}
 
 /* v56 main event: two contenders, side by side */
 .hp.main2{background:#060403}
-.msplit{position:absolute;left:0;right:0;top:0;bottom:calc(var(--sb) + 236px);overflow:hidden}
+.msplit{position:absolute;left:0;right:0;top:0;bottom:calc(var(--sb) + 196px);overflow:hidden}
 .ms{position:absolute;top:0;bottom:0;width:57%;overflow:hidden;background:#15100c}
 .ms.l{left:0;clip-path:polygon(0 0,100% 0,76% 100%,0 100%)}
 .ms.r{right:0;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
@@ -734,10 +734,12 @@ body:has(#crown.on) #mute{display:none}
 .mct{position:absolute;top:calc(var(--st) + 104px);font-size:56px;line-height:1;color:#ffc857;text-shadow:0 3px 14px #000}
 .ms.l .mct{left:18px}.ms.r .mct{right:18px}
 .mseam{position:absolute;left:50%;top:-10%;width:3px;height:120%;margin-left:-1.5px;background:linear-gradient(#ffc857,#fff3b8 50%,#ffc857);box-shadow:0 0 22px 4px rgba(255,200,87,.7);transform:rotate(7.6deg)}
-.mvsb{position:absolute;left:50%;top:52%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#1b1005;background:radial-gradient(circle at 35% 30%,#fff3b8,#ffc857 55%,#c07a1c);box-shadow:0 0 0 4px #060403,0 0 40px rgba(255,200,87,.8);animation:vsp 2.4s ease-in-out infinite}
-@keyframes vsp{50%{transform:scale(1.08);box-shadow:0 0 0 4px #060403,0 0 60px rgba(255,200,87,1)}}
+.mvsb{position:absolute;left:50%;top:52%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#1b1005;background:radial-gradient(circle at 35% 30%,#fff3b8,#ffc857 55%,#c07a1c);box-shadow:0 0 0 3px #fff,0 0 40px rgba(255,200,87,.8);animation:vsp 2.4s ease-in-out infinite}
+@keyframes vsp{50%{transform:scale(1.08);box-shadow:0 0 0 3px #fff,0 0 60px rgba(255,200,87,1)}}
 .hp.main2 .sh{display:none}
-.hp.main2 .mev{font-size:12.5px;padding:7px 14px;margin-bottom:10px}
+.hp.main2 .mev{font-size:11px;padding:5px 11px;margin-bottom:6px}
+.hp.main2 .ttl{white-space:nowrap!important;display:block!important;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset!important;line-height:1.05}
+.hp.main2 .aa{margin-top:8px}
 .hp.main2 .ttl{background:linear-gradient(180deg,#fff6cf 10%,#ffc857 55%,#d08a22);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important;filter:drop-shadow(0 3px 10px rgba(0,0,0,.7))}
 .hp.main2 .btn{background:linear-gradient(180deg,#ffe08a,#ffb53d)!important}
 @media (prefers-reduced-motion:reduce){.mvsb{animation:none}}
@@ -1128,7 +1130,7 @@ const by=id=>E.find(e=>e.id===id);
 const T=(f,ms)=>timers.push(setTimeout(f,ms));
 const cleanT=t=>String(t||'').replace(/^\s*\[[^\]]*\]\s*/,'').trim()||String(t||'');const tagOf=t=>{const m=String(t||'').match(/^\s*\[([^\]]*)\]/);return m?m[1]:''};
 function layMedia(){$$('#home .hp').forEach(hp=>{const bt=hp.querySelector('.bt,.mid'),tp=hp.querySelector('.tp');if(!bt||!hp.clientHeight)return;const r=hp.getBoundingClientRect(),a=(tp?tp.getBoundingClientRect().bottom-r.top:60)+12,b=bt.getBoundingClientRect().top-r.top-12;if(b-a<80)return;hp.style.setProperty('--medMid',Math.round((a+b)/2)+'px');hp.style.setProperty('--medH',Math.round(b-a)+'px')})}
-function fitTitles(root){(root||document).querySelectorAll('.hp .ttl,#oT,#iTtl').forEach(el=>{if(!el.offsetParent&&el.id!=='iTtl')return;el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize),lh=parseFloat(getComputedStyle(el).lineHeight)/fs||1.0;el.style.webkitLineClamp='unset';let n=0;while(el.scrollHeight>fs*lh*2+6&&fs>26&&n++<30){fs-=2;el.style.fontSize=fs+'px'}el.style.webkitLineClamp=''})}
+function fitTitles(root){setTimeout(()=>{try{fitMainT()}catch(e){}},0);(root||document).querySelectorAll('.hp .ttl,#oT,#iTtl').forEach(el=>{if(el.closest('.main2'))return;if(!el.offsetParent&&el.id!=='iTtl')return;el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize),lh=parseFloat(getComputedStyle(el).lineHeight)/fs||1.0;el.style.webkitLineClamp='unset';let n=0;while(el.scrollHeight>fs*lh*2+6&&fs>26&&n++<30){fs-=2;el.style.fontSize=fs+'px'}el.style.webkitLineClamp=''})}
 let GEN=0;const clearT=()=>{GEN++;timers.forEach(clearTimeout);timers=[]};
 const first=n=>n.split(' ')[0];
 const ordn=i=>['1st','2nd','3rd','4th','5th'][i];
@@ -1330,7 +1332,8 @@ function boxOf(url,cb){if(BOX[url]){cb(BOX[url]);return}const im=new Image();im.
     let y0=0,y1=H-1,x0=0,x1=W-1;while(y0<H*.45&&row(y0)<16)y0++;while(y1>H*.55&&row(y1)<16)y1--;while(x0<W*.45&&col(x0)<16)x0++;while(x1>W*.55&&col(x1)<16)x1--;
     b=[x0/W,(x1+1)/W,y0/H,(y1+1)/H,im.naturalWidth,im.naturalHeight]}catch(e){}BOX[url]=b;try{sessionStorage.setItem('fcBox',JSON.stringify(BOX))}catch(e){}cb(b)};im.onerror=()=>{};im.src=url}
 function fitBg(el,url){if(!el||!url)return;boxOf(url,b=>{const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const [x0,x1,y0,y1,w,h]=b;const vb=y0>.06&&y1<.94&&Math.abs(y0-(1-y1))<.08,hb=x0>.06&&x1<.94&&Math.abs(x0-(1-x1))<.08;if(!vb&&!hb)return;const sc=Math.max(W/((x1-x0)*w),H/((y1-y0)*h));el.style.backgroundSize=`${Math.round(w*sc)}px ${Math.round(h*sc)}px`;el.style.backgroundPosition=`${Math.round(W/2-(x0+x1)/2*w*sc)}px ${Math.round(H/2-(y0+y1)/2*h*sc)}px`})}
-function fitAll(){$$('#home .ms .msp[data-fit]').forEach(el=>fitBg(el,el.dataset.fit))}
+function fitMainT(){const t=$('#home .hp.main2 .ttl');if(!t||!t.clientWidth)return;let f=44;t.style.fontSize=f+'px';while(t.scrollWidth>t.clientWidth&&f>24){f-=2;t.style.fontSize=f+'px'}}
+function fitAll(){fitMainT();$$('#home .ms .msp[data-fit]').forEach(el=>fitBg(el,el.dataset.fit))}
 let MSIDE=0,MSAT=0;setInterval(()=>{const hm=$('#home'),pg=hm&&hm.querySelector('.hp.main2');if(!pg)return;const sides=[...pg.querySelectorAll('.ms[data-v]')];if(!sides.length)return;
   const on=hm.classList.contains('on')&&hm.scrollTop<hm.clientHeight*.5&&!document.hidden&&!$('#ent').classList.contains('on')&&!$('#prof').classList.contains('on');
   if(!on){sides.forEach(m=>{const v=m.querySelector('video');if(v)v.remove()});return}
@@ -1364,7 +1367,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 58</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 59</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 const CN_DATE=new Date('2027-01-05T20:00:00-05:00');
 function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e5)),cats=[];
@@ -1644,8 +1647,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v58';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v58':'Sample · v58';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v59';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v59':'Sample · v59';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
