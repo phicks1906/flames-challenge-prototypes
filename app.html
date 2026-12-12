@@ -388,6 +388,19 @@ img.av{object-fit:cover;background:#2a221c}
 #open .btn.sec{box-shadow:none}
 
 /* v43 crown: one podium per page */
+.cp .ctp span{display:block;font:700 11px 'DM Sans';letter-spacing:.12em;color:#fff;opacity:.8;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.cn0 .ctp{font-size:46px}
+.road{position:absolute;left:18px;right:18px;top:calc(var(--st) + 138px)}
+.rs{display:flex;gap:14px;align-items:flex-start;padding-bottom:20px;position:relative}
+.rs:not(:last-child)::before{content:'';position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:rgba(255,255,255,.18)}
+.rs.on:not(:last-child)::before{background:#ffc857}
+.rs i{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px 'DM Sans';font-style:normal;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.2)}
+.rs.on i{background:#ffc857;color:#1b1005;border-color:#ffc857}
+.rs b{display:block;font-size:17px;font-weight:700;line-height:1.25;padding-top:6px}
+.rs span{display:inline-block;margin-top:6px;font:700 12px 'DM Sans';padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.1);color:#eadfd3}
+.rs.on span{background:rgba(255,200,87,.2);color:#ffc857}
+.clink{display:block;width:100%;text-align:center;margin-top:14px;font:700 12px 'DM Sans';letter-spacing:.06em;color:rgba(255,255,255,.6)}
+
 #crown{overflow-y:scroll;scroll-snap-type:y mandatory;background:#000;scrollbar-width:none}
 #crown::-webkit-scrollbar{display:none}
 #crown .in{padding:0;height:100%}
@@ -449,6 +462,7 @@ img.av{object-fit:cover;background:#2a221c}
 .hofp .pc small{font:600 11.5px 'DM Sans';color:#ffc857}
 
 /* v40 you: pictures, not sentences */
+.yx2{font-size:11.5px;color:var(--quiet);margin-top:4px}
 .ystrip{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:16px}
 .ystrip::-webkit-scrollbar{display:none}
 .ycard{flex:0 0 132px;text-align:left;scroll-snap-align:start;position:relative}
@@ -956,7 +970,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   const picks=CH.filter(c=>!c.entered&&c.voted&&(c.state==='voted'||c.state==='result')).sort((a,b)=>(b.state==='result')-(a.state==='result')||a.end-b.end);
   const done=CH.filter(c=>c.state==='done'&&(c.voted||c.mineId)).slice(0,10);
   const me=(S_ME&&S_ME.name)||'You',w=(P[me]||{}).w||0,rk=rankOf(me),nxt=w<3?['Blaze',3]:w<5?['Inferno',5]:null,nf=freshNotes().length;
-  let h=`<div class="yhead">${av(me,64)}<div style="flex:1;min-width:0"><div class="yn A">${me.replace(/[<>&]/g,'')}</div><div class="yr">${rk} · ${w} win${w===1?'':'s'}</div>${nxt?`<div class="ybar"><i style="width:${Math.round(w/nxt[1]*100)}%"></i></div>`:''}</div>${NOTES.length?`<button class="ybell ${nf?'un':''}" id="yBell"><svg viewBox="0 0 24 24"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm7-5.5-1.6-1.9V10a5.4 5.4 0 0 0-4.2-5.3V4a1.2 1.2 0 0 0-2.4 0v.7A5.4 5.4 0 0 0 6.6 10v4.6L5 16.5V18h14v-1.5z"/></svg>${nf?`<b>${nf}</b>`:''}</button>`:''}</div>`;
+  let h=`<div class="yhead">${av(me,64)}<div style="flex:1;min-width:0"><div class="yn A">${me.replace(/[<>&]/g,'')}</div><div class="yr">${rk} · ${w} win${w===1?'':'s'}</div>${nxt?`<div class="ybar"><i style="width:${Math.round(w/nxt[1]*100)}%"></i></div><div class="yx2">${nxt[1]-w} win${nxt[1]-w===1?'':'s'} to ${nxt[0]}</div>`:''}</div>${NOTES.length?`<button class="ybell ${nf?'un':''}" id="yBell"><svg viewBox="0 0 24 24"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm7-5.5-1.6-1.9V10a5.4 5.4 0 0 0-4.2-5.3V4a1.2 1.2 0 0 0-2.4 0v.7A5.4 5.4 0 0 0 6.6 10v4.6L5 16.5V18h14v-1.5z"/></svg>${nf?`<b>${nf}</b>`:''}</button>`:''}</div>`;
   const nRes=CH.filter(c=>c.state==='result').length,lead=mine.find(c=>c.state!=='open'&&c.state!=='result'&&!c.pend&&(myStand(c)||{}).pos===1&&(myStand(c)||{}).tot>0);
   const firstRes=CH.find(c=>c.state==='result');h+=`<div class="aa" style="margin:14px 0 4px" ${firstRes?`data-open="${firstRes.id}"`:''}>${ashSay(nRes?(nRes===1?'One result is waiting. Tap to watch.':`${nRes} results are waiting. Tap to watch.`):lead?`You're leading ${lead.title}.`:mine.length?"You're in "+mine.length+(mine.length===1?' challenge.':' challenges.'):picks.length?'Your picks are still being voted on.':'Vote or enter, and it shows up here.','you')}</div>`;
   const pic=(c,e)=>{if(e&&e.img&&(e.type==='photo'||e.type==='video'))return `style="background-image:url('${e.img}')">`;const m=mtOf(c),a=ACC[c.cat]||ACC.Art;return `style="background:linear-gradient(150deg,${a[1]},#141110)"><span class="ic">${m==='text'?'✍️':m==='audio'?'🎧':m==='video'?'🎬':'📷'}</span>`};
@@ -969,7 +983,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 44</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 45</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 const CN_DATE=new Date('2027-01-05T20:00:00-05:00');
 function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e5)),cats=[];
@@ -984,14 +998,18 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
   cats.sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||b.rows.length-a.rows.length);
   const myBest=cats.filter(c=>c.mine).sort((a,b)=>a.mine-b.mine)[0];
   const slot=(c,i)=>{const s=c.slots[i],cls=['two','one','three'][[1,0,2].indexOf(i)];if(!s)return `<div class="ps ${cls} open"><span class="pf"><span class="sl">${i+1}</span></span><b>Open</b><small>&nbsp;</small></div>`;const [n,sc]=s[0];return `<button class="ps ${cls} ${s.some(r=>isMe(r[0]))?'me':''}" data-person="${n}"><span class="pf">${av(n,i===0?92:70)}<i>${i+1}</i></span><b>${s.some(r=>isMe(r[0]))?'You':first(n)}${s.length>1?` +${s.length-1}`:''}</b><small>${sc} pts</small></button>`};
-  let h=`<div class="cp cn0"><div class="cg"></div><div class="cbt"><div class="ck">👑 Championship Night</div><div class="cbig A">${days} day${days===1?'':'s'}</div><div class="aa">${ashSay(myBest?(myBest.mine<=3?`You're ${ordn(myBest.mine-1)} in ${myBest.cat}. Hold a top-three spot to compete for the title.`:`You're ${ordn(myBest.mine-1)||myBest.mine+'th'} in ${myBest.cat}. Top three compete for the title.`):'The top three in each category compete for the title. Win a challenge to get on a podium.','crown')}</div><button class="btn" id="cnOpen">Watch the rehearsal</button><div class="csw">Swipe up for the podiums</div></div></div>`;
+  const eom=new Date(new Date().getFullYear(),new Date().getMonth()+1,0),eomL=eom.toLocaleDateString('en-US',{month:'short',day:'numeric'}),cnL=CN_DATE.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const myPts=myBest?(myBest.rows.find(r=>isMe(r[0]))||[0,0])[1]:0,onPod=myBest&&myBest.mine<=3;
+  const step=(n,t,chip,on)=>`<div class="rs ${on?'on':''}"><i>${n}</i><div><b>${t}</b>${chip?`<span>${chip}</span>`:''}</div></div>`;
+  let h=`<div class="cp cn0"><div class="cg"></div><div class="ctp A" style="color:#ffc857">How you win<br>a title</div><div class="road">${step(1,'Win challenges to earn points',myBest?`You have ${myPts} in ${myBest.cat}`:'You have none yet',!!myBest)}${step(2,`Be top 3 in a category by ${eomL}`,myBest?`You're ${ordn(myBest.mine-1)||myBest.mine+'th'} in ${myBest.cat}`:'',onPod)}${step(3,`Win on Championship Night, ${cnL}`,`${days} day${days===1?'':'s'} away`,false)}${step('👑','Champion','',false)}</div><div class="cbt"><div class="aa">${ashSay(onPod?`You're on a podium. Hold it until ${eomL}.`:myBest?'One more win could put you on a podium.':'Start with one win.','crown')}</div><button class="btn" id="${onPod?'crNext':'crFind'}">${onPod?'See my podium':'Find a challenge'}</button><button class="clink" id="cnOpen">▶ Watch last Championship Night rehearsal</button></div></div>`;
   cats.forEach(c=>{const a=ACC[c.cat]||ACC.Art,openN=c.slots.filter(x=>!x).length;
     const line=c.mine?(c.mine<=3?`You're ${ordn(c.mine-1)} here. Keep it for ${days} more days.`:`You're ${ordn(c.mine-1)||c.mine+'th'}. One more win could put you on the podium.`):!c.rows.length?'Nobody is on the board. The first win takes 1st.':openN?`${openN===1?'One spot is':openN+' spots are'} open. A win claims one.`:'The podium is full. A win puts you in the chase.';
     const act=c.op?['Enter a challenge',`data-open="${c.op.id}"`]:c.vt?['Vote now',`data-open="${c.vt.id}"`]:['Start a challenge',`data-newcat="${c.cat}"`];
-    h+=`<div class="cp" style="--ember:${a[0]};--flame:${a[1]}"><div class="cim" ${c.img?`style="background-image:url('${c.img}')"`:''}></div><div class="csh"></div><div class="ctp A">${c.cat}</div><div class="cbt"><div class="podium">${slot(c,1)}${slot(c,0)}${slot(c,2)}</div><div class="aa">${ashSay(line,'crown-cat')}</div><button class="btn" ${act[1]}>${act[0]}</button></div></div>`});
+    h+=`<div class="cp" style="--ember:${a[0]};--flame:${a[1]}"><div class="cim" ${c.img?`style="background-image:url('${c.img}')"`:''}></div><div class="csh"></div><div class="ctp A">${c.cat}<span>${MONTH} · top 3 go to Championship Night</span></div><div class="cbt"><div class="podium">${slot(c,1)}${slot(c,0)}${slot(c,2)}</div><div class="aa">${ashSay(line,'crown-cat')}</div><button class="btn" ${act[1]}>${act[0]}</button></div></div>`});
   const by={};HOF.forEach(r=>{const pr=r.profile||{};const k=pr.id||r.user_id;if(!k)return;(by[k]=by[k]||{n:pr.name||'Member',a:pr.avatar,c:0}).c++});const top=Object.values(by).sort((a,b)=>b.c-a.c).slice(0,9);
   if(top.length)h+=`<div class="cp hofpg"><div class="cg"></div><div class="ctp A" style="color:#ffc857">Hall of Fame</div><div class="hgrid">${top.map(t=>`<div>${/^https?:/.test(t.a||'')?`<img src="${t.a}" alt="">`:`<span class="avi">${t.n[0]}</span>`}<b>${String(t.n).split(' ')[0]}</b><small>${t.c} title${t.c===1?'':'s'}</small></div>`).join('')}</div></div>`;
   $('#crownIn').innerHTML=h;$('#crown').scrollTop=0;const cn=$('#cnOpen');if(cn)cn.onclick=()=>window.open('flameschallenge-tv-p12.html','_blank');
+  if($('#crNext'))$('#crNext').onclick=()=>$('#crown').scrollTo({top:$('#crown').clientHeight,behavior:'smooth'});if($('#crFind'))$('#crFind').onclick=goHome;
   $$('#crownIn [data-newcat]').forEach(b=>b.onclick=()=>{openCreate();CR.cat=b.dataset.newcat;paintCreate()})}
 /* ---- routing ---- */
 function goHome(){clearT();stopAll();cur=null;setAcc('Art');renderHome();show('home');navDot();requestAnimationFrame(()=>{fitTitles($('#home'));layMedia()})}
@@ -1204,8 +1222,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v44';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v44':'Sample · v44';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v45';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v45':'Sample · v45';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
