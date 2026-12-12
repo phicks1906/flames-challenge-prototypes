@@ -387,6 +387,26 @@ img.av{object-fit:cover;background:#2a221c}
 #open .btn{box-shadow:7px 7px 0 #4fc3f7}
 #open .btn.sec{box-shadow:none}
 
+/* v37 compact create */
+.crow{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);font:700 16px 'DM Sans';color:rgba(255,255,255,.55);text-align:left}
+.crow.set{color:#fff;border-color:var(--ember)}
+.crow i,.cmore i{font-style:normal;font-size:20px;color:var(--quiet);transition:transform .2s}
+.chips.seg{flex-wrap:nowrap;gap:6px}
+.chips.seg button{flex:1;padding:11px 4px;text-align:center;white-space:nowrap}
+.tmd{font-size:13px;color:var(--quiet);margin-top:8px}
+.cmore{display:flex;align-items:center;gap:8px;margin:22px 0 6px;font:700 12px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--quiet)}
+.cmore.on i{transform:rotate(90deg)}
+#create .btn{margin-top:22px}
+#catSheet{position:fixed;inset:0;z-index:97;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+#catSheet.on{display:flex}
+#catSheet .cs{width:100%;max-height:82%;overflow-y:auto;background:#141110;border-radius:22px 22px 0 0;padding:8px 14px calc(var(--sb) + 18px)}
+#catSheet .csh{position:sticky;top:0;background:#141110;display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-family:Anton;font-size:24px;text-transform:uppercase}
+#catSheet .csh button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);font-size:15px}
+#catList button{display:block;width:100%;text-align:left;padding:12px 12px;border-radius:12px;margin-bottom:4px}
+#catList button.on{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px var(--ember)}
+#catList b{display:block;font-size:16px}
+#catList span{display:block;font-size:12.5px;color:var(--quiet);margin-top:2px;line-height:1.35}
+
 /* v33 wide media centred in the free space */
 .hero .f:not(.pt)>img,.hero .f:not(.pt)>video{top:var(--medMid,32%)!important;transform:translateY(-50%);max-height:var(--medH,64%)!important}
 
@@ -581,21 +601,21 @@ img.av{object-fit:cover;background:#2a221c}
 </div></section>
 
 <section class="scr" id="create"><div class="in">
-  <div class="eyebrow">Create</div><h1 class="A">Start a<br>challenge</h1>
+  <h1 class="A">Start a<br>challenge</h1>
   <label>What's the challenge?</label><input type="text" id="cTitle" maxlength="60" placeholder="Best sunset photo this week" autocomplete="off">
   <div id="cIdeas" style="display:none"></div>
-  <label>Category</label><div class="chips" id="cCats"></div><div id="cDef"></div><div id="cHint"></div>
-  <label>What do people submit?</label><div class="chips" id="cTypes"></div>
+  <label>Category</label><button class="crow" id="cCatRow"><span id="cCatV">Choose a category</span><i>›</i></button><div id="cCats" style="display:none"></div><div id="cDef" style="display:none"></div><div id="cHint"></div>
+  <label>What do people submit?</label><div class="chips seg" id="cTypes"></div>
   <label>Rules in one line (optional)</label><textarea id="cRule" maxlength="140" placeholder="One take. No edits."></textarea>
-  <label>How long does it run?</label><div class="chips" id="cTime"></div>
-  <label>Options</label>
+  <label>How long does it run?</label><div class="chips seg" id="cTime"></div><div class="tmd" id="cTimeD"></div>
+  <button class="cmore" id="cMore">More options <i>›</i></button><div id="cOpts" style="display:none">
   <div class="tog"><div>I'm competing too<small>Your entry is the first one in</small></div><button class="sw on" data-tog="me"><i></i></button></div>
   <div class="tog"><div>Tiebreaker<small>A tie at the top goes to a fresh runoff</small></div><button class="sw" data-tog="tb"><i></i></button></div>
   <div class="tog"><div>Invited people only<small>Private challenges earn no Championship points</small></div><button class="sw" data-tog="pv"><i></i></button></div>
-  <div id="cPrev"></div>
+  </div><div id="cPrev" style="display:none"></div>
   <button class="btn" id="cPost">Post challenge</button>
   <div class="note" style="text-align:center;margin-top:14px" id="cNote"></div>
-</div></section>
+</div><div id="catSheet"><div class="cs"><div class="csh">Category<button id="catX">✕</button></div><div id="catList"></div></div></div></section>
 <nav id="nav">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M12 2c1 3.2-1.8 5-1.8 7.6 0 1.3.9 2.2 2 2.2 1.5 0 2.3-1.3 2-3 2.4 1.6 3.8 4.1 3.8 6.6A6 6 0 0 1 6 15.4c0-2.3 1-4.2 2.6-5.7.2 1.4.9 2.3 1.6 2.6C9 9 10.6 4.6 12 2z"/></svg>Arena</button>
   <button data-tab="crown"><svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2.4 13h13.2v2H5.4z"/></svg>Crown</button>
@@ -839,7 +859,7 @@ function renderYou(){const wait=CH.filter(c=>c.state==='voted'),res=CH.filter(c=
   h+=done.length?done.map(c=>{const r=ranked(c,'fin'),p=c.entries.find(e=>e.id===c.voted),pos=r.indexOf(p);return`<button class="mini" data-open="${c.id}"><div class="th" ${th(p.img)}></div><div><div class="n">${c.title}</div><div class="s">${pos===0?'Your pick won':'Your pick finished '+ordn(pos)} · ${r[0].n} took it</div></div><span class="chev">›</span></button>`}).join(''):`<div class="emp">None yet.</div>`;
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div><div class="note" style="margin-top:8px">Same setting as the app. Changing it here changes it there.</div>`;
   h+=`<div class="note" style="margin-top:24px">${REAL?'Reading your staging account. Votes you lock in here are recorded on staging. Follows are not saved.'+(LOADERR.length?' Not loaded: '+LOADERR.join(' · '):''):'Everything here is sample content. Reload the page to reset it.'}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 36</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 37</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 function renderCrown(){let h=`<div class="brand">FLAMESCHALLENGE</div><h1 class="A">${MONTH}<br>race</h1><div class="note" style="margin-bottom:16px">Every eligible public win earns points in its category. At month end, the top three score levels in each category, ties included, go to Championship Night. Positions aren't final until then.</div>`;
   for(const cat of Object.keys(BASE)){const m=new Map(BASE[cat]);const fresh={};if(!REAL)CH.filter(c=>c.state==='done'&&c.cat===cat).forEach(c=>{const w=ranked(c,'fin')[0];m.set(w.n,(m.get(w.n)||0)+points(c).total);fresh[w.n]=points(c).total});
@@ -874,11 +894,11 @@ const TYPES=[['photo','Photo'],['video','Video'],['audio','Audio'],['text','Writ
 let CR={cat:null,type:'photo',time:'day',me:true,tb:false,pv:false};
 function hintCat(t){t=' '+t.toLowerCase()+' ';const hit=Object.keys(KW).filter(c=>KW[c].some(w=>t.includes(w)));return hit.length===1?hit[0]:null}
 function paintCreate(){const title=$('#cTitle').value.trim();
-  $('#cCats').innerHTML=Object.keys(CATDEF).map(c=>`<button data-cat="${c}" class="${CR.cat===c?'on':''}">${c}</button>`).join('');
+  $('#cCatV').textContent=CR.cat||'Choose a category';$('#cCatRow').classList.toggle('set',!!CR.cat);$('#catList').innerHTML=Object.keys(CATDEF).map(c=>`<button data-cat="${c}" class="${CR.cat===c?'on':''}"><b>${c}</b><span>${CATDEF[c]}</span></button>`).join('');
   $('#cDef').textContent=CR.cat?CATDEF[CR.cat]:'Pick the one that fits best.';
   const h=hintCat(title),hb=$('#cHint');if(h&&h!==CR.cat){hb.style.display='block';hb.innerHTML=CR.cat?`This sounds like ${h}. <b data-cat="${h}">Switch to ${h}</b>`:`This sounds like ${h}. <b data-cat="${h}">Use ${h}</b>`}else hb.style.display='none';
   $('#cTypes').innerHTML=TYPES.map(([k,l])=>`<button data-type="${k}" class="${CR.type===k?'on':''}">${l}</button>`).join('');
-  $('#cTime').innerHTML=TIMES.map(([k,l,d])=>`<button data-time="${k}" class="${CR.time===k?'on':''}">${l}<small>${d}</small></button>`).join('');
+  $('#cTime').innerHTML=TIMES.map(([k,l,d])=>`<button data-time="${k}" class="${CR.time===k?'on':''}">${l}</button>`).join('');$('#cTimeD').textContent=TIMES.find(t=>t[0]===CR.time)[2];
   $$('[data-tog]').forEach(b=>b.classList.toggle('on',!!CR[b.dataset.tog]));
   const a=ACC[CR.cat]||ACC.Art;$('#create').style.setProperty('--ember',a[0]);$('#create').style.setProperty('--flame',a[1]);
   const tm=TIMES.find(t=>t[0]===CR.time),ends=new Date(Date.now()+tm[3]*36e5),res=new Date(Date.now()+(tm[3]+tm[4])*36e5);
@@ -887,7 +907,8 @@ function paintCreate(){const title=$('#cTitle').value.trim();
 function openCreate(){clearT();stopAll();CR={cat:null,type:'photo',time:'day',me:true,tb:false,pv:false};$('#cTitle').value='';$('#cRule').value='';typeIdeas();paintCreate();show('create');$('#create').scrollTop=0}
 $('#navCreate').onclick=openCreate;
 $('#cTitle').addEventListener('input',paintCreate);
-$('#create').addEventListener('click',e=>{const t=e.target.closest('[data-cat],[data-type],[data-time],[data-tog],[data-idea]');if(!t)return;
+$('#cCatRow').onclick=()=>$('#catSheet').classList.add('on');$('#catX').onclick=()=>$('#catSheet').classList.remove('on');$('#catSheet').addEventListener('click',e=>{if(e.target.id==='catSheet')$('#catSheet').classList.remove('on')});$('#cMore').onclick=()=>{const o=$('#cOpts'),on=o.style.display==='none';o.style.display=on?'':'none';$('#cMore').classList.toggle('on',on)};
+$('#create').addEventListener('click',e=>{const t=e.target.closest('[data-cat],[data-type],[data-time],[data-tog],[data-idea]');if(!t)return;if(t.dataset.cat)$('#catSheet').classList.remove('on');
   if(t.dataset.idea){$('#cTitle').value=t.dataset.idea;const h=hintCat(t.dataset.idea);if(h&&!CR.cat)CR.cat=h}
   if(t.dataset.cat)CR.cat=t.dataset.cat;if(t.dataset.type)CR.type=t.dataset.type;if(t.dataset.time)CR.time=t.dataset.time;if(t.dataset.tog)CR[t.dataset.tog]=!CR[t.dataset.tog];tick(660);paintCreate()});
 let crBusy=false;
@@ -1060,8 +1081,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v36';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v36':'Sample · v36';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v37';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v37':'Sample · v37';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
