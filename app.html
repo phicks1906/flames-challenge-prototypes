@@ -468,6 +468,66 @@ img.av{object-fit:cover;background:#2a221c}
 #howSheet .cs{width:100%;background:#16110f;border-radius:22px 22px 0 0;padding:18px 18px calc(var(--sb) + 104px)}
 #howSheet .csh{display:flex;justify-content:space-between;align-items:center;font:700 16px 'DM Sans';margin-bottom:18px}
 #howSheet .road2 .rs:last-child{padding-bottom:6px}
+/* v47 crown: a stage, not a table */
+#crown{background:#080504!important}
+.cseg{position:relative;z-index:3}.cchips{position:relative;z-index:3}
+.stage{position:relative;margin-top:-104px;padding:128px 12px 0;overflow:hidden;text-align:center}
+.stage.hofst{margin-top:-56px;padding:92px 20px 34px}
+.stage .glow{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 46%,rgba(255,200,87,.5),rgba(255,120,30,.16) 45%,transparent 72%),linear-gradient(transparent 70%,#080504)}
+.stage .rays{position:absolute;left:50%;top:48%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.16) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 58%);mask:radial-gradient(circle,#000 8%,transparent 58%);animation:rspin 70s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.stage>*:not(.rays):not(.glow){position:relative}
+.sk{font:700 12px 'DM Sans';letter-spacing:.24em;text-transform:uppercase;color:#ffe2a0}
+.sh{font-size:48px;line-height:1;margin-top:8px;background:linear-gradient(180deg,#fff6cf 8%,#ffc857 48%,#c07a1c 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(60,25,0,.7)) drop-shadow(0 0 22px rgba(255,190,70,.45))}
+.ss{font:600 15px/1.4 'DM Sans';color:#f3e6d2;margin-top:12px}
+.pods{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:64px}
+.pcol{flex:1;max-width:124px;min-width:0}
+.pcol b{display:block;font:700 16px 'DM Sans';margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.pcol.p1 b{font-size:19px}.pcol b.op{color:rgba(255,255,255,.55);font-weight:600}
+.pcol small{display:block;font-family:Anton;font-size:20px;color:#ffc857;margin:2px 0 10px}
+.pcol.p1 small{font-size:26px}
+.pface{position:relative;display:inline-grid;place-items:center;border-radius:50%;line-height:0;box-shadow:0 0 0 3px #1a0f06,0 0 0 6px #c9ccd3,0 10px 30px rgba(0,0,0,.6)}
+.pcol.p3 .pface{box-shadow:0 0 0 3px #1a0f06,0 0 0 6px #cf8a55,0 10px 30px rgba(0,0,0,.6)}
+.pcol.p1 .pface{box-shadow:0 0 0 4px #1a0f06,0 0 0 8px #ffc857,0 0 60px rgba(255,200,87,.75);animation:pglow 3.2s ease-in-out infinite}
+@keyframes pglow{50%{box-shadow:0 0 0 4px #1a0f06,0 0 0 8px #ffe08a,0 0 90px rgba(255,210,110,.95)}}
+.pface.me::after{content:'YOU';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font:700 10px/1 'DM Sans';letter-spacing:.1em;padding:4px 8px;border-radius:99px;background:#fff;color:#1b1005}
+.pface .av,.pface .avi{display:grid!important;place-items:center;border-radius:50%;object-fit:cover;line-height:1}
+.pface.open{border:2px dashed rgba(255,226,160,.5);box-shadow:none!important;animation:none!important;font:700 30px 'DM Sans';color:rgba(255,226,160,.55);line-height:1;background:rgba(0,0,0,.25)}
+.crn{position:absolute;left:50%;top:-50px;width:74px;margin-left:-37px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,200,87,.8));animation:cdrop .9s cubic-bezier(.2,1.5,.4,1) both;z-index:2}
+@keyframes cdrop{from{transform:translateY(-70px) rotate(-14deg);opacity:0}}
+.pface.open .crn{opacity:.45;animation:none}
+.ped{border-radius:10px 10px 0 0;display:grid;place-items:start center;padding-top:8px;border-top:2px solid rgba(255,255,255,.35)}
+.ped i{font:400 30px/1 Anton;font-style:normal;color:rgba(20,10,0,.6)}
+.p1 .ped{height:104px;background:linear-gradient(180deg,#ffd978,#a8690f 75%,#3a2206)}.p1 .ped i{font-size:50px}
+.p2 .ped{height:70px;background:linear-gradient(180deg,#e3e6ec,#7f858f 75%,#2a2d33)}
+.p3 .ped{height:56px;background:linear-gradient(180deg,#e2a06a,#8b5327 75%,#2e1a0b)}
+.cw2{padding:0 16px;position:relative}
+.cdn{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;margin-top:14px!important;background:linear-gradient(135deg,rgba(255,200,87,.2),rgba(255,200,87,.04));border:1px solid rgba(255,200,87,.5);margin-top:0}
+.cdn .n{font-size:58px;line-height:.9;color:#ffc857}
+.cdn .t b{display:block;font:700 17px 'DM Sans';color:#fff}.cdn .t span{display:block;font:500 13px/1.35 'DM Sans';color:#e9d9bf;margin-top:3px}
+.cw2 .aa{margin:16px 0 14px}
+.cw2 .plab{color:#ffe2a0}
+.md{display:inline-block;border-radius:50%;line-height:0;box-shadow:0 0 0 2px #080504,0 0 0 4px #ffc857,0 0 18px rgba(255,200,87,.35)}
+.md img,.md .avi{border-radius:50%;object-fit:cover;display:grid;place-items:center;line-height:1}
+.md.open{display:inline-grid;place-items:center;border:2px dashed rgba(255,226,160,.45);box-shadow:none;font:700 24px 'DM Sans';color:rgba(255,226,160,.5);line-height:1}
+.past{gap:18px}.past small{margin-top:1px}
+.tier{margin-top:18px;padding:16px 14px 18px;border-radius:18px;border:1px solid rgba(255,200,87,.28);background:linear-gradient(180deg,rgba(255,200,87,.08),rgba(255,200,87,.02))}
+.tier.t0{border-color:rgba(255,200,87,.8);background:linear-gradient(180deg,rgba(255,200,87,.24),rgba(255,200,87,.04));box-shadow:0 0 40px rgba(255,200,87,.16)}
+.th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.th b{font-size:26px;color:#ffc857}.tier.t0 .th b{font-size:36px}
+.th span{font:700 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#e9d9bf}
+.tm{display:flex;flex-wrap:wrap;gap:18px 16px;justify-content:center;text-align:center}
+.tm b{display:block;font:700 14px 'DM Sans';margin-top:10px}.tm b.op{color:rgba(255,255,255,.5);font-weight:600}
+.tm small{display:block;font:700 12px 'DM Sans';color:#ffc857}
+.nr{display:flex;align-items:center;gap:12px;padding:8px 0}
+.nr b{flex:0 0 84px;font:700 15px 'DM Sans';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr small{font:700 13px 'DM Sans';color:#ffc857;flex:0 0 38px;text-align:right}
+.nb{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.nb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffc857,#ff8a3d)}
+.ypath{margin-top:22px;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+.ypath .l{font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#e9d9bf}
+.ypath .v{font:600 16px 'DM Sans';margin:6px 0 12px}.ypath .v b{font-size:30px;color:#ffc857;margin-right:4px}
+@media (prefers-reduced-motion:reduce){.stage .rays,.pcol.p1 .pface,.crn{animation:none}}
+
 
 
 /* v41 crown: faces, not rows */
@@ -1017,7 +1077,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 46</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 47</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 const CN_DATE=new Date('2027-01-05T20:00:00-05:00');
 function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e5)),cats=[];
@@ -1039,21 +1099,37 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
   const c=cats.find(x=>x.cat===CRS.cat),a=ACC[c.cat]||ACC.Art,openN=c.slots.filter(x=>!x).length;
   const seg=`<div class="cseg"><button data-seg="month" class="${CRS.seg==='month'?'on':''}">This month</button><button data-seg="hof" class="${CRS.seg==='hof'?'on':''}">Hall of Fame</button></div>`;
   let h=seg;
+  const CROWN=`<svg class="crn" viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".45" stop-color="#ffc857"/><stop offset="1" stop-color="#b8741a"/></linearGradient></defs><path d="M8 70 L2 22 L32 44 L60 6 L88 44 L118 22 L112 70 Z" fill="url(#cg1)" stroke="#7a4a0c" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="68" width="104" height="12" rx="4" fill="url(#cg1)" stroke="#7a4a0c" stroke-width="2"/><circle cx="60" cy="8" r="6" fill="#fff3b8"/><circle cx="3" cy="22" r="5" fill="#fff3b8"/><circle cx="117" cy="22" r="5" fill="#fff3b8"/><circle cx="60" cy="52" r="6" fill="#ff5a2c"/><circle cx="34" cy="58" r="4" fill="#fff"/><circle cx="86" cy="58" r="4" fill="#fff"/></svg>`;
+  const face=(n,a,sz)=>/^https?:/.test(a||'')?`<img src="${a}" alt="" style="width:${sz}px;height:${sz}px">`:`<span class="avi" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${String(n||'M')[0]}</span>`;
   if(CRS.seg==='month'){
-    const line=c.mine?(c.mine<=3?`You're ${ordn(c.mine-1)}. Stay top 3 until ${eomL}.`:`You're ${ordn(c.mine-1)||c.mine+'th'}. One more win could put you top 3.`):!c.rows.length?'No one has points yet. The first win takes 1st.':openN?`${openN===1?'One spot is':openN+' spots are'} open. Win a ${c.cat} challenge to take one.`:`Out-score one of them by ${eomL} to qualify.`;
-    const past=[];const seen={};HOF.filter(r=>r.category===c.cat&&r.month).sort((x,y)=>x.month<y.month?1:-1).forEach(r=>{if(past.length<3&&!seen[r.month]){seen[r.month]=1;past.push(r)}});
-    const mon=m=>new Date(m+'-15').toLocaleDateString('en-US',{month:'short'});
+    const line=c.mine?(c.mine<=3?`Right now you'd compete for the ${c.cat} title. Stay top 3 until ${eomL}.`:`You're ${ordn(c.mine-1)||c.mine+'th'} in ${c.cat}. One more win could put you top 3.`):!c.rows.length?`No one has claimed ${c.cat} yet. The first win takes 1st.`:openN?`${openN===1?'One spot is':openN+' spots are'} still open. Win a ${c.cat} challenge and one is yours.`:`Out-score one of them by ${eomL} and you compete for the title.`;
+    const past=[];const seen={};HOF.filter(r=>r.category===c.cat&&r.month).sort((x,y)=>x.month<y.month?1:-1).forEach(r=>{if(past.length<4&&!seen[r.month]){seen[r.month]=1;past.push(r)}});
+    const mon=m=>new Date(m+'-15').toLocaleDateString('en-US',{month:'short',year:'2-digit'}).replace(' ',' ’');
+    const pod=(i)=>{const s=c.slots[i],k=['p1','p2','p3'][i],sz=i===0?118:84;const me=s&&s.some(r=>isMe(r[0]));
+      const top=s?`<button class="pface ${me?'me':''}" data-person="${s[0][0]}">${i===0?CROWN:''}${av(s[0][0],sz)}</button><b>${me?'You':first(s[0][0])}${s.length>1?` +${s.length-1}`:''}</b><small>${s[0][1]} pts</small>`:`<span class="pface open" style="width:${sz}px;height:${sz}px">${i===0?CROWN:''}?</span><b class="op">Open</b><small>&nbsp;</small>`;
+      return `<div class="pcol ${k}">${top}<div class="ped"><i>${i+1}</i></div></div>`};
     h+=`<div class="cchips">${cats.map(x=>`<button data-cat="${x.cat}" class="${x.cat===c.cat?'on':''}">${x.cat}${x.mine&&x.mine<=3?' ★':''}</button>`).join('')}</div>
-    <div class="cw" style="--ember:${a[0]};--flame:${a[1]}"><div class="chd A">${c.cat} title race</div><div class="ck2">Top 3 on ${eomL} compete for the title on ${cnL}</div>
-    <div class="podium crowned">${slot(c,1)}${slot(c,0)}${slot(c,2)}</div>
-    <div class="cpill">👑 ${left} day${left===1?'':'s'} left to qualify</div>
-    <div class="aa">${ashSay(line,'crown-cat')}</div>
-    <button class="btn" id="crFind">Find a challenge</button>
-    ${past.length?`<div class="plab">Past ${c.cat} champions</div><div class="past">${past.map(r=>{const pr=r.profile||{};return `<div>${/^https?:/.test(pr.avatar||'')?`<img src="${pr.avatar}" alt="">`:`<span class="avi">${(pr.name||'M')[0]}</span>`}<b>${String(pr.name||'Member').split(' ')[0]}</b><small>${mon(r.month)}</small></div>`}).join('')}</div>`:''}
-    <button class="clink" id="crHow">How the title race works</button></div>`;
+    <div class="stage"><div class="rays"></div><div class="glow"></div>
+      <div class="sk">${MONTH} Championship</div><div class="sh A" style="font-size:${c.cat.length>10?33:c.cat.length>7?40:48}px;white-space:nowrap">The ${c.cat} crown</div>
+      <div class="pods">${pod(1)}${pod(0)}${pod(2)}</div>
+    </div>
+    <div class="cw2">
+      <div class="cdn"><div class="n A">${left}</div><div class="t"><b>day${left===1?'':'s'} to make the top 3</b><span>The title is decided on Championship Night, ${cnL}</span></div></div>
+      <div class="aa">${ashSay(line,'crown-cat')}</div>
+      <button class="btn" id="crFind">Find a challenge</button>
+      ${past.length?`<div class="plab">They wore the ${c.cat} crown</div><div class="past">${past.map(r=>{const pr=r.profile||{};return `<div><span class="md">${face(pr.name,pr.avatar,60)}</span><b>${String(pr.name||'Member').split(' ')[0]}</b><small>${mon(r.month)}</small></div>`}).join('')}</div>`:''}
+      <button class="clink" id="crHow">How the title race works</button></div>`;
   }else{
-    const by={};HOF.forEach(r=>{const pr=r.profile||{};const k=pr.id||r.user_id;if(!k)return;(by[k]=by[k]||{n:pr.name||'Member',a:pr.avatar,c:0}).c++});const top=Object.values(by).sort((x,y)=>y.c-x.c).slice(0,12);
-    h+=`<div class="cw"><div class="chd A" style="color:#ffc857">Hall of Fame</div><div class="ck2">Most Championship titles, all time</div>${top.length?`<div class="hgrid2">${top.map(t=>`<div>${/^https?:/.test(t.a||'')?`<img src="${t.a}" alt="">`:`<span class="avi">${t.n[0]}</span>`}<b>${String(t.n).split(' ')[0]}</b><small>${t.c} title${t.c===1?'':'s'}</small></div>`).join('')}</div>`:`<div class="aa">${ashSay('No champions yet. The first title is still open.','crown-hof')}</div>`}</div>`;
+    const by={};HOF.forEach(r=>{const pr=r.profile||{};const k=pr.id||r.user_id;if(!k)return;(by[k]=by[k]||{id:k,n:pr.name||'Member',a:pr.avatar,c:0}).c++});const all=Object.values(by).sort((x,y)=>y.c-x.c);
+    const tiers=[['G.O.A.T.',40,104],['Immortal',30,84],['Icon',20,72],['Legend',10,64]];const mineT=(all.find(t=>t.id===ME)||{c:0}).c;
+    const nextT=[...tiers].reverse().find(t=>mineT<t[1]);
+    h+=`<div class="stage hofst"><div class="rays"></div><div class="glow"></div><div class="sk">Champions forever</div><div class="sh A">Hall of Fame</div><div class="ss">Win 10 Championship titles and your name stays here.</div></div><div class="cw2">`;
+    tiers.forEach(([nm,min,sz],ti)=>{const up=ti?tiers[ti-1][1]:1e9,mem=all.filter(t=>t.c>=min&&t.c<up);
+      h+=`<div class="tier t${ti}"><div class="th"><b class="A">${nm}</b><span>${min}+ titles</span></div>${mem.length?`<div class="tm">${mem.map(t=>`<div><span class="md">${face(t.n,t.a,sz)}</span><b>${String(t.n).split(' ')[0]}</b><small>${t.c} titles</small></div>`).join('')}</div>`:`<div class="tm"><div><span class="md open" style="width:${sz}px;height:${sz}px">?</span><b class="op">Seat open</b></div></div>`}</div>`});
+    const near=all.filter(t=>t.c<10).slice(0,5);
+    if(near.length)h+=`<div class="plab">Closest to the Hall</div>${near.map(t=>`<div class="nr"><span class="md">${face(t.n,t.a,40)}</span><b>${String(t.n).split(' ')[0]}</b><div class="nb"><i style="width:${t.c*10}%"></i></div><small>${t.c}/10</small></div>`).join('')}`;
+    if(REAL||mineT)h+=`<div class="ypath"><div class="l">Your path</div><div class="v"><b class="A">${mineT}</b> title${mineT===1?'':'s'}${nextT?` · ${nextT[1]-mineT} to ${nextT[0]}`:''}</div><div class="nb"><i style="width:${nextT?Math.max(3,Math.round(mineT/nextT[1]*100)):100}%"></i></div></div>`;
+    h+=`<button class="clink" id="crHow">How the title race works</button></div>`;
   }
   h+=`<div id="howSheet"><div class="cs"><div class="csh">How the title race works<button id="howX">✕</button></div><div class="road2">${step(1,'Win challenges to earn points','Points count in that challenge\'s category',false)}${step(2,`Be top 3 in a category by ${eomL}`,'',false)}${step(3,`Compete on Championship Night, ${cnL}`,'',false)}${step('👑','Win it and you\'re that month\'s champion','',false)}</div><button class="clink" id="cnOpen">▶ Watch the Championship Night rehearsal</button></div></div>`;
   $('#crownIn').innerHTML=h;
@@ -1276,8 +1352,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v46';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v46':'Sample · v46';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v47';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v47':'Sample · v47';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
