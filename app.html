@@ -697,6 +697,41 @@ body:has(#crown.on) #mute{display:none}
 .yhead .yr{display:flex;align-items:center;flex-wrap:wrap}
 .ynx{display:flex;align-items:center;gap:10px;margin-top:2px}.ynx .rki{opacity:.55;margin:0}
 #prof .hd .rk3{display:flex;align-items:center}
+/* v64 profile: a player card, full screen */
+#prof .in{height:100%!important;max-height:none!important;border-radius:0!important;background:#0a0705!important;display:flex;flex-direction:column;overflow:hidden!important}
+#prof .in>.phero{flex:0 0 auto}
+.phero{position:relative;height:56%;min-height:340px;overflow:hidden;background:#120c08}
+.phero .phbg{position:absolute;inset:0;background-size:cover;background-position:center}
+.phero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.phero video.on{opacity:1}
+.phero .phsh{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 22%,transparent 42%,rgba(10,7,5,.82) 74%,#0a0705)}
+.phero.gld .phsh{background:linear-gradient(rgba(0,0,0,.45),transparent 22%,rgba(60,35,0,.25) 45%,rgba(10,7,5,.85) 76%,#0a0705),radial-gradient(80% 50% at 50% 100%,rgba(255,200,87,.35),transparent 70%)}
+.phero .pfx{top:calc(var(--st) + 12px)}
+.phid{position:absolute;left:18px;right:18px;bottom:6px;z-index:2}
+.phid .pnm{font-size:52px;margin-top:12px;text-shadow:0 3px 16px rgba(0,0,0,.8)}
+.phid .prk{font-size:17px;margin-top:6px;text-shadow:0 2px 8px #000}
+.phero.gld .pnm{background:linear-gradient(180deg,#fff6cf 10%,#ffc857 55%,#d08a22);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.8))}
+.pbody2{flex:1;overflow-y:auto;padding:14px 18px 110px;-webkit-overflow-scrolling:touch}
+.pbig{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);margin-bottom:18px}
+.pbig.gold{border-color:rgba(255,200,87,.6);background:linear-gradient(135deg,rgba(255,200,87,.22),rgba(255,200,87,.04));box-shadow:0 0 30px rgba(255,200,87,.12)}
+.pbig>b{font-size:68px;line-height:.9;color:#fff;font-weight:400}
+.pbig.gold>b{background:linear-gradient(180deg,#fff6cf,#ffc857 55%,#c07a1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pbig>div{flex:1;min-width:0}
+.pbig span{display:block;font:700 15px 'DM Sans';color:#fff}
+.pbig small{display:block;font:600 12px 'DM Sans';color:#e9d9bf;margin-top:5px}
+.pbig .pbar{height:7px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden}
+.pbig .pbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffc857,#ff8a3d)}
+.pbig .rki{margin:0;opacity:.7}
+.pshelf{display:flex;gap:14px;overflow-x:auto;margin:0 -18px 18px;padding:4px 18px 2px;scrollbar-width:none}
+.pshelf::-webkit-scrollbar{display:none}
+.pshelf div{flex:0 0 auto;text-align:center;min-width:64px}
+.pshelf i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto;border-radius:50%;font-style:normal;font-size:26px;color:#1b1005;background:radial-gradient(circle at 35% 30%,#fff3b8,#ffc857 55%,#c07a1c);box-shadow:0 0 0 3px #0a0705,0 0 0 5px var(--c),0 0 18px rgba(255,200,87,.35)}
+.pshelf span{display:block;font:700 11px 'DM Sans';color:#eadfd3;margin-top:8px}
+.pbody2 .pst{margin:0 0 18px}
+.pwg s{position:absolute;right:7px;top:7px;text-decoration:none;font-size:11px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;padding-left:2px}
+.pfoot{position:absolute;left:0;right:0;bottom:0;padding:16px 18px calc(var(--sb) + 16px);background:linear-gradient(transparent,#0a0705 38%)}
+#prof{align-items:stretch!important}
+
 .boot{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(90% 55% at 50% 42%,rgba(255,200,87,.16),#060403 70%)}
 .boot .A{font-size:26px;color:#ffc857;letter-spacing:.04em}
 .bring{width:112px;height:112px;border-radius:50%;padding:5px;background:conic-gradient(#ffc857,rgba(255,200,87,.08) 70%,#ffc857);animation:bspin 1.4s linear infinite}
@@ -1172,20 +1207,26 @@ function stakeLine(ch){const m0=raceMap(ch.cat);if(!ch.entries.some(e=>m0.get(e.
 function setAcc(cat){const a=ACC[cat]||ACC.Art;document.body.style.setProperty('--ember',a[0]);document.body.style.setProperty('--flame',a[1])}
 function profile(n){const p=P[n]||{w:0},cats=Object.keys(BASE).filter(c=>raceMap(c).has(n)),cat=(cur&&cats.includes(cur.cat))?cur.cat:(cats.sort((x,y)=>(standingOf(n,x).place||99)-(standingOf(n,y).place||99))[0]||(cur?cur.cat:'Art')),s=standingOf(n,cat);
   const work=[];CH.forEach(c=>c.entries.forEach(e=>{if(e.n===n)work.push({c,e,won:c.state==='done'&&(c.winId?c.winId===e.id:(ranked(c,'fin')[0]||{}).id===e.id)})}));work.sort((a,b)=>b.won-a.won||(!!b.e.img)-(!!a.e.img));
-  const vis=x=>x.e.img&&x.e.type!=='text'&&x.e.type!=='audio',ban=work.find(x=>vis(x)&&(x.e.type!=='video'||!/b-cdn\.net/.test(x.e.img))),tl=titlesOf(n),hk=hofKey(tl),acc=ACC[cat]||ACC.Art;
+  const vis=x=>x.e.img&&x.e.type!=='text'&&x.e.type!=='audio',tl=titlesOf(n),hk=hofKey(tl),acc=ACC[cat]||ACC.Art;
+  const hv=work.find(x=>x.e.type==='video'&&x.e.media&&x.e.img),hp=work.find(x=>vis(x)&&x.e.type!=='video'),hero=hv||hp||work.find(vis);
+  const byCat={};HOF.forEach(r=>{const k=(r.profile&&r.profile.id)||r.user_id;if(k&&k===p.uid&&r.category)byCat[r.category]=(byCat[r.category]||0)+1});const shelf=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const TIERS=[['legend',10],['icon',20],['immortal',30],['goat',40]],nt=TIERS.find(t=>tl<t[1]),nr=p.w<3?['blaze',3]:p.w<5?['inferno',5]:null;
+  const big=hk||tl?`<div class="pbig gold"><b class="A">${tl}</b><div><span>Championship title${tl===1?'':'s'}</span>${nt?`<div class="pbar"><i style="width:${Math.round(tl/nt[1]*100)}%"></i></div><small>${nt[1]-tl} to ${HOFNAME[nt[0]]}</small>`:'<small>The highest rank there is</small>'}</div>${nt?rankImg(nt[0],46):''}</div>`
+    :`<div class="pbig"><b class="A">${p.w}</b><div><span>Challenge win${p.w===1?'':'s'}</span>${nr?`<div class="pbar"><i style="width:${Math.round(p.w/nr[1]*100)}%"></i></div><small>${nr[1]-p.w} to ${nr[0][0].toUpperCase()+nr[0].slice(1)}</small>`:'<small>10 Championship titles to Legend</small>'}</div>${rankImg(nr?nr[0]:'legend',46)}</div>`;
   const stat=(v,l,g)=>`<div><b ${g?'style="color:#ffc857"':''}>${v}</b><span>${l}</span></div>`;
-  $('#profIn').innerHTML=`<div class="pban ${hk?'hof':''}" ${ban?`style="background-image:url('${ban.e.img}')"`:`style="background-image:linear-gradient(rgba(18,12,8,.25),rgba(18,12,8,.25)),url(cn-assets/v1/stage/cn-plate-bokeh.jpg);background-position:center 40%"`}><button class="pfx" id="pfClose" aria-label="Close">✕</button></div>
-  <div class="pbody"><div class="pav ${hk?'hof':''}" ${p.avatar?`data-lb="${p.avatar}"`:''}>${av0(n,96)}</div>
-  <div class="pnm A">${n}</div>
-  <div class="prk ${hk?'hof':''}">${rankImg(rankKey(n),40)}<span>${rankOf(n)}</span>${isMe(n)?'<em>That\'s you</em>':''}</div>
-  <div class="pst">${tl?stat(tl,tl===1?'Title':'Titles',1):''}${stat(p.w,p.w===1?'Win':'Wins')}${s.pts||s.place?stat(s.pts,MONTH.slice(0,3)+' points')+stat(s.place?ordP(s.place):'–','in '+cat):stat(work.length,work.length===1?'Entry':'Entries')}</div>
+  $('#profIn').innerHTML=`<div class="phero ${hk?'gld':''}" ${hero&&hero.e.type==='video'?`data-v="${hero.e.media}"`:''}><div class="phbg" ${hero?`data-fit="${hero.e.img}" style="background-image:url('${hero.e.img}')"`:`style="background-image:url(cn-assets/v1/stage/cn-plate-host.jpg);background-position:center 70%"`}></div><div class="phsh"></div><button class="pfx" id="pfClose" aria-label="Close">✕</button>
+    <div class="phid"><div class="pav ${hk?'hof':''}" ${p.avatar?`data-lb="${p.avatar}"`:''}>${av0(n,104)}</div><div class="pnm A">${n}</div><div class="prk ${hk?'hof':''}">${rankImg(rankKey(n),44)}<span>${rankOf(n)}</span>${isMe(n)?'<em>That\'s you</em>':''}</div></div></div>
+  <div class="pbody2">${big}
+  ${shelf.length?`<div class="pwl">Titles by category</div><div class="pshelf">${shelf.map(([c,k])=>`<div style="--c:${(ACC[c]||ACC.Art)[0]}"><i class="A">${k}</i><span>${c}</span></div>`).join('')}</div>`:''}
+  <div class="pst">${stat(p.w,p.w===1?'Win':'Wins')}${stat(work.length,work.length===1?'Entry':'Entries')}${s.pts||s.place?stat(s.pts,MONTH.slice(0,3)+' pts')+stat(s.place?ordP(s.place):'–','in '+cat):''}</div>
   ${p.bio?`<div class="bio">${p.bio}</div>`:''}
-  ${isMe(n)?'':`<button class="btn" id="pfFollow" style="margin-bottom:20px">${following[n]?'Following ✓':'Follow '+first(n)}</button>`}
-  ${work.length?`<div class="pwl">${isMe(n)?'Your':first(n)+"'s"} entries · ${work.length}</div><div class="pwg">${work.slice(0,9).map(x=>`<button data-open="${x.c.id}" class="${x.won?'won':''}"><i ${vis(x)?`data-fit="${x.e.img}" style="background-image:url('${x.e.img}')"`:`style="background:linear-gradient(150deg,${(ACC[x.c.cat]||ACC.Art)[1]},#141110)"`}>${vis(x)?'':`<u>${x.e.type==='text'?'✍️':x.e.type==='audio'?'🎧':'🎬'}</u>`}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('')}</div>`:''}
-  ${REAL?'':'<div class="note" style="margin-top:12px;text-align:center">Sample member. Illustrated portrait.</div>'}</div>`;
+  ${work.length?`<div class="pwl">${isMe(n)?'Your':first(n)+"'s"} entries</div><div class="pwg">${work.slice(0,9).map(x=>`<button data-open="${x.c.id}" class="${x.won?'won':''}"><i ${vis(x)?`data-fit="${x.e.img}" style="background-image:url('${x.e.img}')"`:`style="background:linear-gradient(150deg,${(ACC[x.c.cat]||ACC.Art)[1]},#141110)"`}>${vis(x)?'':`<u>${x.e.type==='text'?'✍️':x.e.type==='audio'?'🎧':'🎬'}</u>`}${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('')}</div>`:''}
+  ${REAL?'':'<div class="note" style="margin-top:12px;text-align:center">Sample member. Illustrated portrait.</div>'}</div>
+  ${isMe(n)?'':`<div class="pfoot"><button class="btn" id="pfFollow">${following[n]?'Following ✓':'Follow '+first(n)}</button></div>`}`;
+  {const ph=$('#profIn .phero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.src=u;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,hero.e.img);v.play().catch(()=>{})}}
   $$('#profIn [data-open]').forEach(b=>b.addEventListener('click',()=>$('#prof').classList.remove('on')));setTimeout(()=>$$('#profIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
-  $('#prof').classList.add('on');$('#pfClose').onclick=()=>$('#prof').classList.remove('on');if($('#pfFollow'))$('#pfFollow').onclick=async function(){const on=!following[n];following[n]=on;this.textContent=on?'Following ✓':'Follow '+first(n);if(REAL&&p.uid&&p.uid!==ME){const r=on?await db.from('follows').insert({follower_id:ME,followee_id:p.uid}):await db.from('follows').delete().eq('follower_id',ME).eq('followee_id',p.uid);if(r.error)toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}}}
-document.addEventListener('click',e=>{const L=e.target.closest('[data-lb]');if(L){e.stopPropagation();$('#lb img').src=L.dataset.lb;$('#lb').classList.add('on');return}if(e.target.closest('#lb')){e.stopPropagation();$('#lb').classList.remove('on');return}const en=e.target.closest('[data-entry]');if(en&&cur){const x=cur.entries.find(z=>z.id===en.dataset.entry);if(x){e.stopPropagation();openEntry(x);return}}if(e.target.id==='prof'){$('#prof').classList.remove('on');return}const p=e.target.closest('[data-person]');if(p&&p.dataset.person){e.stopPropagation();e.preventDefault();profile(p.dataset.person)}},true);
+  $('#prof').classList.add('on');$('#profIn').scrollTop=0;$('#pfClose').onclick=()=>{$$('#profIn video').forEach(v=>v.remove());$('#prof').classList.remove('on')};if($('#pfFollow'))$('#pfFollow').onclick=async function(){const on=!following[n];following[n]=on;this.textContent=on?'Following ✓':'Follow '+first(n);if(REAL&&p.uid&&p.uid!==ME){const r=on?await db.from('follows').insert({follower_id:ME,followee_id:p.uid}):await db.from('follows').delete().eq('follower_id',ME).eq('followee_id',p.uid);if(r.error)toast('Staging did not save that ('+(r.error.message||r.error.code)+').')}}}
+document.addEventListener('click',e=>{const L=e.target.closest('[data-lb]');if(L){e.stopPropagation();$('#lb img').src=L.dataset.lb;$('#lb').classList.add('on');return}if(e.target.closest('#lb')){e.stopPropagation();$('#lb').classList.remove('on');return}const en=e.target.closest('[data-entry]');if(en&&cur){const x=cur.entries.find(z=>z.id===en.dataset.entry);if(x){e.stopPropagation();openEntry(x);return}}if(e.target.id==='prof'){$$('#profIn video').forEach(v=>v.remove());$('#prof').classList.remove('on');return}const p=e.target.closest('[data-person]');if(p&&p.dataset.person){e.stopPropagation();e.preventDefault();profile(p.dataset.person)}},true);
 /* ---- sound ---- */
 const SND={};let muted=false;
 ['strike','rise','roll','tada','tension','final'].forEach(k=>{const a=new Audio('cn-assets/v1/audio/cn-'+k+'.mp3');a.preload='auto';SND[k]=a});
@@ -1390,7 +1431,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<div class="secth">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 63</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 64</div>`;$('#youIn').innerHTML=h;$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;$$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);renderYou()})}
 /* ---- crown ---- */
 const CN_DATE=new Date('2027-01-05T20:00:00-05:00');
 function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e5)),cats=[];
@@ -1672,8 +1713,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v63';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v63':'Sample · v63';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v64';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v64':'Sample · v64';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
