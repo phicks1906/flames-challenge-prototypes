@@ -7,6 +7,7 @@
 <title>FlamesChallenge · Arena prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("fcArenaTheme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ember:#ff6a2c;--flame:#ff2d1f;--ink:#f7f2ea;--quiet:#b3a698;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
@@ -697,11 +698,13 @@ body:has(#crown.on) #mute{display:none}
 .yhead .yr{display:flex;align-items:center;flex-wrap:wrap}
 .ynx{display:flex;align-items:center;gap:10px;margin-top:2px}.ynx .rki{opacity:.55;margin:0}
 #prof .hd .rk3{display:flex;align-items:center}
-/* v81 initial-letter avatars: centred everywhere */
+/* v82 face-off VS runs hot like the voting state */
+#vs{background:radial-gradient(circle at 35% 30%,#FFB45A,#FF6A1A 48%,#E8271B)!important;border:0!important;color:#FFF4DC!important;text-shadow:0 2px 6px rgba(120,20,0,.5);box-shadow:0 0 0 6px rgba(0,0,0,.45),0 0 44px rgba(255,106,26,.7)!important}
+/* v82 initial-letter avatars: centred everywhere */
 span.avi{display:grid!important;place-items:center!important;line-height:1!important;font-family:Anton,sans-serif!important;font-weight:400!important;letter-spacing:0!important;text-transform:uppercase!important;margin:0!important;text-shadow:none!important;color:#FFF4DC;background:radial-gradient(90% 80% at 50% 25%,#5a2413,#1c0d08);border-radius:50%;flex:0 0 auto;overflow:hidden}
 .hero .f .by span.avi{font-size:22px!important;color:#FFF4DC!important}
 
-/* v81: the flame palette: blue base, white-hot, yellow, orange, red */
+/* v82: the flame palette: blue base, white-hot, yellow, orange, red */
 :root{--f-red:#E8271B;--f-orange:#FF6A1A;--f-yellow:#FFC629;--f-white:#FFF4DC;--f-blue:#2E8BFF;--ember:#FF6A1A;--flame:#E8271B;--ink:#FFF4DC}
 body .btn{background:var(--f-white)}
 #nav button.on[data-tab=home] svg{fill:url(#fg)!important}
@@ -800,8 +803,8 @@ body:has(#ent.on) #filt,body:has(#prof.on) #filt{display:none}
 .cvg i.none{display:grid;place-items:center;border:2px dashed rgba(255,255,255,.3);font:700 13px 'DM Sans';color:#d9cdbd}
 .cvg b{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 7px;font:700 11.5px/1.2 'DM Sans';color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .cvg s{position:absolute;right:7px;top:7px;text-decoration:none;font-size:11px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;padding-left:2px}
-.cvg em{position:absolute;left:6px;top:6px;font:700 9.5px 'DM Sans';font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:99px;background:#ffc857;color:#1b1005}
-.cvg .on i{box-shadow:0 0 0 3px #ffc857}
+.cvg em{position:absolute;left:6px;top:6px;font:700 9.5px 'DM Sans';font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:99px;background:#FF6A1A;color:#fff}
+.cvg .on i{box-shadow:0 0 0 3px #FF6A1A}
 #yCover{font-size:12px}
 
 .hcap{position:absolute;left:14px;top:calc(var(--st) + 14px);z-index:3;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 11px 'DM Sans';letter-spacing:.04em;color:#fff;background:rgba(0,0,0,.55);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -987,7 +990,7 @@ body:has(#ent.on) #filt,body:has(#prof.on) #filt{display:none}
 .pav{display:inline-block;border-radius:50%;line-height:0;box-shadow:0 0 0 4px #120c08,0 0 0 6px var(--ember),0 10px 26px rgba(0,0,0,.6)}
 .pav.hof{box-shadow:0 0 0 4px #120c08,0 0 0 7px #ffc857,0 0 34px rgba(255,200,87,.55)}
 .pav .av{border-radius:50%;object-fit:cover}
-.pav .avi{background:radial-gradient(90% 70% at 50% 30%,#4a3312,#1a1108)!important;font-family:Anton!important;font-weight:400!important;font-size:46px!important;color:#ffc857!important}
+.pav .avi{background:radial-gradient(90% 80% at 50% 25%,#5a2413,#1c0d08)!important;font-family:Anton!important;font-weight:400!important;font-size:46px!important;color:#FFF4DC!important}
 .pnm{font-size:40px;line-height:1;margin-top:14px;color:#fff}
 .prk{display:flex;align-items:center;gap:4px;margin-top:8px;font:700 15px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;color:var(--ember)}
 .prk.hof{color:#ffc857}.prk .rki{margin-right:6px}
@@ -1194,6 +1197,158 @@ body:has(#ent.on) #filt,body:has(#prof.on) #filt{display:none}
 .crd{flex-direction:column;align-items:stretch;background:#141416;border:1px solid rgba(255,200,87,.45);gap:10px}
 .crd .tp2{font:700 10px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#ffc857}
 .crd .go{align-self:flex-start;display:flex;gap:8px;align-items:center;padding:10px 16px;border-radius:99px;border:1px solid #ffc857;color:#ffc857;font:700 13px 'DM Sans'}
+
+/* ================= v82 LIGHT APPEARANCE (html.light) ================= */
+html.light{--L-paper:#FFF7EA;--L-card:#FFFFFF;--L-ink:#1C0E08;--L-ink2:#6B564B;--L-line:rgba(60,24,8,.14);--L-soft:rgba(60,24,8,.06)}
+html.light,html.light body{background:var(--L-paper)!important}
+/* paper surfaces get dark ink; stage screens (face-off, lock, viewer, Crown) keep the dark look */
+html.light #you,html.light #create,html.light #race,html.light #rev,html.light #open,html.light #entr,html.light #profIn,html.light :not(#howSheet)>.cs,html.light #home .hp.end{--ink:#1C0E08;--quiet:#6B564B;color:#1C0E08}
+/* nav */
+html.light #nav{background:rgba(255,247,234,.96)!important;border-top:1px solid var(--L-line)!important}
+html.light #nav button{color:#9A877A!important}
+html.light #nav button.on{color:var(--L-ink)!important}
+html.light #nav .plus i{background:var(--L-ink)!important;color:#FFF4DC!important}
+html.light #nav .plus i svg{fill:#FFF4DC!important;stroke:#FFF4DC!important}
+/* main button: ink slab, heat-coloured edge */
+html.light .btn{background:var(--L-ink)!important;color:#FFF4DC!important}
+html.light .btn.sec{background:transparent!important;color:var(--L-ink)!important;border-color:rgba(28,14,8,.55)!important}
+/* ---------- Arena pages ---------- */
+html.light #home,html.light #home .hp{background:var(--L-paper)!important}
+html.light #home .hp .mbk{opacity:.5!important;filter:blur(28px) brightness(1.25) saturate(1.25)!important}
+html.light #home .hp .sh{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0) 20%,rgba(255,247,234,0) 46%,rgba(255,247,234,.9) 62%,#FFF7EA 72%)!important}
+html.light #home .hp .big,html.light #home .hp .ttl{color:var(--L-ink)!important;text-shadow:none!important}
+html.light #home .hp .ashv{background:var(--L-card)!important;border-color:var(--L-line)!important;box-shadow:0 6px 18px rgba(60,24,8,.1)}
+html.light #home .hp .ashv .t{color:var(--L-ink)!important;text-shadow:none!important}
+html.light #home .hp .tp,html.light #home .hp .tp span{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+/* main event poster */
+html.light #home .hp.main2{background:var(--L-paper)!important}
+html.light #home .hp.main2 .msh{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0) 24%,rgba(255,247,234,0) 62%,rgba(255,247,234,.92) 84%,#FFF7EA 96%)!important}
+html.light #home .hp.main2 .ttl{background:linear-gradient(180deg,#FF6A1A 0%,#E8271B 70%,#B3140C 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:none!important;text-shadow:none!important}
+html.light #home .hp.main2 .btn{background:linear-gradient(180deg,#FFD84A,#FF8A1A)!important;color:#1C0E08!important}
+html.light #home .hp.main2 .mct{color:#fff!important}
+html.light #home .hp.end .note,html.light .note{color:var(--L-ink2)!important}
+html.light #home .hp.end .A{color:var(--L-ink)!important}
+/* ---------- sheets (shared) ---------- */
+html.light :not(#howSheet)>.cs{background:var(--L-paper)!important;color:var(--L-ink)!important;box-shadow:0 -10px 40px rgba(40,16,6,.25)}
+html.light #setSheet,html.light #filtSheet,html.light #rpSheet,html.light #coverSheet,html.light #catSheet,html.light #howSheet,html.light #noteSheet{background:rgba(40,16,6,.45)!important}
+html.light .cs .csh2 b,html.light .cs .A{color:var(--L-ink)!important}
+html.light .cs .csh2 button,html.light .cs [id$="X"]{background:var(--L-soft)!important;color:var(--L-ink)!important}
+html.light .fl,html.light #create label{color:var(--L-ink2)!important}
+html.light .cvs{color:var(--L-ink2)!important}
+html.light .chips button{background:var(--L-card)!important;color:var(--L-ink)!important;border:1px solid var(--L-line)!important}
+html.light .chips button.on{background:var(--L-ink)!important;color:#FFF4DC!important;border-color:var(--L-ink)!important}
+html.light .srow{background:var(--L-card)!important;color:var(--L-ink)!important;border:1px solid var(--L-line)!important}
+html.light .srow.arm{background:#E8271B!important;color:#fff!important;border-color:#E8271B!important}
+html.light .ver{color:rgba(28,14,8,.45)!important}
+/* ---------- You ---------- */
+html.light #you{background:var(--L-paper)!important}
+html.light .pbig{background:var(--L-card)!important;border-color:var(--L-line)!important;box-shadow:0 6px 18px rgba(60,24,8,.07)}
+html.light .pbig b,html.light .pbig span{color:var(--L-ink)!important}
+html.light .pbig small{color:var(--L-ink2)!important}
+html.light .pbar{background:rgba(60,24,8,.12)!important}
+html.light .ashv{background:var(--L-card)!important;border-color:var(--L-line)!important;box-shadow:0 6px 18px rgba(60,24,8,.08)}
+html.light .ashv .t{color:var(--L-ink)!important;text-shadow:none!important}
+html.light .secth{color:var(--L-ink2)!important}
+html.light .ycard>span{color:var(--L-ink)!important}
+html.light .yset{color:var(--L-ink)!important;border-color:rgba(28,14,8,.3)!important}
+/* ---------- Create ---------- */
+html.light #create{background:var(--L-paper)!important;color:var(--L-ink)}
+html.light #create h1{color:var(--L-ink)!important}
+html.light #create input,html.light #create textarea,html.light .cs input,html.light .cs textarea{background:var(--L-card)!important;border-color:var(--L-line)!important;color:var(--L-ink)!important}
+html.light #create input::placeholder,html.light #create textarea::placeholder,html.light .cs input::placeholder,html.light .cs textarea::placeholder{color:rgba(28,14,8,.38)!important}
+html.light .crow{background:var(--L-card)!important;border-color:var(--L-line)!important}
+html.light .crow span{color:var(--L-ink)!important}
+html.light .crow i{color:var(--L-ink2)!important}
+
+/* hero stays a dark poster in both looks; light body tucks under it */
+html.light #you .yhero,html.light #prof .phero{border-radius:0 0 28px 28px;overflow:hidden;box-shadow:0 14px 30px rgba(40,16,6,.22)}
+/* ---------- Profile ---------- */
+html.light #prof{background:rgba(40,16,6,.45)!important}
+html.light #profIn{background:var(--L-paper)!important;color:var(--L-ink)!important}
+html.light .pst{border-color:var(--L-line)!important}
+html.light .pst>div{border-color:var(--L-line)!important}
+html.light .pst b{color:var(--L-ink)!important}
+html.light .pst span,html.light .pwl{color:var(--L-ink2)!important}
+html.light .bio{color:var(--L-ink)!important}
+html.light .pfoot{background:linear-gradient(rgba(255,247,234,0),#FFF7EA 38%)!important}
+/* ---------- Standings / count ---------- */
+html.light #race,html.light #rev,html.light #open,html.light #entr{background:var(--L-paper)!important;color:var(--L-ink)!important}
+html.light #race h2,html.light #rev h2,html.light #open h1,html.light #open .A,html.light #entr .A{color:var(--L-ink)!important;text-shadow:none!important}
+html.light .rw .n{color:var(--L-ink)!important}
+html.light .rw .n small{color:var(--L-ink2)!important}
+html.light .rw .v{color:var(--L-ink)!important}
+html.light .rw.ld .v{color:#E8271B!important;text-shadow:none!important}
+html.light .rw .bar{background:rgba(60,24,8,.1)!important}
+html.light .skip{color:var(--L-ink2)!important}
+html.light #create .x,html.light #race .x,html.light #rev .x,html.light #open .x,html.light #entr .x{background:var(--L-soft)!important;color:var(--L-ink)!important;border-color:var(--L-line)!important}
+
+html.light .rw.ld{background:linear-gradient(90deg,rgba(255,198,41,.3),rgba(255,106,26,.1))!important}
+html.light .rw.ld .th{box-shadow:0 4px 14px rgba(232,39,27,.3)!important}
+html.light #close{color:#E8271B!important}
+/* ---------- taking entries ---------- */
+html.light #open .eyebrow,html.light #entr .k{color:#1552C8!important}
+html.light #open .rule,html.light #entr .ru{color:var(--L-ink2)!important}
+html.light #open .gal .g{box-shadow:0 14px 30px rgba(40,16,6,.22)!important}
+html.light #open .gal .g .c b{color:#fff!important}
+html.light #open .gal .g.you{background:var(--L-card)!important;border-color:var(--L-line)!important}
+html.light #open .gal .g.you b{color:var(--L-ink)!important}
+html.light #open .gal .g.you span,html.light #open .gal .g.you small{color:var(--L-ink2)!important}
+html.light #open .dots i{background:rgba(60,24,8,.2)!important}
+html.light #open .dots i.on{background:#2E8BFF!important}
+html.light .lower{background:var(--L-card)!important;border-color:var(--L-line)!important;box-shadow:0 6px 18px rgba(60,24,8,.08)}
+html.light .lower .t{color:var(--L-ink)!important}
+html.light #open .lower .l{color:#1552C8!important}
+html.light #entr h2,html.light #entr .x2{color:var(--L-ink)!important}
+html.light #entr .pk{background:var(--L-card)!important;border-color:var(--L-line)!important}
+html.light #entr .pk b{color:var(--L-ink)!important}
+html.light #entr .pk small,html.light #entr .nt{color:var(--L-ink2)!important}
+html.light #entr input,html.light #entr textarea{background:var(--L-card)!important;border-color:var(--L-line)!important;color:var(--L-ink)!important}
+html.light #entr input::placeholder,html.light #entr textarea::placeholder{color:rgba(28,14,8,.38)!important}
+/* top chrome when the screen underneath is paper */
+html.light body:has(#race.on,#rev.on,#create.on,#open.on,#you.on) #x{background:var(--L-card)!important;color:var(--L-ink)!important;border-color:var(--L-line)!important}
+html.light body:has(#race.on,#rev.on,#create.on,#open.on) #mute{background:var(--L-card)!important;border-color:var(--L-line)!important}
+html.light body:has(#race.on,#rev.on,#create.on,#open.on) #mute svg{fill:var(--L-ink)!important}
+html.light body:has(#race.on,#rev.on,#create.on,#open.on) .tag{color:var(--L-ink2)!important;border-color:rgba(60,24,8,.35)!important;background:rgba(255,255,255,.6)!important}
+
+html.light #lock .btn,html.light #crown .btn,html.light #intro .btn,html.light #duel .btn{background:#FFF4DC!important;color:#140805!important}
+html.light #lock .btn.sec,html.light #crown .btn.sec{background:transparent!important;color:#FFF4DC!important;border-color:rgba(247,242,234,.6)!important}
+html.light #you .yhero,html.light #prof .phero{color:#FFF4DC}
+/* remaining sheets */
+html.light #noteSheet .csh,html.light #catSheet .csh{background:var(--L-paper)!important;color:var(--L-ink)!important}
+html.light .csh button{background:var(--L-soft)!important;color:var(--L-ink)!important}
+html.light .nrow{color:var(--L-ink2)!important;border-bottom-color:var(--L-line)!important}
+html.light .nrow.un{color:var(--L-ink)!important}
+html.light #catList button{color:var(--L-ink)!important}
+html.light #catList button.on{background:var(--L-card)!important}
+html.light #catList span{color:var(--L-ink2)!important}
+html.light #rpIn [data-rr]{background:var(--L-card)!important;color:var(--L-ink)!important;border:1px solid var(--L-line)!important}
+html.light #rpIn [data-rr].on{background:var(--L-ink)!important;color:#FFF4DC!important;border-color:var(--L-ink)!important}
+html.light .cvg i.none{border-color:rgba(60,24,8,.3)!important;color:var(--L-ink2)!important}
+html.light .cvg .on i{box-shadow:0 0 0 3px #FF6A1A!important}
+html.light .cvg em{background:#FF6A1A!important;color:#fff!important}
+html.light #crown .ashv{background:rgba(8,5,4,.72)!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
+html.light #crown .ashv .t{color:#FFF4DC!important}
+html.light .ystand button{background:var(--L-card)!important;border-color:var(--L-line)!important;color:var(--L-ink)!important}
+html.light .ystand button b,html.light .ystand button span{color:var(--L-ink)!important}
+html.light .ystand button small{color:var(--L-ink2)!important}
+html.light #you .bell,html.light #you .ycov{background:rgba(0,0,0,.55)}
+html.light #home .hp:not(.end):not(.main2){background:#2a120a!important}
+html.light #home .hp .mbk{opacity:.8!important;filter:blur(28px) brightness(1.05) saturate(1.2)!important}
+html.light #home .tc{background:#fff!important;color:var(--L-ink)!important;border-color:var(--L-line)!important;box-shadow:0 18px 40px rgba(20,8,4,.35)!important}
+html.light #home .wd{color:var(--L-ink2)!important}
+html.light #home .hp .tp .pill{color:#140805!important;text-shadow:none!important}
+html.light .wdl{color:var(--L-ink2)!important}
+html.light .wdl.arm{color:#E8271B!important}
+/* the winner moment is a stage: dark look in both appearances */
+html.light #win{--ink:#FFF4DC;--quiet:#b3a698;color:#FFF4DC!important}
+html.light #win .btn{background:#FFF4DC!important;color:#140805!important}
+html.light #win .btn.sec{background:transparent!important;color:#FFF4DC!important;border-color:rgba(247,242,234,.6)!important}
+html.light body:has(#rev.on #win.on) #x{background:rgba(0,0,0,.5)!important;color:#fff!important;border-color:rgba(255,255,255,.18)!important}
+html.light body:has(#rev.on #win.on) #mute{background:rgba(0,0,0,.5)!important;border-color:rgba(255,255,255,.18)!important}
+html.light body:has(#rev.on #win.on) #mute svg{fill:#fff!important}
+html.light body:has(#rev.on #win.on) .tag{color:rgba(255,255,255,.75)!important;border-color:rgba(255,255,255,.4)!important;background:rgba(0,0,0,.45)!important}
+html.light #crown .lower{background:linear-gradient(90deg,rgba(10,6,4,.94),rgba(10,6,4,.8))!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none!important}
+html.light #crown .lower .t{color:#FFF4DC!important}
 </style>
 </head>
 <body class="shell">
@@ -1603,7 +1758,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<button class="yset" id="ySet">Settings</button>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 80</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 82</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings}
 function openCover(list,me){const key=(P[me]||{}).uid||'me',cur0=COVER[key]||'';const sh=$('#coverSheet');
   sh.querySelector('.cvg').innerHTML=`<button data-cv="" class="${cur0?'':'on'}"><i class="none">No cover</i></button>`+list.map(x=>`<button data-cv="${x.e.id}" class="${cur0===x.e.id?'on':''}"><i data-fit="${x.e.img}" style="background-image:url('${x.e.img}')">${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('');
   sh.classList.add('on');setTimeout(()=>sh.querySelectorAll('[data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
@@ -1613,12 +1768,15 @@ let WDA='';document.addEventListener('click',async e=>{const b=e.target.closest(
   WDA='';b.textContent='Withdrawing…';if(REAL){const {data,error}=await db.from('entries').delete().eq('id',c.mineId).select('id');if(error||!data||!data.length){b.textContent='Withdraw my entry';b.classList.remove('arm');toast(error&&/close/i.test(error.message||'')?'Entries have closed, so this can no longer be withdrawn.':"Couldn't withdraw your entry. Try again.");return}}
   c.entries=c.entries.filter(x=>x.id!==c.mineId);c.mineId=null;c.entered=false;c.pend=false;const me=(S_ME&&S_ME.name)||'You';if(COVER[(P[me]||{}).uid||'me'])renderYou;renderHome();toast('Entry withdrawn. You can enter again until entries close.')},true);
 let MYINT=null;const myInts=()=>MYINT||(MYINT=(S_ME&&Array.isArray(S_ME.interests)?[...S_ME.interests]:(()=>{try{return JSON.parse(localStorage.getItem('fcArenaInt')||'[]')}catch(e){return[]}})()));
+const THEME=()=>document.documentElement.classList.contains('light')?'light':'dark';function setTheme(t){document.documentElement.classList.toggle('light',t==='light');try{localStorage.setItem('fcArenaTheme',t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#FFF7EA':'#000000'}
 function openSettings(){const sh=$('#setSheet'),ints=myInts();
   $('#setIn').innerHTML=`<div class="fl">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>
+  <div class="fl">Appearance</div><div class="chips" id="thPick">${['dark','light'].map(t=>`<button data-th="${t}" class="${THEME()===t?'on':''}">${t==='dark'?'Dark':'Light'}</button>`).join('')}</div>
   <div class="fl">What you're into</div><div class="cvs" style="margin:-4px 0 10px">Challenges in these categories come first in your Arena.</div><div class="chips" id="intPick">${Object.keys(CATDEF).map(c=>`<button data-int="${c}" class="${ints.includes(c)?'on':''}">${c}</button>`).join('')}</div>
   <div class="fl">Account</div><button class="srow" id="setOut">Sign out</button>
-  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 80</div>`;
+  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 82</div>`;
   $$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);openSettings();renderYou()});
+  $$('#thPick [data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);openSettings()});
   $$('#intPick [data-int]').forEach(b=>b.onclick=async()=>{const c=b.dataset.int,cur0=myInts(),next=cur0.includes(c)?cur0.filter(x=>x!==c):[...cur0,c];if(!next.length){toast('Keep at least one.');return}MYINT=next;b.classList.toggle('on');try{localStorage.setItem('fcArenaInt',JSON.stringify(next))}catch(e){}if(REAL){const {error}=await db.from('profiles').update({interests:next}).eq('id',ME);if(error)toast("Couldn't save that. Try again.");else if(S_ME)S_ME.interests=next}renderHome()});
   let arm=false;$('#setOut').onclick=async()=>{const b=$('#setOut');if(!arm){arm=true;b.textContent='Tap again to sign out';b.classList.add('arm');setTimeout(()=>{arm=false;if(b.isConnected){b.textContent='Sign out';b.classList.remove('arm')}},4000);return}if(REAL){try{await db.auth.signOut()}catch(e){}location.reload()}else toast('Nothing to sign out of in sample mode.')};
   $('#verLn2').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};sh.classList.add('on')}
@@ -1790,7 +1948,7 @@ $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabl
   const isNew=changed;cur.voted=pick;cur.state='voted';if(REAL&&changed)saveVote(cur,pick);$('#stamp').classList.add('on');play('strike');flash();T(()=>toRace(isNew),1300)};
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
-  const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);el.style.height=(E.length*90)+'px';if(!el.children.length)setTimeout(()=>el.querySelectorAll('[data-fit]').forEach(x=>fitBg(x,x.dataset.fit)),80);
+  const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);el.style.setProperty('height',(E.length*90)+'px','important');if(!el.children.length)setTimeout(()=>el.querySelectorAll('[data-fit]').forEach(x=>fitBg(x,x.dataset.fit)),80);
   if(!el.children.length)el.innerHTML=E.map(e=>`<div class="rw" data-r="${e.id}"><div class="th" ${th(e.img)} ${e.img?`data-fit="${e.img}"`:''} data-entry="${e.id}"></div><div class="md"><div class="n">${e.n}${e.id===cur.mineId?'<em>YOUR ENTRY</em>':e.id===pick?'<em>YOUR VOTE</em>':''}<small data-person="${e.n}">${rankImg(rankKey(e.n),18)}${rankLine(e.n,cur.cat)}</small></div><div class="bar"><i></i></div></div><div class="v">0</div></div>`).join('');
   E.forEach(e=>{const r=el.querySelector(`[data-r="${e.id}"]`);r.classList.toggle('me',e.id===pick||e.id===cur.mineId);r.style.transform=`translateY(${sorted.indexOf(e)*90}px)`;r.classList.toggle('ld',sorted[0]===e&&vals[e.id]>0&&!(sorted[1]&&vals[sorted[1].id]===vals[e.id]));r.querySelector('i').style.width=(vals[e.id]/max*100)+'%';r.querySelector('.v').textContent=vals[e.id]})}
 function raceSay(t){$('#raceAsh').innerHTML=ashSay(t,'standings')}
@@ -1903,8 +2061,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v81';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v81':'Sample · v81';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v82';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v82':'Sample · v82';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
