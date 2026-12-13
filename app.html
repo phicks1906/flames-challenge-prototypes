@@ -698,9 +698,18 @@ body:has(#crown.on) #mute{display:none}
 .yhead .yr{display:flex;align-items:center;flex-wrap:wrap}
 .ynx{display:flex;align-items:center;gap:10px;margin-top:2px}.ynx .rki{opacity:.55;margin:0}
 #prof .hd .rk3{display:flex;align-items:center}
-/* v85 face-off VS runs hot like the voting state */
+/* v86 face-off VS runs hot like the voting state */
 #vs{background:radial-gradient(circle at 35% 30%,#FFB45A,#FF6A1A 48%,#E8271B)!important;border:0!important;color:#FFF4DC!important;text-shadow:0 2px 6px rgba(120,20,0,.5);box-shadow:0 0 0 6px rgba(0,0,0,.45),0 0 44px rgba(255,106,26,.7)!important}
-/* v85 unlit flame until the first vote, and the lighting moment */
+/* v86 first-visit introduction */
+#fv{position:fixed;inset:0;z-index:115;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.6) 34%,rgba(6,3,2,.95) 62%);display:flex;align-items:flex-end;animation:litIn .4s ease-out;transition:opacity .3s}
+#fv.out{opacity:0;pointer-events:none}
+#fv .fvc{width:100%;padding:0 20px calc(var(--sb) + 30px)}
+#fv .fva{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 3px #060403,0 0 0 6px #FF6A1A,0 0 40px rgba(255,106,26,.6);animation:fadeUp .5s .1s both}
+#fv .fvl{font:700 11px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:#FF8A3D;margin:16px 0 6px;animation:fadeUp .5s .3s both}
+#fv .fvt{font-size:46px;color:#FFF4DC;margin-bottom:22px;animation:fadeUp .5s .5s both}
+#fv .btn{background:#FFF4DC!important;color:#140805!important;animation:fadeUp .5s .9s both}
+#fv .fvs{display:block;margin:16px auto 0;font:600 13px 'DM Sans';color:#cbbfae;text-decoration:underline;padding:6px 14px;animation:fadeUp .5s 1.1s both}
+/* v86 unlit flame until the first vote, and the lighting moment */
 body.unlit #nav button.on[data-tab=home] svg,body.unlit #nav button.on[data-tab=home] svg path,body.unlit #nav button[data-tab=home] svg path{fill:#6f655e!important}
 .pbig.vstk.cold>b{background:none!important;color:#6f655e!important;-webkit-text-fill-color:#6f655e!important}
 #lit{position:fixed;inset:0;z-index:120;background:radial-gradient(90% 60% at 50% 42%,rgba(120,24,6,.92),rgba(0,0,0,.94) 70%);display:grid;place-items:center;text-align:center;animation:litIn .35s ease-out;transition:opacity .3s}
@@ -714,7 +723,7 @@ body.unlit #nav button.on[data-tab=home] svg,body.unlit #nav button.on[data-tab=
 #lit .btn{background:#FFF4DC!important;color:#140805!important}
 @keyframes litIn{from{opacity:0}to{opacity:1}}
 @keyframes litUp{0%{transform:scale(.5);filter:grayscale(1) brightness(.5)}45%{transform:scale(.62);filter:grayscale(1) brightness(.55)}70%{transform:scale(1.18);filter:grayscale(0) drop-shadow(0 0 50px rgba(255,160,40,.95))}100%{transform:scale(1);filter:grayscale(0) drop-shadow(0 0 34px rgba(255,120,30,.75))}}
-/* v85 voting streak strip + locked look */
+/* v86 voting streak strip + locked look */
 .pbig.vstk{margin-top:10px}
 .pbig.vstk>b{background:linear-gradient(180deg,#FFF4DC 5%,#FFC629 40%,#FF6A1A 75%,#E8271B);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
 .vsm{display:flex;gap:6px;margin:7px 0 6px}
@@ -723,11 +732,11 @@ body.unlit #nav button.on[data-tab=home] svg,body.unlit #nav button.on[data-tab=
 .vsm u{display:none}
 html.light .vsm i:not(.on){background:rgba(60,24,8,.12)}
 .chips button.thlk{opacity:.75;border-style:dashed!important}
-/* v85 initial-letter avatars: centred everywhere */
+/* v86 initial-letter avatars: centred everywhere */
 span.avi{display:grid!important;place-items:center!important;line-height:1!important;font-family:Anton,sans-serif!important;font-weight:400!important;letter-spacing:0!important;text-transform:uppercase!important;margin:0!important;text-shadow:none!important;color:#FFF4DC;background:radial-gradient(90% 80% at 50% 25%,#5a2413,#1c0d08);border-radius:50%;flex:0 0 auto;overflow:hidden}
 .hero .f .by span.avi{font-size:22px!important;color:#FFF4DC!important}
 
-/* v85: the flame palette: blue base, white-hot, yellow, orange, red */
+/* v86: the flame palette: blue base, white-hot, yellow, orange, red */
 :root{--f-red:#E8271B;--f-orange:#FF6A1A;--f-yellow:#FFC629;--f-white:#FFF4DC;--f-blue:#2E8BFF;--ember:#FF6A1A;--flame:#E8271B;--ink:#FFF4DC}
 body .btn{background:var(--f-white)}
 #nav button.on[data-tab=home] svg{fill:url(#fg)!important}
@@ -1827,7 +1836,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<button class="yset" id="ySet">Settings</button>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 85</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 86</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings}
 function openCover(list,me){const key=(P[me]||{}).uid||'me',cur0=COVER[key]||'';const sh=$('#coverSheet');
   sh.querySelector('.cvg').innerHTML=`<button data-cv="" class="${cur0?'':'on'}"><i class="none">No cover</i></button>`+list.map(x=>`<button data-cv="${x.e.id}" class="${cur0===x.e.id?'on':''}"><i data-fit="${x.e.img}" style="background-image:url('${x.e.img}')">${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('');
   sh.classList.add('on');setTimeout(()=>sh.querySelectorAll('[data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
@@ -1842,11 +1851,13 @@ function openSettings(){const sh=$('#setSheet'),ints=myInts();
   $('#setIn').innerHTML=`<div class="fl">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>
   <div class="fl">Appearance</div><div class="chips" id="thPick">${['dark','light','flame'].map(t=>`<button data-th="${t}" class="${THEME()===t?'on':''} ${t==='flame'&&!hasFlame()?'thlk':''}">${t==='dark'?'Dark':t==='light'?'Light':(hasFlame()?'Flame':'🔒 Flame')}</button>`).join('')}</div>${hasFlame()?'':`<div class="cvs" style="margin:8px 0 0">${VD!==null?`Vote on 7 different days to unlock Flame. You're at ${VD}. Tap it for a preview.`:'Vote on 7 different days to unlock Flame. Tap it for a preview.'}</div>`}
   <div class="fl">What you're into</div><div class="cvs" style="margin:-4px 0 10px">Challenges in these categories come first in your Arena.</div><div class="chips" id="intPick">${Object.keys(CATDEF).map(c=>`<button data-int="${c}" class="${ints.includes(c)?'on':''}">${c}</button>`).join('')}</div>
+  <div class="fl">Help</div><button class="srow" id="setFv">Replay the introduction</button>
   <div class="fl">Account</div><button class="srow" id="setOut">Sign out</button>
-  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 85</div>`;
+  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 86</div>`;
   $$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);openSettings();renderYou()});
   $$('#thPick [data-th]').forEach(b=>b.onclick=()=>{if(b.dataset.th==='flame'&&!hasFlame()){if(setTheme.pv)return;const back=THEME();setTheme('flame',false);$('#setSheet').classList.remove('on');toast('Preview of the Flame look.');setTheme.pv=setTimeout(()=>{setTheme.pv=0;setTheme(back,false);toast('Vote on 7 different days to keep Flame.')},8000);return}clearTimeout(setTheme.pv);setTheme.pv=0;setTheme(b.dataset.th);openSettings()});
   $$('#intPick [data-int]').forEach(b=>b.onclick=async()=>{const c=b.dataset.int,cur0=myInts(),next=cur0.includes(c)?cur0.filter(x=>x!==c):[...cur0,c];if(!next.length){toast('Keep at least one.');return}MYINT=next;b.classList.toggle('on');try{localStorage.setItem('fcArenaInt',JSON.stringify(next))}catch(e){}if(REAL){const {error}=await db.from('profiles').update({interests:next}).eq('id',ME);if(error)toast("Couldn't save that. Try again.");else if(S_ME)S_ME.interests=next}renderHome()});
+  $('#setFv').onclick=()=>{sh.classList.remove('on');goHome();setTimeout(fvStart,350)};
   let arm=false;$('#setOut').onclick=async()=>{const b=$('#setOut');if(!arm){arm=true;b.textContent='Tap again to sign out';b.classList.add('arm');setTimeout(()=>{arm=false;if(b.isConnected){b.textContent='Sign out';b.classList.remove('arm')}},4000);return}if(REAL){try{await db.auth.signOut()}catch(e){}location.reload()}else toast('Nothing to sign out of in sample mode.')};
   $('#verLn2').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};sh.classList.add('on')}
 /* ---- crown ---- */
@@ -1988,7 +1999,7 @@ function pips(){$('#pips').innerHTML=Array.from({length:total},(_,i)=>`<i class=
 function deal(){const n=pool.length;let pair;if(round===0)pair=[pool[0],pool[1]];else if(n===3)pair=[wins[0],pool[2]];else if(round===1)pair=[pool[2],pool[3]];else pair=[wins[0],wins[1]];
   if(round>0&&Math.random()<.5)pair.reverse();setHalf('#hT',pair[0],'inL');setHalf('#hB',pair[1],'inR');pips();play('rise',.4);$('#hint').style.display='';busy=false}
 function startDuel(){clearT();show('duel');pool=[...E].sort(()=>Math.random()-.5).slice(0,4);total=pool.length-1;round=0;wins=[];champ=null;$('#quip').classList.remove('on');
-  $('#hT').classList.remove('won');$('#hB').classList.remove('won');deal()}
+  $('#hT').classList.remove('won');$('#hB').classList.remove('won');deal();if(FV){$('#quipT').textContent='Tap the one you think is better.';$('#quip').classList.remove('mini','qB');$('#quip').classList.add('qT','on')}}
 function quipFor(){if(round>=total-1)return '';if(pool.length===3)return 'Now the last one.';return round===0?'Now the next pair.':'Your top two.'}
 function choose(side){if(busy)return;busy=true;$('#quip').classList.remove('on');$('#hint').style.display='none';
   const W=side==='T'?$('#hT'):$('#hB'),L=side==='T'?$('#hB'):$('#hT');
@@ -2014,7 +2025,7 @@ function paintLock(){const e=by(pick);$('#lph').style.backgroundImage=`url(${e.i
 function toLock(){clearTimeout(choose.q);$('#quip').classList.remove('on');show('lock');$('#stamp').classList.remove('on');$('#lockBtn').disabled=false;paintLock();play('rise',.5)}
 $('#lockBtn').onclick=()=>{if($('#lockBtn').disabled)return;$('#lockBtn').disabled=true;const changed=cur.voted!==pick;
   if(changed){if(cur.voted){by(cur.voted).now--;by(cur.voted).fin--}by(pick).now++;by(pick).fin++}
-  const isNew=changed;cur.voted=pick;cur.state='voted';if(REAL&&changed)saveVote(cur,pick);else if(!REAL&&changed)loadStreak(true);$('#stamp').classList.add('on');play('strike');flash();T(()=>toRace(isNew),1300)};
+  const isNew=changed;cur.voted=pick;cur.state='voted';if(FV){FV=false;if(VD!==0)setTimeout(flameLit,2600)}if(REAL&&changed)saveVote(cur,pick);else if(!REAL&&changed)loadStreak(true);$('#stamp').classList.add('on');play('strike');flash();T(()=>toRace(isNew),1300)};
 /* ---- rows ---- */
 function rows(root,vals,opts={}){const el=$(root);const max=Math.max(...Object.values(opts.scale||vals));
   const sorted=opts.order||[...E].sort((a,b)=>vals[b.id]-vals[a.id]);el.style.setProperty('height',(E.length*90)+'px','important');if(!el.children.length)setTimeout(()=>el.querySelectorAll('[data-fit]').forEach(x=>fitBg(x,x.dataset.fit)),80);
@@ -2102,9 +2113,17 @@ async function loadStreak(voted){const had=hasFlame(),prev=VD,first=VS===null&&V
     try{const {data,error}=await db.from('entry_votes').select('created_at').eq('voter_id',ME).limit(5000);if(!error&&Array.isArray(data))VD=new Set(data.map(r=>dayKey(r.created_at))).size}catch(e){}}
   paintLit();
   if(VD!==null&&!hasFlame()&&THEME()==='flame'&&!setTheme.pv)setTheme('dark');
+  if(first)setTimeout(()=>{try{if(fvDue()&&$('#home').classList.contains('on'))fvStart()}catch(e){}},700);
   if(!first&&prev===0&&VD>=1)setTimeout(flameLit,2600);
   else if(!first&&!had&&hasFlame())setTimeout(()=>toast('7 voting days. You unlocked the Flame look. Find it in Settings.'),1200);
   try{if($('#you').classList.contains('on'))renderYou()}catch(e){}}
+/* first-visit introduction: Ash welcomes, points at a first vote, the flame lights, Ash names the reward */
+let FV=false;const fvKey=()=>'fcIntroDone:'+(ME||'sample');
+function fvDue(){if(/[?&]fv=1/.test(location.search))return true;if(navigator.webdriver)return false;try{if(localStorage.getItem(fvKey()))return false}catch(e){}return VD===0}
+function fvStart(){if($('#fv'))return;const c=CH.find(c=>c.state==='vote'&&!c.mineId&&c.entries.length>1);const d=document.createElement('div');d.id='fv';
+  d.innerHTML=`<div class="fvc"><img class="fva" src="${ASHIMGS[ASHA]}" alt=""><div class="fvl">Ash · your host</div><div class="A fvt">People compete here. You pick who wins.</div><button class="btn" id="fvGo">${c?'Show me':'Look around'}</button><button class="fvs" id="fvSkip">Skip</button></div>`;
+  document.body.appendChild(d);const done=()=>{try{localStorage.setItem(fvKey(),'1')}catch(e){}d.classList.add('out');setTimeout(()=>d.remove(),300)};
+  d.querySelector('#fvSkip').onclick=done;d.querySelector('#fvGo').onclick=()=>{done();if(c){FV=true;openCh(c.id)}}}
 function flameLit(){if($('#lit'))return;const d=document.createElement('div');d.id='lit';d.innerHTML=`<div class="litc"><svg viewBox="0 0 24 24"><defs><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2E8BFF"/><stop offset=".2" stop-color="#FFF4DC"/><stop offset=".45" stop-color="#FFC629"/><stop offset=".72" stop-color="#FF6A1A"/><stop offset="1" stop-color="#E8271B"/></linearGradient></defs><path fill="url(#fg2)" fill-rule="evenodd" d="M13.5 1.5C14 5 17.5 6.8 18.8 10.6 20.6 15.8 17.2 22.5 12 22.5 7 22.5 3.8 18.6 4.6 13.6 5 11 6.4 9.2 7.6 7.8 7.9 9.6 8.6 10.8 9.6 11.4 9.4 7.6 10.8 3.8 13.5 1.5ZM12 20.2C9.9 20.2 8.6 18.6 8.9 16.6 9.1 15.2 10.2 14.4 10.9 13 11.3 14 11.9 14.4 12.5 14.6 12.6 13.4 13.1 12.4 13.8 11.8 14 13.6 15.6 14.8 15.4 17 15.2 18.9 13.9 20.2 12 20.2Z"/></svg><div class="A litt">Your flame is lit</div><div class="lita">${ashSay('Vote on 7 different days and the Flame look is yours.','lit')}</div><button class="btn" id="litGo">Keep going</button></div>`;document.body.appendChild(d);try{play('rise',.5)}catch(e){}const off=()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)};d.querySelector('#litGo').onclick=off}
 async function saveVote(ch,entryId){const {error}=await db.from('entry_votes').upsert({challenge_id:ch.id,entry_id:entryId,voter_id:ME,sd_round:ch.round||0},{onConflict:'challenge_id,voter_id'});if(error)toast('Staging did not record this vote ('+(error.message||error.code)+'). It is kept on this phone only.');else loadStreak(true)}
 async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,lock:async(n,t,fn)=>fn()}});
@@ -2146,9 +2165,9 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v85';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v86';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
   loadStreak();
-  $('#tag').textContent=ok?'Staging data · v85':'Sample · v85';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  $('#tag').textContent=ok?'Staging data · v86':'Sample · v86';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
