@@ -725,6 +725,44 @@ body.litnav #nav button[data-tab=home]{position:relative}
 #fv .fvu{width:92px;height:92px;fill:#6f655e;opacity:.9;margin-right:6px;animation:fadeUp .5s .7s both;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 #fvf{position:fixed;z-index:60;left:14px;top:calc(50% - 21px);width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;pointer-events:none;animation:litIn .4s}
 #fvf svg{width:26px;height:26px;fill:#8a7f77}
+/* v106 Hall of Fame in motion */
+#crown .hofem{position:absolute!important;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#crown .hofem i{position:absolute;bottom:6%;width:var(--s);height:var(--s);border-radius:50%;background:#ffe2a0;box-shadow:0 0 8px 2px rgba(255,200,87,.7);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+#crown .hofst.art{overflow:hidden}
+#crown .hofst.art .splate.tr{transform-origin:50% 38%;animation:hofPush 2.6s cubic-bezier(.2,.7,.2,1) both,hofBreathe 16s ease-in-out 2.6s infinite alternate}
+@keyframes hofPush{from{transform:scale(1.18);opacity:.25}to{transform:scale(1.02);opacity:1}}
+@keyframes hofBreathe{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+#crown .hofst.art::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:42%;background:linear-gradient(100deg,transparent,rgba(255,240,190,.2) 50%,transparent);transform:skewX(-14deg);animation:hofSweep 7.5s ease-in-out 2.4s infinite;pointer-events:none;z-index:2}
+@keyframes hofSweep{0%{left:-60%}36%,100%{left:135%}}
+#crown .hofst.art .sk{animation:hofKick 1.3s ease-out .5s both!important}
+@keyframes hofKick{from{opacity:0;letter-spacing:.7em}to{opacity:1}}
+#crown .hofst.art .sh{background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 160% 0/260% 100% no-repeat,linear-gradient(180deg,#fff6cf 8%,#ffc857 48%,#c07a1c 96%)!important;-webkit-background-clip:text!important;background-clip:text!important;animation:hofTitle 1.1s cubic-bezier(.2,.9,.25,1.2) .85s both,hofShine 6.5s linear 2.6s infinite!important}
+@keyframes hofTitle{from{opacity:0;transform:scale(1.55)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hofShine{0%{background-position:160% 0,0 0}32%,100%{background-position:-70% 0,0 0}}
+#crown .hofem i{animation:hofRise var(--d) linear var(--dl) infinite}
+@keyframes hofRise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}80%{opacity:.5}100%{transform:translate(var(--dx),-62vh);opacity:0}}
+@keyframes hofUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes hofGlow{from{filter:drop-shadow(0 0 8px rgba(255,200,87,.35))}to{filter:drop-shadow(0 0 22px rgba(255,214,120,.95))}}
+@keyframes hofStamp{0%{opacity:0;transform:scale(2.1) rotate(-14deg)}60%{opacity:1;transform:scale(.92) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes hofFloat{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+@keyframes hofGleam{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@keyframes hofGleamLoop{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
+#crown .ypath:not(.hfin){opacity:0}#crown .ypath.hfin{animation:hofUp .7s ease-out both}
+#crown .ypath .nb i{transition:width 1.5s cubic-bezier(.2,.8,.2,1) .35s}#crown .ypath:not(.hfin) .nb i{width:0!important}
+#crown .ypath.hfin>img{animation:hofFloat 3.6s ease-in-out infinite alternate}
+#crown .ladder:not(.hfin) button{opacity:0}#crown .ladder.hfin button{animation:hofUp .6s ease-out both}
+#crown .ladder.hfin button:nth-of-type(2){animation-delay:.14s}#crown .ladder.hfin button:nth-of-type(3){animation-delay:.28s}#crown .ladder.hfin button:nth-of-type(4){animation-delay:.42s}
+#crown .ladder.hfin img{animation:hofGlow 3.2s ease-in-out infinite alternate}#crown .ladder.hfin button:nth-of-type(2) img{animation-delay:.6s}#crown .ladder.hfin button:nth-of-type(3) img{animation-delay:1.2s}#crown .ladder.hfin button:nth-of-type(4) img{animation-delay:1.8s}
+#crown .tsec:not(.hfin) .th,#crown .tsec:not(.hfin) .plq{opacity:0!important;animation:none!important}
+#crown .tsec.hfin .th{animation:hofUp .6s ease-out both}
+#crown .tsec.hfin .th .ins{animation:hofStamp .85s cubic-bezier(.2,1.3,.3,1) .1s both,hofGlow 3.4s ease-in-out 1.1s infinite alternate}
+#crown .tsec.hfin .plq::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 34%,rgba(255,246,205,.42) 50%,transparent 66%);transform:translateX(-130%);animation:hofGleam 1.1s ease-out both;animation-delay:calc(var(--d,0s) + .55s);pointer-events:none}
+#crown .tsec.t0.hfin .plq::after{animation:hofGleamLoop 6.5s ease-in-out infinite;animation-delay:calc(var(--d,0s) + .6s)}
+#crown .near:not(.hfin) .nr{opacity:0}#crown .near.hfin .nr{animation:hofUp .5s ease-out both}
+#crown .near.hfin .nr:nth-child(3){animation-delay:.1s}#crown .near.hfin .nr:nth-child(4){animation-delay:.2s}#crown .near.hfin .nr:nth-child(5){animation-delay:.3s}#crown .near.hfin .nr:nth-child(6){animation-delay:.4s}
+#crown .near .nb i{transition:width 1.3s cubic-bezier(.2,.8,.2,1) .3s}#crown .near:not(.hfin) .nb i{width:0!important}
+}
 /* v105 Crown: gold is for lettering and insignia; actions use the same buttons as the Arena */
 .cnc{position:relative;z-index:3;display:grid;grid-template-columns:48px 1fr;column-gap:12px;align-items:center;margin:14px 16px 16px;padding:14px;border-radius:18px;background:rgba(12,8,5,.92);border:1px solid rgba(255,200,87,.35);color:#FFF4DC;text-align:left}
 .cnf{width:48px;height:48px;object-fit:contain}
@@ -2042,7 +2080,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<button class="yset" id="ySet">Settings</button>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 105</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 106</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
 function openCover(list,me){const key=(P[me]||{}).uid||'me',cur0=COVER[key]||'';const sh=$('#coverSheet');
   sh.querySelector('.cvg').innerHTML=`<button data-cv="" class="${cur0?'':'on'}"><i class="none">No cover</i></button>`+list.map(x=>`<button data-cv="${x.e.id}" class="${cur0===x.e.id?'on':''}"><i data-fit="${x.e.img}" style="background-image:url('${x.e.img}')">${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('');
   sh.classList.add('on');setTimeout(()=>sh.querySelectorAll('[data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
@@ -2060,7 +2098,7 @@ function openSettings(){const sh=$('#setSheet'),ints=myInts();
   ${S_ME&&S_ME.is_admin?`<div class="fl">Admin</div><button class="srow" id="setAdm">Review and members</button>`:""}
   <div class="fl">Help</div><button class="srow" id="setFv">Replay the introduction</button><button class="srow" id="setGd" style="margin-top:8px">Community Guidelines</button>
   <div class="fl">Account</div><button class="srow" id="setOut">Sign out</button>
-  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 105</div>`;
+  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 106</div>`;
   $$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);openSettings();renderYou()});
   $$('#thPick [data-th]').forEach(b=>b.onclick=()=>{if(b.dataset.th==='flame'&&!hasFlame()){if(setTheme.pv)return;const back=THEME();setTheme('flame',false);$('#setSheet').classList.remove('on');toast('Preview of the Flame look.');setTheme.pv=setTimeout(()=>{setTheme.pv=0;setTheme(back,false);toast('Vote on 7 different days to keep Flame.')},8000);return}clearTimeout(setTheme.pv);setTheme.pv=0;setTheme(b.dataset.th);openSettings()});
   $$('#intPick [data-int]').forEach(b=>b.onclick=async()=>{const c=b.dataset.int,cur0=myInts(),next=cur0.includes(c)?cur0.filter(x=>x!==c):[...cur0,c];if(!next.length){toast('Keep at least one.');return}MYINT=next;b.classList.toggle('on');try{localStorage.setItem('fcArenaInt',JSON.stringify(next))}catch(e){}if(REAL){const {error}=await db.from('profiles').update({interests:next}).eq('id',ME);if(error)toast("Couldn't save that. Try again.");else if(S_ME)S_ME.interests=next}renderHome()});
@@ -2117,9 +2155,9 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
     const tiers=[['G.O.A.T.',40,104,'goat'],['Immortal',30,84,'immortal'],['Icon',20,72,'icon'],['Legend',10,64,'legend']];const mineT=(all.find(t=>t.id===ME)||{c:0}).c;
     const nextT=[...tiers].reverse().find(t=>mineT<t[1]);
     h+=`<div class="stage hofst art"><div class="splate tr"></div><div class="glow"></div><div class="sk">Champions forever</div><div class="sh A">Hall of Fame</div><div class="ss">Win 10 Championship titles and your name stays here.</div></div><div class="cw2"><div class="hsub">Win 10 Championship titles and your name stays here.</div>`;
-    if(REAL||mineT)h+=`<div class="ypath"><div><div class="l">Your path</div><div class="v"><b class="A">${mineT}</b> title${mineT===1?'':'s'}${nextT?` · ${nextT[1]-mineT} to ${nextT[0]}`:''}</div><div class="nb"><i style="width:${nextT?Math.max(3,Math.round(mineT/nextT[1]*100)):100}%"></i></div></div>${nextT?`<img src="bout-assets/rank-${nextT[3]}.png" alt="">`:''}</div>`;
+    if(REAL||mineT)h+=`<div class="ypath"><div><div class="l">Your path</div><div class="v"><b class="A" data-cu="${mineT}">${mineT}</b> title${mineT===1?'':'s'}${nextT?` · ${nextT[1]-mineT} to ${nextT[0]}`:''}</div><div class="nb"><i style="width:${nextT?Math.max(3,Math.round(mineT/nextT[1]*100)):100}%"></i></div></div>${nextT?`<img src="bout-assets/rank-${nextT[3]}.png" alt="">`:''}</div>`;
     h+=`<div class="ladder">${[...tiers].reverse().map(([nm,min,sz,key])=>{const up=key==='goat'?1e9:tiers[tiers.findIndex(t=>t[3]===key)-1][1],n=all.filter(t=>t.c>=min&&t.c<up).length;return `<button data-tier="${key}"><img src="bout-assets/rank-${key}.png" alt=""><b>${nm}</b><span>${min} titles</span><i>${n?n+(n===1?' member':' members'):'Open'}</i></button>`}).join('<em></em>')}</div>`;
-    const plq=(t,key,d)=>`<div class="plq" style="animation-delay:${d}s">${/^https?:/.test(t.a||'')?`<span class="mono A">${String(t.n)[0]}</span><img class="ph" src="${t.a}" alt="" onerror="this.remove()">`:`<span class="mono A">${String(t.n)[0]}</span>`}<img class="pi" src="bout-assets/rank-${key}.png" alt=""><div class="pb"><b class="A">${String(t.n).split(' ')[0]}</b><span><i class="A">${t.c}</i> titles</span></div></div>`;
+    const plq=(t,key,d)=>`<div class="plq" style="animation-delay:${d}s;--d:${d}s">${/^https?:/.test(t.a||'')?`<span class="mono A">${String(t.n)[0]}</span><img class="ph" src="${t.a}" alt="" onerror="this.remove()">`:`<span class="mono A">${String(t.n)[0]}</span>`}<img class="pi" src="bout-assets/rank-${key}.png" alt=""><div class="pb"><b class="A">${String(t.n).split(' ')[0]}</b><span><i class="A" data-cu="${t.c}">${t.c}</i> titles</span></div></div>`;
     tiers.forEach(([nm,min,sz,key],ti)=>{const up=ti?tiers[ti-1][1]:1e9,mem=all.filter(t=>t.c>=min&&t.c<up);
       h+=`<div class="tsec t${ti}" id="tier-${key}"><div class="th"><img class="ins" src="bout-assets/rank-${key}.png" alt=""><div><b class="A">${nm}</b><span>${min}+ titles</span></div></div><div class="plqs ${ti===0?'big':''}">${mem.length?mem.map((t,k)=>plq(t,key,.1+k*.12)).join(''):`<div class="plq open"><span class="mono A">?</span><div class="pb"><b class="A">Open</b><span>First seat</span></div></div>`}</div></div>`});
     const near=all.filter(t=>t.c<10).slice(0,5);
@@ -2127,7 +2165,7 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
     h+=`<button class="clink" id="crHow">How the title race works</button></div>`;
   }
   h+=`<div id="howSheet"><div class="cs"><div class="csh">How the title race works<button id="howX">✕</button></div><div class="road2">${step(1,'Win public challenges to earn Score','Beating higher-ranked members and bigger turnouts earn more',false)}${step(2,`Finish ${MONTH} with one of the top three Scores in a category`,'Everyone tied at the cutoff goes through',false)}${step(3,'Your best win of the month represents you',`Everyone votes ${voteL}`,false)}${step('👑',`The Champion is crowned on Championship Night`,`${cnL} at 8:00 PM Eastern`,false)}</div></div></div>`;
-  $('#crownIn').innerHTML=h;CRS.built=true;try{nightWire(NIGHTINFO)}catch(e){}
+  $('#crownIn').innerHTML=h;CRS.built=true;if(CRS.seg==='hof')try{hofWire()}catch(e){}try{nightWire(NIGHTINFO)}catch(e){}
   $$('#crownIn [data-tier]').forEach(b=>b.onclick=()=>{const t=$('#tier-'+b.dataset.tier);if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
   $$('#crownIn [data-seg]').forEach(b=>b.onclick=()=>{CRS.seg=b.dataset.seg;renderCrown()});
   $$('#crownIn [data-cat]').forEach(b=>b.onclick=()=>{CRS.cat=b.dataset.cat;renderCrown()});
@@ -2552,6 +2590,11 @@ function nightCard(i){if(!i||i.none)return '';const ph=nightPhase(i),cats=i.cats
   return `<div class="cnc ${ph}"><img class="cnf" src="bout-assets/crowned-f.png" alt=""><div class="cnm"><div class="cnk">Championship Night${ph==='on'?' · on now':''}</div><div class="cnw A">${ph==='soon'?nightWhen(i.start):admEsc(cats)}</div><div class="cns">${ph==='soon'?admEsc(cats):'Being crowned right now'}</div></div>${ph==='soon'?'<div class="cncd A" id="cnCd"></div>':''}<button class="btn" id="cnGo">${ph==='soon'?'Open Championship Night':'Watch now'}</button>${ph==='soon'?'<button class="cnl" id="cnCal">Add to calendar</button>':''}</div>`}
 function nightWire(i){const g=$('#cnGo');if(!g||!i||i.none)return;g.onclick=()=>nightOpen(i.anchor.id);const cal=$('#cnCal');if(cal)cal.onclick=async()=>{try{(await nightLoad()).calendar(i.anchor.id)}catch(e){toast('The calendar file could not be made.')}};
   const cd=$('#cnCd');if(cd){const tick=()=>{if(!cd.isConnected)return clearInterval(iv);const ms=i.start-Date.now();if(ms<=0){clearInterval(iv);NIGHTINFO=null;if($('#crown').classList.contains('on'))renderCrown();return}cd.textContent=nightLeft(ms)};const iv=setInterval(tick,1000);tick()}}
+function cuRun(el){const n=+el.dataset.cu;if(!(n>1)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now(),d=Math.min(1500,600+n*22);(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e);if(p<1&&el.isConnected)requestAnimationFrame(f);else el.textContent=n})(t0)}
+function hofWire(){const root=$('#crown');if(!root)return;const st=root.querySelector('.hofst');if(st&&!st.querySelector('.hofem')){const em=document.createElement('div');em.className='hofem';let h='';const r=(a,b)=>a+Math.random()*(b-a);for(let i=0;i<24;i++)h+=`<i style="left:${r(5,95).toFixed(1)}%;--s:${r(2,4.5).toFixed(1)}px;--d:${r(6,12).toFixed(1)}s;--dl:${r(0,9).toFixed(1)}s;--dx:${r(-46,46).toFixed(0)}px"></i>`;em.innerHTML=h;st.appendChild(em)}
+  const pend=[...root.querySelectorAll('.ypath,.ladder,.tsec,.near')],show=e=>{e.classList.add('hfin');e.querySelectorAll('[data-cu]').forEach(cuRun)};let tick=0;
+  const check=()=>{tick=0;const lim=window.innerHeight*.88;for(let i=pend.length-1;i>=0;i--){const e=pend[i];if(!e.isConnected){pend.splice(i,1);continue}if(e.getBoundingClientRect().top<lim){pend.splice(i,1);show(e)}}if(!pend.length)root.removeEventListener('scroll',on)},on=()=>{if(!tick)tick=requestAnimationFrame(check)};
+  root.addEventListener('scroll',on,{passive:true});check()}
 function openGuidelines(){let s=$('#gdSheet');if(!s){s=document.createElement('div');s.id='gdSheet';s.innerHTML=`<div class="cs"><div class="csh2"><b class="A">Community Guidelines</b><button id="gdX" aria-label="Close">✕</button></div><div class="augd">${GUIDE}</div></div>`;document.body.appendChild(s);s.onclick=e=>{if(e.target===s||e.target.id==='gdX')s.classList.remove('on')}}s.classList.add('on')}
 async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,lock:async(n,t,fn)=>fn()}});loadFlags();
   const {data:{session},error:se}=await db.auth.getSession();if(se)LOADERR.push('session: '+se.message);ME=session&&session.user&&session.user.id;SUSER=session&&session.user||null;if(!ME){NOSESSION=true;if(!LOADERR.length)LOADERR.push('No staging sign-in found in this browser');return false}
@@ -2600,9 +2643,9 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
   if(!ok&&!wantSample&&NOSESSION){$('#tag').classList.remove('show');showAuth('in');return}
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v105';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v106';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
   loadStreak();
-  $('#tag').textContent=ok?'Staging data · v105':'Sample · v105';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  $('#tag').textContent=ok?'Staging data · v106':'Sample · v106';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
