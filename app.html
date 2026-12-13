@@ -7,7 +7,7 @@
 <title>FlamesChallenge · Arena prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("fcArenaTheme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
+<script>try{var t=localStorage.getItem("fcArenaTheme");if(t==="light"||t==="flame")document.documentElement.classList.add(t)}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ember:#ff6a2c;--flame:#ff2d1f;--ink:#f7f2ea;--quiet:#b3a698;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
@@ -698,13 +698,13 @@ body:has(#crown.on) #mute{display:none}
 .yhead .yr{display:flex;align-items:center;flex-wrap:wrap}
 .ynx{display:flex;align-items:center;gap:10px;margin-top:2px}.ynx .rki{opacity:.55;margin:0}
 #prof .hd .rk3{display:flex;align-items:center}
-/* v82 face-off VS runs hot like the voting state */
+/* v83 face-off VS runs hot like the voting state */
 #vs{background:radial-gradient(circle at 35% 30%,#FFB45A,#FF6A1A 48%,#E8271B)!important;border:0!important;color:#FFF4DC!important;text-shadow:0 2px 6px rgba(120,20,0,.5);box-shadow:0 0 0 6px rgba(0,0,0,.45),0 0 44px rgba(255,106,26,.7)!important}
-/* v82 initial-letter avatars: centred everywhere */
+/* v83 initial-letter avatars: centred everywhere */
 span.avi{display:grid!important;place-items:center!important;line-height:1!important;font-family:Anton,sans-serif!important;font-weight:400!important;letter-spacing:0!important;text-transform:uppercase!important;margin:0!important;text-shadow:none!important;color:#FFF4DC;background:radial-gradient(90% 80% at 50% 25%,#5a2413,#1c0d08);border-radius:50%;flex:0 0 auto;overflow:hidden}
 .hero .f .by span.avi{font-size:22px!important;color:#FFF4DC!important}
 
-/* v82: the flame palette: blue base, white-hot, yellow, orange, red */
+/* v83: the flame palette: blue base, white-hot, yellow, orange, red */
 :root{--f-red:#E8271B;--f-orange:#FF6A1A;--f-yellow:#FFC629;--f-white:#FFF4DC;--f-blue:#2E8BFF;--ember:#FF6A1A;--flame:#E8271B;--ink:#FFF4DC}
 body .btn{background:var(--f-white)}
 #nav button.on[data-tab=home] svg{fill:url(#fg)!important}
@@ -1349,6 +1349,49 @@ html.light body:has(#rev.on #win.on) #mute svg{fill:#fff!important}
 html.light body:has(#rev.on #win.on) .tag{color:rgba(255,255,255,.75)!important;border-color:rgba(255,255,255,.4)!important;background:rgba(0,0,0,.45)!important}
 html.light #crown .lower{background:linear-gradient(90deg,rgba(10,6,4,.94),rgba(10,6,4,.8))!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none!important}
 html.light #crown .lower .t{color:#FFF4DC!important}
+
+/* ================= v83 FLAME APPEARANCE (html.flame) ================= */
+html.flame{--F-top:#8A1408;--F-mid:#4A0D06;--F-low:#1A0A14;--F-base:#0B2260;--F-card:rgba(255,244,220,.09);--F-line:rgba(255,198,41,.32);--F-pg:linear-gradient(180deg,#8A1408 0%,#5A0E06 34%,#2A0A0C 68%,#0B2260 118%)}
+html.flame,html.flame body{background:#2A0A0C!important}
+/* nav: the blue base of the flame */
+html.flame #nav{background:linear-gradient(180deg,rgba(13,32,84,.96),rgba(6,16,46,.98))!important;border-top:1px solid rgba(46,139,255,.55)!important;box-shadow:0 -8px 28px rgba(46,139,255,.18)}
+html.flame #nav button{color:#8FB0E8!important}
+html.flame #nav button.on{color:#FFF4DC!important}
+html.flame #nav .plus i{background:linear-gradient(180deg,#FFD84A,#FF6A1A)!important;box-shadow:4px 4px 0 #E8271B!important}
+/* main button: yellow into orange, red edge */
+html.flame .btn{background:linear-gradient(180deg,#FFD84A 0%,#FF8A1A 100%)!important;color:#1C0E08!important}
+html.flame .btn.sec{background:rgba(255,244,220,.06)!important;color:#FFF4DC!important;border-color:rgba(255,198,41,.6)!important}
+/* paper screens become the body of the flame */
+html.flame #you,html.flame #create,html.flame #race,html.flame #rev,html.flame #entr,html.flame #profIn,html.flame #home .hp.end{background:var(--F-pg)!important}
+html.flame #open{background:linear-gradient(180deg,#0B2260 0%,#12183E 40%,#2A0A0C 100%)!important}
+html.flame #home{background:#2A0A0C!important}
+html.flame #home .hp:not(.end):not(.main2){background:#3A0B07!important}
+html.flame #home .hp .sh{background:linear-gradient(rgba(60,6,2,.7),rgba(60,6,2,0) 22%,rgba(74,13,6,0) 46%,rgba(74,13,6,.88) 64%,#3A0B0A 78%,#161A44 112%)!important}
+html.flame #home .hp.main2{background:#3A0B0A!important}
+html.flame #home .hp.main2 .msh{background:linear-gradient(rgba(60,6,2,.7),rgba(60,6,2,0) 24%,rgba(74,13,6,0) 60%,rgba(74,13,6,.9) 84%,#3A0B0A 96%)!important}
+html.flame #home .hp.main2 .btn{background:#FFF4DC!important;color:#1C0E08!important;box-shadow:7px 7px 0 #FFC629!important}
+/* cards, pills, sheets */
+html.flame .ashv,html.flame .lower{background:rgba(30,6,4,.62)!important;border-color:var(--F-line)!important}
+html.flame .pbig,html.flame .crow,html.flame .srow,html.flame .ystand button,html.flame #entr .pk,html.flame #open .gal .g.you{background:var(--F-card)!important;border-color:var(--F-line)!important}
+html.flame :not(#howSheet)>.cs{background:linear-gradient(180deg,#5A0E06,#2A0A0C 70%,#101A48 130%)!important;border-top:1px solid var(--F-line)}
+html.flame #noteSheet .csh,html.flame #catSheet .csh{background:#560E06!important}
+html.flame .chips button{background:rgba(255,244,220,.08)!important;border:1px solid rgba(255,198,41,.28)!important;color:#FFF4DC!important}
+html.flame .chips button.on,html.flame #rpIn [data-rr].on{background:linear-gradient(180deg,#FFD84A,#FF8A1A)!important;color:#1C0E08!important;border-color:#FFC629!important}
+html.flame #create input,html.flame #create textarea,html.flame #entr input,html.flame .cs input,html.flame .cs textarea{background:rgba(20,4,2,.45)!important;border-color:var(--F-line)!important;color:#FFF4DC!important}
+html.flame .fl,html.flame #create label,html.flame .secth,html.flame .pwl{color:#FFD98A!important}
+html.flame .pst,html.flame .pst>div{border-color:rgba(255,198,41,.22)!important}
+html.flame .pfoot{background:linear-gradient(rgba(42,10,12,0),#1C0C1C 38%)!important}
+html.flame .rw .bar,html.flame .pbar{background:rgba(255,244,220,.14)!important}
+html.flame .rw.ld{background:linear-gradient(90deg,rgba(255,198,41,.22),rgba(232,39,27,.08))!important}
+html.flame #home .tc{background:#FFF4DC!important;color:#1C0E08!important;border-color:#FFC629!important}
+html.flame .yset{border-color:rgba(255,198,41,.5)!important}
+html.flame .cvg .on i{box-shadow:0 0 0 3px #FFC629!important}
+/* stage screens keep the dark look, with cream buttons */
+html.flame #lock .btn,html.flame #crown .btn,html.flame #win .btn{background:#FFF4DC!important;color:#140805!important}
+html.flame #lock .btn.sec,html.flame #crown .btn.sec,html.flame #win .btn.sec{background:transparent!important;color:#FFF4DC!important;border-color:rgba(247,242,234,.6)!important}
+html.flame #crown .lower,html.flame #crown .ashv{background:linear-gradient(90deg,rgba(10,6,4,.94),rgba(10,6,4,.8))!important;border-color:rgba(255,255,255,.16)!important}
+html.flame #you .yhero,html.flame #prof .phero{border-radius:0 0 28px 28px;overflow:hidden;box-shadow:0 14px 34px rgba(20,2,0,.55)}
+html.flame #close{color:#FFC629!important}
 </style>
 </head>
 <body class="shell">
@@ -1758,7 +1801,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<button class="yset" id="ySet">Settings</button>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 82</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 83</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings}
 function openCover(list,me){const key=(P[me]||{}).uid||'me',cur0=COVER[key]||'';const sh=$('#coverSheet');
   sh.querySelector('.cvg').innerHTML=`<button data-cv="" class="${cur0?'':'on'}"><i class="none">No cover</i></button>`+list.map(x=>`<button data-cv="${x.e.id}" class="${cur0===x.e.id?'on':''}"><i data-fit="${x.e.img}" style="background-image:url('${x.e.img}')">${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('');
   sh.classList.add('on');setTimeout(()=>sh.querySelectorAll('[data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
@@ -1768,13 +1811,13 @@ let WDA='';document.addEventListener('click',async e=>{const b=e.target.closest(
   WDA='';b.textContent='Withdrawing…';if(REAL){const {data,error}=await db.from('entries').delete().eq('id',c.mineId).select('id');if(error||!data||!data.length){b.textContent='Withdraw my entry';b.classList.remove('arm');toast(error&&/close/i.test(error.message||'')?'Entries have closed, so this can no longer be withdrawn.':"Couldn't withdraw your entry. Try again.");return}}
   c.entries=c.entries.filter(x=>x.id!==c.mineId);c.mineId=null;c.entered=false;c.pend=false;const me=(S_ME&&S_ME.name)||'You';if(COVER[(P[me]||{}).uid||'me'])renderYou;renderHome();toast('Entry withdrawn. You can enter again until entries close.')},true);
 let MYINT=null;const myInts=()=>MYINT||(MYINT=(S_ME&&Array.isArray(S_ME.interests)?[...S_ME.interests]:(()=>{try{return JSON.parse(localStorage.getItem('fcArenaInt')||'[]')}catch(e){return[]}})()));
-const THEME=()=>document.documentElement.classList.contains('light')?'light':'dark';function setTheme(t){document.documentElement.classList.toggle('light',t==='light');try{localStorage.setItem('fcArenaTheme',t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#FFF7EA':'#000000'}
+const THEME=()=>{const c=document.documentElement.classList;return c.contains('light')?'light':c.contains('flame')?'flame':'dark'};function setTheme(t){document.documentElement.classList.toggle('light',t==='light');document.documentElement.classList.toggle('flame',t==='flame');try{localStorage.setItem('fcArenaTheme',t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#FFF7EA':t==='flame'?'#8A1408':'#000000'}
 function openSettings(){const sh=$('#setSheet'),ints=myInts();
   $('#setIn').innerHTML=`<div class="fl">Your host</div><div class="chips" id="ashPick">${['female','male'].map(a=>`<button data-ash="${a}" class="${ASHA===a?'on':''}" style="display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px"><img data-keep src="${ASHIMGS[a]}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%" alt="">${a==='female'?'Female Ash':'Male Ash'}</button>`).join('')}</div>
-  <div class="fl">Appearance</div><div class="chips" id="thPick">${['dark','light'].map(t=>`<button data-th="${t}" class="${THEME()===t?'on':''}">${t==='dark'?'Dark':'Light'}</button>`).join('')}</div>
+  <div class="fl">Appearance</div><div class="chips" id="thPick">${['dark','light','flame'].map(t=>`<button data-th="${t}" class="${THEME()===t?'on':''}">${t==='dark'?'Dark':t==='light'?'Light':'Flame'}</button>`).join('')}</div>
   <div class="fl">What you're into</div><div class="cvs" style="margin:-4px 0 10px">Challenges in these categories come first in your Arena.</div><div class="chips" id="intPick">${Object.keys(CATDEF).map(c=>`<button data-int="${c}" class="${ints.includes(c)?'on':''}">${c}</button>`).join('')}</div>
   <div class="fl">Account</div><button class="srow" id="setOut">Sign out</button>
-  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 82</div>`;
+  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 83</div>`;
   $$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);openSettings();renderYou()});
   $$('#thPick [data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);openSettings()});
   $$('#intPick [data-int]').forEach(b=>b.onclick=async()=>{const c=b.dataset.int,cur0=myInts(),next=cur0.includes(c)?cur0.filter(x=>x!==c):[...cur0,c];if(!next.length){toast('Keep at least one.');return}MYINT=next;b.classList.toggle('on');try{localStorage.setItem('fcArenaInt',JSON.stringify(next))}catch(e){}if(REAL){const {error}=await db.from('profiles').update({interests:next}).eq('id',ME);if(error)toast("Couldn't save that. Try again.");else if(S_ME)S_ME.interests=next}renderHome()});
@@ -2061,8 +2104,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v82';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v82':'Sample · v82';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v83';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v83':'Sample · v83';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
