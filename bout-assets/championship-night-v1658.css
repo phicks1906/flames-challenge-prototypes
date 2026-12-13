@@ -1,0 +1,12 @@
+/* Championship Night overlay, carried over unchanged from the staging app (fc-build v1658) */
+
+/* v1636 — Championship Night overlay. The ceremony itself is styled inside its own frame. */
+.fc-cn1645-cd{margin:10px 0 12px;font:800 28px/1.05 "DM Sans",system-ui,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-align:center;color:var(--gold,#f6b52c)}
+#fcChampNightV1636{position:fixed;inset:0;z-index:2147483000;background:#050505;display:block;overscroll-behavior:contain}
+#fcChampNightV1636 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#050505}
+#fcChampNightV1636 .fc-cn1636-status{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(env(safe-area-inset-top,0px) + 24px) 28px calc(env(safe-area-inset-bottom,0px) + 24px);text-align:center;background:#050505;color:#fffaf4;font:600 15px/1.45 "DM Sans",system-ui,-apple-system,sans-serif}
+#fcChampNightV1636 .fc-cn1636-status[hidden]{display:none}
+#fcChampNightV1636 .fc-cn1636-status p{margin:0;max-width:300px}
+#fcChampNightV1636 .fc-cn1636-status[data-failed="1"] p{color:#ffd166}
+#fcChampNightV1636 .fc-cn1636-status button{min-height:44px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,209,102,.5);background:transparent;color:#ffd166;font:700 13px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.fc-cn1636-card{margin-top:10px}
