@@ -697,7 +697,11 @@ body:has(#crown.on) #mute{display:none}
 .yhead .yr{display:flex;align-items:center;flex-wrap:wrap}
 .ynx{display:flex;align-items:center;gap:10px;margin-top:2px}.ynx .rki{opacity:.55;margin:0}
 #prof .hd .rk3{display:flex;align-items:center}
-/* v80: the flame palette: blue base, white-hot, yellow, orange, red */
+/* v81 initial-letter avatars: centred everywhere */
+span.avi{display:grid!important;place-items:center!important;line-height:1!important;font-family:Anton,sans-serif!important;font-weight:400!important;letter-spacing:0!important;text-transform:uppercase!important;margin:0!important;text-shadow:none!important;color:#FFF4DC;background:radial-gradient(90% 80% at 50% 25%,#5a2413,#1c0d08);border-radius:50%;flex:0 0 auto;overflow:hidden}
+.hero .f .by span.avi{font-size:22px!important;color:#FFF4DC!important}
+
+/* v81: the flame palette: blue base, white-hot, yellow, orange, red */
 :root{--f-red:#E8271B;--f-orange:#FF6A1A;--f-yellow:#FFC629;--f-white:#FFF4DC;--f-blue:#2E8BFF;--ember:#FF6A1A;--flame:#E8271B;--ink:#FFF4DC}
 body .btn{background:var(--f-white)}
 #nav button.on[data-tab=home] svg{fill:url(#fg)!important}
@@ -1899,8 +1903,8 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
 (async()=>{const wantSample=new URLSearchParams(location.search).has('sample');let ok=false;
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v80';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
-  $('#tag').textContent=ok?'Staging data · v80':'Sample · v80';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v81';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  $('#tag').textContent=ok?'Staging data · v81':'Sample · v81';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
