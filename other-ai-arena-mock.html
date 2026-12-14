@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FlamesChallenge — Feed / Arena Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --surface-dark: #141416;
+      --cream: #FFF4DC;
+      --ink-dark: #0B0B0D;
+      --ink-light: #F6F5F2;
+      --ink-muted: rgba(246, 245, 242, 0.72);
+
+      /* Five flame anchors */
+      --flame-red: #E8271B;
+      --flame-orange: #FF6A1A;
+      --flame-yellow: #FFC629;
+      --flame-white: #FFF4DC;
+      --flame-blue: #2E8BFF;
+      --flame-deep-blue: #1552C8;
+
+      /* Active state tokens (default: voting) */
+      --state-primary: var(--flame-orange);
+      --state-accent: var(--flame-red);
+      --state-glow: rgba(255, 106, 26, 0.32);
+
+      --pad-x: max(16px, env(safe-area-inset-left));
+      --pad-r: max(16px, env(safe-area-inset-right));
+      --pad-top: max(12px, env(safe-area-inset-top));
+      --pad-bot: max(16px, env(safe-area-inset-bottom));
+    }
+
+    /* State palette rules */
+    .arena-card[data-state="entries"] {
+      --state-primary: var(--flame-blue);
+      --state-accent: var(--flame-deep-blue);
+      --state-glow: rgba(46, 139, 255, 0.30);
+    }
+
+    .arena-card[data-state="voting"] {
+      --state-primary: var(--flame-orange);
+      --state-accent: var(--flame-red);
+      --state-glow: rgba(255, 106, 26, 0.34);
+    }
+
+    .arena-card[data-state="result"] {
+      --state-primary: var(--flame-yellow);
+      --state-accent: var(--flame-white);
+      --state-glow: rgba(255, 198, 41, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink-light);
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .arena-feed {
+      height: 100dvh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .arena-card {
+      position: relative;
+      height: 100dvh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+
+    /* Full-bleed media & split VS stage */
+    .stage-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .stage-media.is-vs {
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .media-pane {
+      position: relative;
+      overflow: hidden;
+      background: #101014;
+    }
+
+    .media-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Top scrim protects badges/scores over bright media */
+    .top-scrim {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 34%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0.36) 58%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Bottom scrim anchors typography, Ash strip, and primary CTA */
+    .bottom-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 54%;
+      background: linear-gradient(0deg, rgba(7, 7, 9, 0.94) 0%, rgba(7, 7, 9, 0.72) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Top bar: 16px safe horizontal padding so category pills never clip */
+    .top-bar {
+      position: relative;
+      z-index: 4;
+      padding: var(--pad-top) var(--pad-r) 0 var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 12, 16, 0.78);
+      border: 1px solid rgba(255, 244, 220, 0.18);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--flame-white);
+      white-space: nowrap;
+    }
+
+    /* Three-bar status track: ENTRIES | VOTING | RESULT */
+    .status-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      width: 114px;
+      flex-shrink: 0;
+    }
+
+    .status-seg {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: background 180ms ease;
+    }
+
+    .arena-card[data-state="entries"] .status-seg:nth-child(1) { background: var(--flame-blue); }
+    .arena-card[data-state="voting"]  .status-seg:nth-child(2) { background: var(--flame-orange); }
+    .arena-card[data-state="result"]  .status-seg:nth-child(3) { background: var(--flame-yellow); }
+
+    /* Main event is an overlay badge/layer, never replacing the status track */
+    .main-event-badge {
+      display: none;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--flame-yellow), var(--flame-white));
+      color: var(--ink-dark);
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .arena-card[data-main-event="true"] .main-event-badge {
+      display: inline-flex;
+    }
+
+    /* VS header & scores */
+    .vs-overlay {
+      position: relative;
+      z-index: 4;
+      padding: 10px var(--pad-r) 0 var(--pad-x);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fighter {
+      max-width: 44%;
+    }
+
+    .fighter.right {
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .fighter-name {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .fighter-score {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--state-primary);
+      margin-top: 2px;
+    }
+
+    /* Dark editorial writing card (no tan box or double ghosting) */
+    .editorial-stage {
+      position: relative;
+      z-index: 3;
+      margin: auto var(--pad-x) 10px;
+      padding: 18px 18px 22px;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 244, 220, 0.14);
+      border-radius: 14px;
+    }
+
+    .editorial-quote {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--cream);
+    }
+
+    /* Footer stack: Title + Fixed 2-line Ash strip + Single primary CTA */
+    .card-footer {
+      position: relative;
+      z-index: 4;
+      padding: 0 var(--pad-r) var(--pad-bot) var(--pad-x);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: clamp(1.85rem, 7vw, 2.4rem);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Fixed 2-line Ash caption container to prevent mid-word clipping or height jump */
+    .ash-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 2.8em;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(18, 18, 22, 0.86);
+      border-left: 3px solid var(--state-primary);
+    }
+
+    .ash-caption {
+      font-size: 0.875rem;
+      line-height: 1.3;
+      color: var(--cream);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: opacity 180ms ease;
+    }
+
+    .ash-caption.is-fading {
+      opacity: 0;
+    }
+
+    /* Slanted cream main button with state-colored offset edge */
+    .cta-btn {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--cream);
+      color: var(--ink-dark);
+      border: none;
+      border-radius: 6px;
+      transform: skewX(-6deg);
+      box-shadow: 4px 4px 0 var(--state-primary);
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .cta-btn > span {
+      display: inline-block;
+      transform: skewX(6deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .arena-feed, .ash-caption, .status-seg { transition: none; scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main id="arenaFeed" class="arena-feed" aria-label="Feed Arena"></main>
+
+  <script>
+    // Filter out internal test/placeholder entries before rendering live feeds
+    const isTestEntry = (item) => {
+      const hay = `${item.title || ""} ${item.quote || ""} ${item.id || ""}`.toLowerCase();
+      return /\b(video test|a36 test|test live|placeholder|dummy)\b/.test(hay);
+    };
+
+    const rawItems = [
+      {
+        id: "vs-01",
+        category: "PHOTOGRAPHY",
+        state: "voting",
+        mainEvent: true,
+        isVs: true,
+        left: { name: "READY", score: 6, img: "https://vz-e63d0e8e-a7f.b-cdn.net/c53b9e07-419b-4241-8e0c-8755b0f4c5ee/thumbnail.jpg" },
+        right: { name: "P23", score: 5, img: "https://vz-e63d0e8e-a7f.b-cdn.net/9abd46a5-c4f8-4128-a821-2e06b28ecf24/thumbnail.jpg" },
+        title: "MIDNIGHT NEON DUEL",
+        ashLines: [
+          "One vote separates the leaders tonight.",
+          "Locked in frame by frame—pick your side."
+        ],
+        cta: "WATCH & VOTE"
+      },
+      {
+        id: "qa-junk",
+        category: "COMEDY",
+        state: "entries",
+        title: "A36 test live alternative",
+        ashLines: ["Should be filtered out"],
+        cta: "ENTER"
+      },
+      {
+        id: "ed-02",
+        category: "WRITING",
+        state: "result",
+        mainEvent: false,
+        isVs: false,
+        quote: "The last train left before the rain stopped, carrying every apology I never said out loud.",
+        title: "YOUR HOMETOWN IN ONE SENTENCE",
+        ashLines: [
+          "Result is in—this line hit home.",
+          "Clean, sharp, and unforgettable."
+        ],
+        cta: "WATCH THE RESULT"
+      }
+    ];
+
+    const feedEl = document.getElementById("arenaFeed");
+    const items = rawItems.filter((item) => !isTestEntry(item));
+
+    feedEl.innerHTML = items.map((item) => {
+      const mediaHtml = item.isVs
+        ? `<div class="stage-media is-vs">
+             <div class="media-pane"><img src="${item.left.img}" alt="${item.left.name}" /></div>
+             <div class="media-pane"><img src="${item.right.img}" alt="${item.right.name}" /></div>
+           </div>`
+        : `<div class="stage-media">
+             <div class="media-pane"></div>
+           </div>`;
+
+      const vsHtml = item.isVs
+        ? `<div class="vs-overlay">
+             <div class="fighter">
+               <div class="fighter-name">${item.left.name}</div>
+               <div class="fighter-score">${item.left.score}</div>
+             </div>
+             <div class="fighter right">
+               <div class="fighter-name">${item.right.name}</div>
+               <div class="fighter-score">${item.right.score}</div>
+             </div>
+           </div>`
+        : "";
+
+      const editorialHtml = item.quote
+        ? `<section class="editorial-stage">
+             <p class="editorial-quote">“${item.quote}”</p>
+           </section>`
+        : "";
+
+      return `
+        <article class="arena-card" data-state="${item.state}" data-main-event="${Boolean(item.mainEvent)}">
+          ${mediaHtml}
+          <div class="top-scrim"></div>
+          <div class="bottom-scrim"></div>
+
+          <header class="top-bar">
+            <span class="category-pill">${item.category}</span>
+            <span class="main-event-badge">MAIN EVENT</span>
+            <div class="status-track" aria-label="Stage: ${item.state}">
+              <span class="status-seg"></span>
+              <span class="status-seg"></span>
+              <span class="status-seg"></span>
+            </div>
+          </header>
+
+          ${vsHtml}
+          ${editorialHtml}
+
+          <footer class="card-footer">
+            <h2 class="card-title">${item.title}</h2>
+            <div class="ash-strip" data-lines='${JSON.stringify(item.ashLines)}'>
+              <p class="ash-caption">${item.ashLines[0]}</p>
+            </div>
+            <button type="button" class="cta-btn"><span>${item.cta}</span></button>
+          </footer>
+        </article>
+      `;
+    }).join("");
+
+    // Smoothly cycle Ash's caption without changing strip height or clipping mid-word
+    document.querySelectorAll(".ash-strip").forEach((strip) => {
+      const lines = JSON.parse(strip.dataset.lines || "[]");
+      const caption = strip.querySelector(".ash-caption");
+      if (!caption || lines.length < 2) return;
+      let idx = 0;
+      setInterval(() => {
+        caption.classList.add("is-fading");
+        setTimeout(() => {
+          idx = (idx + 1) % lines.length;
+          caption.textContent = lines[idx];
+          caption.classList.remove("is-fading");
+        }, 180);
+      }, 3600);
+    });
+  </script>
+</body>
+</html>
