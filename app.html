@@ -725,6 +725,13 @@ body.litnav #nav button[data-tab=home]{position:relative}
 #fv .fvu{width:92px;height:92px;fill:#6f655e;opacity:.9;margin-right:6px;animation:fadeUp .5s .7s both;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 #fvf{position:fixed;z-index:60;left:14px;top:calc(50% - 21px);width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;pointer-events:none;animation:litIn .4s}
 #fvf svg{width:26px;height:26px;fill:#8a7f77}
+/* v123 Ash in a broadcast window */
+.askTag{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:8px;background:rgba(12,8,6,.78);border:1px solid rgba(255,244,220,.16);font:800 10.5px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#FFF4DC}
+#askS .askTag{position:absolute;left:12px;bottom:12px;z-index:2}
+.askTag .aw{display:flex;gap:2px;align-items:flex-end;height:11px}.askTag .aw i{width:2.5px;height:3px;border-radius:2px;background:var(--ember)}
+#askS .askStage.vid .askTag .aw i,#sayS.vid .askTag .aw i{animation:wv .9s ease-in-out infinite}.askTag .aw i:nth-child(2){animation-delay:.15s}.askTag .aw i:nth-child(3){animation-delay:.3s}.askTag .aw i:nth-child(4){animation-delay:.45s}
+.ashv .pv img{border-radius:14px!important;border-width:1.5px!important}
+.ashv .pv::before,.ashv .pv::after{border-radius:17px!important}
 /* v122 line appears as she says it */
 .ashv .t.pend{visibility:hidden}
 .ashv .t .tw{opacity:0;animation:twIn .2s ease-out forwards}
@@ -736,13 +743,13 @@ body.litnav #nav button[data-tab=home]{position:relative}
 /* v120 Ash speaks when tapped */
 .ashv .pv .spk{position:absolute;right:-5px;bottom:-5px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--ember);color:#140805;display:flex;align-items:center;justify-content:center;border:2px solid #0b0807}.ashv .pv .spk svg{width:13px;height:13px}
 #ent .ashv .tf,.ashv .tf{font:600 12.5px/1.35 'DM Sans';color:#cbbfae;margin-top:5px}
-#sayS{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;padding:0 0 calc(var(--sb) + 18px)}#sayS.on{display:flex}
-#sayS .sc{width:min(88vw,340px);background:#120c09;border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);color:#FFF4DC}
-#sayS .sv{position:relative;width:100%;aspect-ratio:4/5;background:#000 center 18%/cover}
-#sayS video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}#sayS video.on{opacity:1}
-#sayS #sayX{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);color:#FFF4DC;font-size:16px}
-#sayS .st{padding:14px 16px 4px;font:500 15px/1.45 'DM Sans'}
-#sayS .sf{padding:2px 8px 10px}#sayS .sf button{color:#cbbfae;font:600 13px 'DM Sans';padding:8px;text-decoration:underline}
+#sayS{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;padding:0 0 calc(var(--sb) + 18px)}#sayS.on{display:flex}
+#sayS .sc{width:min(88vw,340px);color:#FFF4DC}#sayS.on .sc{animation:sayIn .26s cubic-bezier(.2,.8,.2,1) both}@keyframes sayIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+#sayS .sv{position:relative;width:100%;aspect-ratio:4/5;background:#000 center 40%/cover;border-radius:22px;overflow:hidden;border:1px solid rgba(255,244,220,.16);box-shadow:0 20px 60px rgba(0,0,0,.6)}#sayS .lt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.82) 45%)}
+#sayS video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity .3s}#sayS video.on{opacity:1}
+#sayS #sayX{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);color:#FFF4DC;font-size:16px}
+#sayS .st{font:600 15px/1.4 'DM Sans';margin-top:8px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#sayS .sf{padding:6px 4px 0;text-align:center}#sayS .sf button{color:#cbbfae;font:600 13px 'DM Sans';padding:8px;text-decoration:underline}
 /* v115 teaching lines */
 #cAsh:not(:empty){margin:4px 0 18px}#enAsh:not(:empty){margin:10px 0 14px}
 /* v113 Ask Ash */
@@ -751,11 +758,11 @@ body.litnav #nav button[data-tab=home]{position:relative}
 #askS.on{display:flex}
 #askS .askH{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#askS .askH b{font-size:30px;color:#FFF4DC}
 #askS #askX{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);color:#FFF4DC;font-size:18px}
-#askS .askStage{position:relative;flex:1;min-height:200px;border-radius:20px;overflow:hidden;background:#000 url(cn-assets/v1/stage/cn-plate-host.jpg) center 70%/cover}
-#askS .askStage img{position:absolute;left:50%;top:50%;width:46%;max-width:190px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--ember);box-shadow:0 0 0 8px rgba(255,106,26,.16),0 20px 50px rgba(0,0,0,.6);transition:opacity .35s}
-#askS .askStage video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:cover;object-position:50% 50%;border-radius:20px;background:#000;opacity:0;transition:opacity .35s}
+#askS .askStage{position:relative;flex:0 0 auto;width:min(100%,calc(56vh * .8));aspect-ratio:4/5;margin:0 auto;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(255,244,220,.16);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#askS .askStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:opacity .35s}
+#askS .askStage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:#000;opacity:0;transition:opacity .35s}
 #askS .askStage.vid video{opacity:1}#askS .askStage.vid img{opacity:0}
-#askS .askA{font:500 16px/1.45 'DM Sans';color:#FFF4DC;padding:14px 2px 6px;max-height:30vh;overflow-y:auto}
+#askS .askA{font:500 16px/1.45 'DM Sans';color:#FFF4DC;padding:14px 2px 6px;flex:1;min-height:0;overflow-y:auto}
 #askS .askA small{display:block;font:600 12px 'DM Sans';color:#a99c8e;margin-bottom:4px}
 #askS .askQ{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}#askS .askQ::-webkit-scrollbar{display:none}
 #askS .askQ button{flex:none;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,244,220,.28);color:#FFF4DC;font:600 13px 'DM Sans';white-space:nowrap}
@@ -2212,7 +2219,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<button class="yset" id="ySet">Settings</button>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 122</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 123</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
 function openCover(list,me){const key=(P[me]||{}).uid||'me',cur0=COVER[key]||'';const sh=$('#coverSheet');
   sh.querySelector('.cvg').innerHTML=`<button data-cv="" class="${cur0?'':'on'}"><i class="none">No cover</i></button>`+list.map(x=>`<button data-cv="${x.e.id}" class="${cur0===x.e.id?'on':''}"><i data-fit="${x.e.img}" style="background-image:url('${x.e.img}')">${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('');
   sh.classList.add('on');setTimeout(()=>sh.querySelectorAll('[data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
@@ -2231,7 +2238,7 @@ function openSettings(){const sh=$('#setSheet'),ints=myInts();
   ${S_ME&&S_ME.is_admin?`<div class="fl">Admin</div><button class="srow" id="setAdm">Review and members</button>`:""}
   <div class="fl">Help</div><button class="srow" id="setAsk" style="margin-bottom:8px">Ask Ash</button><button class="srow" id="setFv">Replay the introduction</button><button class="srow" id="setGd" style="margin-top:8px">Community Guidelines</button>
   <div class="fl">Account</div>${REAL&&S_ME?'<button class="srow" id="setEp" style="margin-bottom:8px">Edit profile</button>':''}<button class="srow" id="setOut">Sign out</button>
-  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 122</div>`;
+  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 123</div>`;
   noteWire();dmWire();$('#setAsk').onclick=()=>{sh.classList.remove('on');askOpen()};if($('#setEp'))$('#setEp').onclick=openEditProfile;
   $$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);openSettings();renderYou()});
   $$('#thPick [data-th]').forEach(b=>b.onclick=()=>{if(b.dataset.th==='flame'&&!hasFlame()){if(setTheme.pv)return;const back=THEME();setTheme('flame',false);$('#setSheet').classList.remove('on');toast('Preview of the Flame look.');setTheme.pv=setTimeout(()=>{setTheme.pv=0;setTheme(back,false);toast('Vote on 7 different days to keep Flame.')},8000);return}clearTimeout(setTheme.pv);setTheme.pv=0;setTheme(b.dataset.th);openSettings()});
@@ -2894,7 +2901,7 @@ const ASKTOP=[
 ];
 ASKREC.turnout=['Turnout Points use total unique valid ballots in the final voting round, not just votes for the winner. Under 10 ballots, 0 points. 10 to 24, 3. 25 to 49, 6. 50 to 99, 10. 100 to 249, 15. 250 or more, 22.','recordings/phase6/female-turnout_points-f632a04c037b9f7b5b01128a7dbef6a5.mp4','recordings/male-turnout_points_corrected_1080p.mp4'];
 const ASKTIP={Photography:'photo_tip',Music:'music_tip',Writing:'writing_tip',Art:'art_idea',Cooking:'cooking_idea',Fashion:'style_idea',Style:'style_idea',Sports:'sports_idea',Fitness:'fitness_idea',Comedy:'comedy_idea'};
-let ASKV=0,ASKLAST='intro';ASKREC.intro=["I'm Ash. I host the competition. You bring the talent—or decide who wins. What are you in the mood for?", "recordings/female-intro-00469c864af648dc13ee52c7030446cf.mp4", "recordings/male-intro-827ab2aa804fa674b471325b9eb8e3a4.mp4"];
+let ASKV=0,ASKLAST='intro';const ASKSTILL={female:'bout-assets/ash-stage-f.jpg',male:'bout-assets/ash-stage-m.jpg'};ASKREC.intro=["I'm Ash. I host the competition. You bring the talent—or decide who wins. What are you in the mood for?", "recordings/female-intro-00469c864af648dc13ee52c7030446cf.mp4", "recordings/male-intro-827ab2aa804fa674b471325b9eb8e3a4.mp4"];
 function askPick(q){const t=String(q||'').toLowerCase().split('’').join("'");for(const [id,re] of ASKTOP)if(re.test(t))return id;return ''}
 function askRec(id){if(id==='own_rank'){const me=(S_ME&&S_ME.name)||'';const k=me?rankKey(me):'';return ASKREC['own_rank:'+k]?'own_rank:'+k:'levels'}
   if(id==='tip'){const c=(cur&&cur.cat)||'';const k=ASKTIP[c];return k||'idea_check_rules'}return id}
@@ -2904,13 +2911,13 @@ function askSugs(){const scr=($('.scr.on')||{}).id||'',inCh=cur&&['open','duel',
   if(scr==='you')return ["What's my rank?",'Rank vs Score?','Who can message me?'];
   return ['How does voting work?',"What's the Main Event?",'When is a winner official?']}
 function askOpen(){let s=$('#askS');if(!s){s=document.createElement('div');s.id='askS';document.body.appendChild(s)}
-  s.innerHTML=`<div class="askH"><b class="A">Ask Ash</b><button id="askX" aria-label="Close">✕</button></div><div class="askStage" id="askSt"><img id="askImg" src="${ASHIMGS[ASHA]}" alt="" data-keep></div><div class="askA" id="askA">${ASKREC.intro[0]}</div><div class="askQ" id="askQ">${askSugs().map(t=>`<button data-aq="${t}">${t}</button>`).join('')}</div><div class="askIn"><input id="askI" maxlength="200" placeholder="Ask a question" autocomplete="off"><button id="askGo">Ask</button></div>`;
+  s.innerHTML=`<div class="askH"><b class="A">Ask Ash</b><button id="askX" aria-label="Close">✕</button></div><div class="askStage" id="askSt"><img id="askImg" src="${ASKSTILL[ASHA]}" alt="" data-keep><div class="askTag"><span class="aw"><i></i><i></i><i></i><i></i></span>Ash · Host</div></div><div class="askA" id="askA">${ASKREC.intro[0]}</div><div class="askQ" id="askQ">${askSugs().map(t=>`<button data-aq="${t}">${t}</button>`).join('')}</div><div class="askIn"><input id="askI" maxlength="200" placeholder="Ask a question" autocomplete="off"><button id="askGo">Ask</button></div>`;
   s.classList.add('on');ASKLAST='intro';$('#askSt').onclick=e=>{if(e.target.tagName!=='VIDEO')askPlay(ASKLAST)};$('#askX').onclick=askClose;$('#askGo').onclick=()=>askRun($('#askI').value);$('#askI').addEventListener('keydown',e=>{if(e.key==='Enter')askRun($('#askI').value)});$$('#askQ [data-aq]').forEach(b=>b.onclick=()=>askRun(b.dataset.aq))}
 function askClose(){const s=$('#askS');if(!s)return;const v=s.querySelector('video');if(v){try{v.pause()}catch(e){}v.removeAttribute('src');v.remove()}s.classList.remove('on')}
 const ASKVID=true,ASKBAD={female:[],male:['turnout']};/* reviewed Dec 13: damaged or defective clips fall back to text */
 function askPlay(key){if(!ASKVID||ASKBAD[ASHA].indexOf(key)>=0)return;const st=$('#askSt'),r=ASKREC[key],k=++ASKV;const old=st.querySelector('video');if(old){try{old.pause()}catch(e){}old.remove()}st.classList.remove('vid');if(!r)return;
   const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.muted=!!muted;v.src=ASKROOT+r[ASHA==='male'?2:1];
-  const fit=()=>{const z=Math.floor(Math.min(st.clientWidth,st.clientHeight));v.style.width=z+'px';v.style.height=z+'px';if(v.videoHeight>v.videoWidth*1.3){const hh=Math.floor(st.clientHeight),ww=Math.min(st.clientWidth,Math.floor(hh*v.videoWidth/v.videoHeight));v.style.width=ww+'px';v.style.height=Math.floor(ww*v.videoHeight/v.videoWidth)+'px'}};v.onloadedmetadata=fit;fit();v.onplaying=()=>{if(k===ASKV){fit();st.classList.add('vid')}};v.onended=()=>{if(k===ASKV)st.classList.remove('vid')};v.onerror=()=>{if(k===ASKV){st.classList.remove('vid');v.remove()}};
+  const fit=()=>{v.style.objectPosition=v.videoHeight>v.videoWidth*1.3?'50% 22%':'50% 40%'};v.onloadedmetadata=fit;fit();v.onplaying=()=>{if(k===ASKV){fit();st.classList.add('vid')}};v.onended=()=>{if(k===ASKV)st.classList.remove('vid')};v.onerror=()=>{if(k===ASKV){st.classList.remove('vid');v.remove()}};
   v.onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause()};st.appendChild(v);v.play().catch(()=>{if(k===ASKV){v.muted=true;v.play().catch(()=>{st.classList.remove('vid');v.remove()})}})}
 function askRun(q){q=String(q||'').trim();if(!q)return;$('#askI').value='';const id=askPick(q),key=id?askRec(id):'unknown',a=$('#askA');ASKLAST=key;
   const text=(ASKREC[key]||ASKREC.unknown)[0];
@@ -2937,15 +2944,15 @@ function sayData(){return {"settled": {"female": ["The result is in. Let's see h
 function sayRec(k){if(!k)return null;const d=sayData.c||(sayData.c=sayData());const x=d[k];return (x&&x[ASHA])||null}
 function sayIntro(){if(teach('vote'))return '';const r=E.length>1?ranked(cur,'now'):[],tot=E.reduce((a,e)=>a+(e.now||0),0),gap=r.length>1?r[0].now-r[1].now:9;if(tot>1&&gap===0)return 'tied';if(tot>1&&gap===1)return 'one_apart';if(tot>2&&gap===2)return 'two_apart';return 'phase_voting'}
 let SAYPAUSED=[],SAYV=0;
-function sayClose(){const s=$('#sayS');if(!s)return;SAYV++;const v=s.querySelector('video');if(v){try{v.pause()}catch(e){}v.removeAttribute('src');v.remove()}s.classList.remove('on');SAYPAUSED.forEach(x=>{try{x.play().catch(()=>{})}catch(e){}});SAYPAUSED=[]}
+function sayClose(){const s=$('#sayS');if(!s)return;s.classList.remove('vid');SAYV++;const v=s.querySelector('video');if(v){try{v.pause()}catch(e){}v.removeAttribute('src');v.remove()}s.classList.remove('on');SAYPAUSED.forEach(x=>{try{x.play().catch(()=>{})}catch(e){}});SAYPAUSED=[]}
 function sayPlay(k){const r=sayRec(k);if(!r){askOpen();return}let s=$('#sayS');if(!s){s=document.createElement('div');s.id='sayS';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s)sayClose()})}
   SAYPAUSED=[...document.querySelectorAll('video')].filter(x=>!x.paused&&!x.closest('#sayS'));SAYPAUSED.forEach(x=>{try{x.pause()}catch(e){}});
-  s.innerHTML=`<div class="sc"><div class="sv" style="background-image:url('${ASHALT[ASHA][0]}')"><button id="sayX" aria-label="Close">✕</button></div><div class="st">${r[0]}</div><div class="sf"><button id="sayAsk">Ask Ash something else</button></div></div>`;
-  s.classList.add('on');$('#sayX').onclick=sayClose;$('#sayAsk').onclick=()=>{sayClose();askOpen()};
+  s.innerHTML=`<div class="sc"><div class="sv" style="background-image:url('${ASKSTILL[ASHA]}')"><button id="sayX" aria-label="Close">✕</button><div class="lt"><div class="askTag"><span class="aw"><i></i><i></i><i></i><i></i></span>Ash · Host</div><div class="st">${r[0]}</div></div></div><div class="sf"><button id="sayAsk">Ask Ash something else</button></div></div>`;
+  s.classList.remove('on');void s.offsetWidth;s.classList.add('on');$('#sayX').onclick=sayClose;$('#sayAsk').onclick=()=>{sayClose();askOpen()};
   const k2=++SAYV,v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.muted=false;v.src=ASKROOT+r[1];
-  v.onloadedmetadata=()=>{v.style.objectPosition=v.videoHeight>v.videoWidth*1.3?'50% 22%':'50% 50%'};v.onplaying=()=>{if(k2===SAYV)v.classList.add('on')};
+  v.onloadedmetadata=()=>{v.style.objectPosition=v.videoHeight>v.videoWidth*1.3?'50% 22%':'50% 40%'};v.onplaying=()=>{if(k2===SAYV){v.classList.add('on');s.classList.add('vid')}};
   v.onended=()=>{if(k2===SAYV)setTimeout(()=>{if(k2===SAYV)sayClose()},900)};v.onerror=()=>{if(k2===SAYV)v.remove()};
-  s.querySelector('.sv').appendChild(v);v.play().catch(()=>{if(k2!==SAYV)return;v.muted=true;v.play().catch(()=>{})})}
+  s.querySelector('.sv').insertBefore(v,s.querySelector('.sv').firstChild);v.play().catch(()=>{if(k2!==SAYV)return;v.muted=true;v.play().catch(()=>{})})}
 /* v121 more recorded lines */
 const SAYNOFACT={settled:1,voted_ready:1,processing:1};
 function sayLine(t,clip,k){return ashSay(t,clip,k,k&&!SAYNOFACT[k]?t:'')}
@@ -3018,9 +3025,9 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
   if(!ok&&!wantSample&&NOSESSION){$('#tag').classList.remove('show');showAuth('in');return}
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v122';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v123';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
   loadStreak();
-  $('#tag').textContent=ok?'Staging data · v122':'Sample · v122';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  $('#tag').textContent=ok?'Staging data · v123':'Sample · v123';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
