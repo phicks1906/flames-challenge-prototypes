@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FlamesChallenge — Feed / Arena (2 Challenges)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --f-red: #E8271B;
+      --f-orange: #FF6A1A;
+      --f-yellow: #FFC629;
+      --f-white: #FFF4DC;
+      --f-blue: #2E8BFF;
+      --f-blue-deep: #1552C8;
+
+      --stage-bg: #0B0807;
+      --btn-face: #F7F2EA;
+      --btn-ink: #140805;
+
+      /* Active challenge stage tokens (overridden per slide via data-state) */
+      --state-accent: #FF6A1A;
+      --state-edge: #E8271B;
+      --track-lit: #FF7A2E;
+      --track-glow: 0 0 8px rgba(255, 122, 46, 0.85);
+
+      --px: max(16px, env(safe-area-inset-left));
+      --pr: max(16px, env(safe-area-inset-right));
+      --pt: max(12px, env(safe-area-inset-top));
+      --pb: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .slide[data-state="entries"] {
+      --state-accent: #2E8BFF;
+      --state-edge: #1552C8;
+      --track-lit: #5AA9FF;
+      --track-glow: 0 0 8px rgba(90, 169, 255, 0.85);
+    }
+
+    .slide[data-state="voting"] {
+      --state-accent: #FF6A1A;
+      --state-edge: #E8271B;
+      --track-lit: #FF7A2E;
+      --track-glow: 0 0 8px rgba(255, 122, 46, 0.85);
+    }
+
+    .slide[data-state="result"] {
+      --state-accent: #FFC629;
+      --state-edge: #FFF4DC;
+      --track-lit: #FFF4DC;
+      --track-glow: 0 0 8px rgba(255, 244, 220, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--stage-bg);
+      color: var(--f-white);
+      font-family: "DM Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .feed {
+      height: 100dvh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .slide {
+      position: relative;
+      height: 100dvh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--stage-bg);
+    }
+
+    /* Full-bleed stage media & split VS arena */
+    .stage-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .stage-media.is-vs {
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .pane {
+      position: relative;
+      overflow: hidden;
+      background: #120E0C;
+    }
+
+    .pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Top & bottom scrims keep text readable over bright or busy frames */
+    .scrim-top {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(8, 5, 4, 0.86) 0%, rgba(8, 5, 4, 0.42) 58%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .scrim-bottom {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 54%;
+      background: linear-gradient(0deg, rgba(8, 5, 4, 0.95) 0%, rgba(8, 5, 4, 0.72) 56%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Top chrome: 16px horizontal padding so category text never clips */
+    .top-chrome {
+      position: relative;
+      z-index: 4;
+      padding: var(--pt) var(--pr) 0 var(--px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .cat-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(20, 17, 16, 0.82);
+      border: 1px solid rgba(255, 244, 220, 0.16);
+      color: var(--f-white);
+      white-space: nowrap;
+    }
+
+    /* Main event is a layer on top of challenge state, not a replacement for the 3-bar track */
+    .main-layer-tag {
+      display: none;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--f-white) 0%, var(--f-yellow) 55%, var(--f-orange) 100%);
+      color: var(--btn-ink);
+      white-space: nowrap;
+    }
+
+    .slide[data-main-event="true"] .main-layer-tag {
+      display: inline-block;
+    }
+
+    /* Three unboxed status bars (Entries | Voting | Result) */
+    .status-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 40px);
+      gap: 4px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+    }
+
+    .status-bars span {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 244, 220, 0.20);
+    }
+
+    .slide[data-state="entries"] .status-bars span:nth-child(1),
+    .slide[data-state="voting"]  .status-bars span:nth-child(2),
+    .slide[data-state="result"]  .status-bars span:nth-child(3) {
+      background: var(--track-lit);
+      box-shadow: var(--track-glow);
+    }
+
+    /* Open-stage VS header */
+    .vs-stage {
+      position: relative;
+      z-index: 4;
+      padding: 12px var(--pr) 0 var(--px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contender {
+      max-width: 42%;
+    }
+
+    .contender.right {
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .contender-name {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .contender-rank {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 244, 220, 0.78);
+      margin-top: 2px;
+    }
+
+    .contender-score {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--state-accent);
+      margin-top: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .vs-mark {
+      align-self: center;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(11, 8, 7, 0.84);
+      border: 1px solid var(--state-accent);
+      color: var(--f-white);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Dark editorial showcase for non-split challenges (e.g. Writing) */
+    .editorial-frame {
+      position: relative;
+      z-index: 3;
+      margin: auto var(--px) 12px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(20, 17, 16, 0.92);
+      border: 1px solid rgba(255, 244, 220, 0.14);
+    }
+
+    .editorial-byline {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--state-accent);
+      margin-bottom: 10px;
+    }
+
+    .editorial-copy {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.08rem, 4.2vw, 1.28rem);
+      line-height: 1.45;
+      color: var(--f-white);
+    }
+
+    /* Bottom stack: Display Title + Single-Line Ash Strip + One Slanted Main Button */
+    .bottom-stack {
+      position: relative;
+      z-index: 4;
+      padding: 0 var(--pr) var(--pb) var(--px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .challenge-title {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: clamp(1.9rem, 7.2vw, 2.45rem);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--f-white);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .slide[data-main-event="true"] .challenge-title {
+      color: var(--f-yellow);
+    }
+
+    .ash-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(8, 5, 4, 0.88);
+      border: 1px solid rgba(255, 244, 220, 0.14);
+    }
+
+    .ash-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #241914;
+      border: 2px solid var(--f-orange);
+      display: grid;
+      place-items: center;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 0.75rem;
+      color: var(--f-white);
+      flex-shrink: 0;
+    }
+
+    .ash-line {
+      font-size: 0.875rem;
+      line-height: 1.25;
+      color: var(--f-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .main-cta {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 5px;
+      background: var(--btn-face);
+      color: var(--btn-ink);
+      transform: skewX(-9deg);
+      box-shadow: 7px 6px 0 var(--state-edge);
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .main-cta > span {
+      display: inline-block;
+      transform: skewX(9deg);
+    }
+  </style>
+</head>
+<body>
+  <main id="feed" class="feed" aria-label="Arena Feed"></main>
+
+  <script>
+    const isPlaceholder = (item) =>
+      /\b(video test|a36 test|test live|placeholder)\b/i.test(
+        `${item.title || ""} ${item.quote || ""} ${item.id || ""}`
+      );
+
+    // Two distinct challenges in the same feed, starting with VS
+    const challenges = [
+      {
+        id: "ch-vs-1",
+        category: "PHOTOGRAPHY",
+        state: "voting",
+        mainEvent: true,
+        type: "vs",
+        left: { name: "READY", rank: "ICON", score: 6, img: "https://vz-e63d0e8e-a7f.b-cdn.net/c53b9e07-419b-4241-8e0c-8755b0f4c5ee/thumbnail.jpg" },
+        right: { name: "P23", rank: "G.O.A.T.", score: 5, img: "https://vz-e63d0e8e-a7f.b-cdn.net/9abd46a5-c4f8-4128-a821-2e06b28ecf24/thumbnail.jpg" },
+        title: "BEST VIDEO CHALLENGE 2",
+        ashLine: "One vote separates the leaders—pick your side.",
+        cta: "WATCH & VOTE"
+      },
+      {
+        id: "ch-ed-2",
+        category: "COMEDY",
+        state: "result",
+        mainEvent: false,
+        type: "editorial",
+        byline: "BLOODY • SPARK • RESULT IN",
+        quote: "You don't need a lawyer, just explain it to the judge like you explained it to me.",
+        title: "WORST ADVICE YOU EVER GOT",
+        ashLine: "The result is in—see how it finished.",
+        cta: "WATCH THE RESULT"
+      },
+      {
+        id: "qa-skip",
+        category: "VIDEO",
+        state: "entries",
+        title: "VIDEO TEST",
+        ashLine: "Filtered out",
+        cta: "ENTER"
+      }
+    ].filter((c) => !isPlaceholder(c));
+
+    document.getElementById("feed").innerHTML = challenges.map((c) => {
+      const media = c.type === "vs"
+        ? `<div class="stage-media is-vs">
+             <div class="pane"><img src="${c.left.img}" alt="${c.left.name}" /></div>
+             <div class="pane"><img src="${c.right.img}" alt="${c.right.name}" /></div>
+           </div>`
+        : `<div class="stage-media"><div class="pane"></div></div>`;
+
+      const vsHeader = c.type === "vs"
+        ? `<div class="vs-stage">
+             <div class="contender">
+               <div class="contender-name">${c.left.name}</div>
+               <div class="contender-rank">${c.left.rank}</div>
+               <div class="contender-score">${c.left.score}</div>
+             </div>
+             <div class="vs-mark">VS</div>
+             <div class="contender right">
+               <div class="contender-name">${c.right.name}</div>
+               <div class="contender-rank">${c.right.rank}</div>
+               <div class="contender-score">${c.right.score}</div>
+             </div>
+           </div>`
+        : "";
+
+      const editorial = c.type === "editorial"
+        ? `<section class="editorial-frame">
+             <div class="editorial-byline">${c.byline}</div>
+             <p class="editorial-copy">“${c.quote}”</p>
+           </section>`
+        : "";
+
+      return `
+        <article class="slide" data-state="${c.state}" data-main-event="${Boolean(c.mainEvent)}">
+          ${media}
+          <div class="scrim-top"></div>
+          <div class="scrim-bottom"></div>
+
+          <header class="top-chrome">
+            <div class="top-left">
+              <span class="cat-label">${c.category}</span>
+              <span class="main-layer-tag">MAIN EVENT</span>
+            </div>
+            <div class="status-bars" aria-label="Stage: ${c.state}">
+              <span></span><span></span><span></span>
+            </div>
+          </header>
+
+          ${vsHeader}
+          ${editorial}
+
+          <footer class="bottom-stack">
+            <h2 class="challenge-title">${c.title}</h2>
+            <div class="ash-bar">
+              <div class="ash-avatar" aria-hidden="true">ASH</div>
+              <p class="ash-line">${c.ashLine}</p>
+            </div>
+            <button type="button" class="main-cta"><span>${c.cta}</span></button>
+          </footer>
+        </article>
+      `;
+    }).join("");
+  </script>
+</body>
+</html>
