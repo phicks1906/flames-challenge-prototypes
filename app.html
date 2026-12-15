@@ -969,6 +969,37 @@ html.lkg #mute svg{width:12px;height:12px}
 .rchamp b{color:#F2C14E;font-weight:800}
 .rchamp,.rchamp span,.rchamp b,.rchamp i{white-space:nowrap}
 .rchamp i{font-style:normal;color:#a99a85}
+.pod2 .pa .fr>button.more span{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1a120a;color:var(--pr);font:800 15px 'DM Sans';box-shadow:0 0 0 2px #0a0604,0 0 0 4px var(--pr),0 8px 18px rgba(0,0,0,.6)}
+.pod2 [data-tie]{cursor:pointer}
+#tieSheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0);pointer-events:none;transition:background .25s}
+#tieSheet.on{background:rgba(0,0,0,.6);pointer-events:auto}
+#tieSheet .tsc{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:#140e09;border-top:1px solid rgba(242,193,78,.35);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#tieSheet.on .tsc{transform:none}
+#tieSheet .tsh{position:relative;padding-right:40px;margin-bottom:12px}
+#tieSheet .tsh b{display:block;font:400 22px/1.1 Anton,'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#FFF4DC}
+#tieSheet .tsh span{display:block;margin-top:4px;font:500 12.5px 'DM Sans';color:#b9ada0}
+#tieSheet .tsx{position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,244,220,.2);background:none;color:#e8dcc8;font-size:14px}
+#tieSheet .tsr{display:flex;align-items:center;gap:12px;width:100%;padding:9px 4px;border:0;border-bottom:1px solid rgba(255,244,220,.07);background:none;color:#F3EADF;text-align:left;font:600 15px 'DM Sans'}
+#tieSheet .tsr b{flex:1;font-weight:700}
+#tieSheet .tsr i{font-style:normal;font:700 10.5px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#a99a85}
+.pod2 .pa .fr.tight>button{margin:0 -9px}
+.pod2 .pa .fr>button .prk{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
+.pod2 .pa.p1 .fr>button .prk{width:28px;height:28px;bottom:-11px}
+.pod2 .pa .fr:has(.prk){margin-bottom:12px}
+.stl{margin:22px 0 6px;text-align:left}
+.stlh{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}
+.stlh b{font:400 20px Anton,'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#FFF4DC}
+.stlh span{font:600 11px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;color:#a99a85}
+.str{display:flex;align-items:center;gap:11px;width:100%;padding:8px 6px;border:0;border-bottom:1px solid rgba(255,244,220,.07);background:none;color:#d8cdbf;font:600 14.5px 'DM Sans';text-align:left}
+.str i{width:20px;font-style:normal;font:800 13px 'DM Sans';color:#8c7f70;text-align:center}
+.str b{flex:1;font-weight:700}
+.str span{font:800 14px 'DM Sans';color:#cfc3b3}
+.str.q i,.str.q span{color:#F2C14E}
+.str.q b{color:#FFF4DC}
+.str.me{background:rgba(255,244,220,.06);border-radius:10px}
+.stcut{display:flex;align-items:center;gap:10px;margin:6px 0;font:700 10px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:#F2C14E}
+.stcut::before,.stcut::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(242,193,78,.6),transparent)}
+.stmore{padding:10px 6px;font:600 12.5px 'DM Sans';color:#8c7f70}
 /* v124 calmer, honest count */
 #close.pulse{animation:closeP 1.4s ease-in-out infinite!important}@keyframes closeP{0%,100%{opacity:1}50%{opacity:.55}}
 #flash{background:radial-gradient(70% 55% at 50% 45%,rgba(255,170,90,.9),rgba(255,106,26,.25) 60%,transparent)!important}
@@ -2487,7 +2518,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   h+=strip('Finished',done.map(c=>{const r=ranked(c,'fin'),wn=(c.winId&&c.entries.find(e=>e.id===c.winId))||r[0],m=myStand(c,'fin');return card(c,m?m.me:c.entries.find(x=>x.id===c.voted)||wn,m?(m.me===wn?'Won':o1(m.pos)):(c.voted===wn.id?'Pick won':'Pick lost'),false)}));
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   h+=`<button class="yset" id="ySet">Settings</button>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 163</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 165</div></div>`;$('#youIn').innerHTML=h;setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=()=>{DBG=!DBG;$('#dbg').style.display=DBG?'block':'none';toast(DBG?'Video check is on. Go to an Arena page.':'Video check is off.')};if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
 function openCover(list,me){const key=(P[me]||{}).uid||'me',cur0=COVER[key]||'';const sh=$('#coverSheet');
   sh.querySelector('.cvg').innerHTML=`<button data-cv="" class="${cur0?'':'on'}"><i class="none">No cover</i></button>`+list.map(x=>`<button data-cv="${x.e.id}" class="${cur0===x.e.id?'on':''}"><i data-fit="${x.e.img}" style="background-image:url('${x.e.img}')">${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('');
   sh.classList.add('on');setTimeout(()=>sh.querySelectorAll('[data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
@@ -2506,7 +2537,7 @@ function openSettings(){const sh=$('#setSheet'),ints=myInts();
   ${S_ME&&S_ME.is_admin?`<div class="fl">Admin</div><button class="srow" id="setAdm">Review and members</button>`:""}
   <div class="fl">Help</div><button class="srow" id="setAsk" style="margin-bottom:8px">Ask Ash</button><button class="srow" id="setFv">Replay the introduction</button><button class="srow" id="setHw" style="margin-top:8px">How FlamesChallenge works</button><button class="srow" id="setRu" style="margin-top:8px">Competition Rules</button><button class="srow" id="setGd" style="margin-top:8px">Community Guidelines</button>
   <div class="fl">Account</div>${REAL&&S_ME?'<button class="srow" id="setEp" style="margin-bottom:8px">Edit profile</button>':''}<button class="srow" id="setOut">Sign out</button>
-  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 163</div>`;
+  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 165</div>`;
   noteWire();dmWire();$('#setAsk').onclick=()=>{sh.classList.remove('on');askOpen()};if($('#setEp'))$('#setEp').onclick=openEditProfile;
   $$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);openSettings();renderYou()});
   $$('#thPick [data-th]').forEach(b=>b.onclick=()=>{if(b.dataset.th==='flame'&&!hasFlame()){if(setTheme.pv)return;const back=THEME();setTheme('flame',false);$('#setSheet').classList.remove('on');toast('Preview of the Flame look.');setTheme.pv=setTimeout(()=>{setTheme.pv=0;setTheme(back,false);toast('Vote on 7 different days to keep Flame.')},8000);return}clearTimeout(setTheme.pv);setTheme.pv=0;setTheme(b.dataset.th);openSettings()});
@@ -2540,7 +2571,7 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
   const CROWN=`<img class="crn" src="bout-assets/crown.png" alt="">`;
   const face=(n,a,sz)=>/^https?:/.test(a||'')?`<img src="${a}" alt="" style="width:${sz}px;height:${sz}px">`:`<span class="avi" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${String(n||'M')[0]}</span>`;
   if(CRS.seg==='month'){
-    const line=c.mine?(c.mine<=3?`Right now you qualify for the ${c.cat} Championship. Hold your place until ${eomL}.`:`You're ${ordn(c.mine-1)||c.mine+'th'} in ${c.cat}. One more win could put you in a qualifying place.`):!c.rows.length?`No one has claimed ${c.cat} yet. The first win takes 1st.`:openN?`${openN===1?'One spot is':openN+' spots are'} still open. Win ${/^[AEIOU]/.test(c.cat)?'an':'a'} ${c.cat} challenge and one is yours.`:`Out-score one of them by ${eomL} and you qualify.`;
+    const line=c.mine?(c.mine<=3?`Right now you qualify for the ${c.cat} Championship. Hold your place until ${eomL}.`:(()=>{const my=(c.rows.find(r=>isMe(r[0]))||[])[1]||0,cut=(c.slots[2]||c.slots[1]||c.slots[0]||[[0,0]])[0][1],gap=Math.max(1,cut-my);return `You're ${ordn(c.mine-1)||c.mine+'th'} in ${c.cat}, ${gap} behind a qualifying Score.`})()):!c.rows.length?`No one has claimed ${c.cat} yet. The first win takes 1st.`:openN?`${openN===1?'One spot is':openN+' spots are'} still open. Win ${/^[AEIOU]/.test(c.cat)?'an':'a'} ${c.cat} challenge and one is yours.`:`Out-score one of them by ${eomL} and you qualify.`;
     const past=[];const seen={};HOF.filter(r=>r.category===c.cat&&r.month&&r.month<NOW.toISOString().slice(0,7)).sort((x,y)=>x.month<y.month?1:-1).forEach(r=>{if(past.length<4&&!seen[r.month]){seen[r.month]=1;past.push(r)}});
     const mon=m=>new Date(m+'-15').toLocaleDateString('en-US',{month:'short',year:'2-digit'}).replace(' ',' ’');
     let bg='',bgWho='';const ldr=c.slots[0]&&c.slots[0][0][0];if(ldr){const here=CH.filter(x=>x.cat===c.cat),vis=e=>e&&e.img&&(e.type==='photo'||e.type==='video');
@@ -2550,14 +2581,20 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
       const top=s?`<button class="pface ${me?'me':''}" data-person="${s[0][0]}">${i===0?CROWN:''}${av(s[0][0],sz)}</button><b>${me?'You':first(s[0][0])}${s.length>1?` +${s.length-1}`:''}</b><small>${s[0][1]} pt${s[0][1]===1?'':'s'}</small>`:`<span class="pface open" style="width:${sz}px;height:${sz}px">${i===0?CROWN:''}?</span><b class="op">Open</b><small>&nbsp;</small>`;
       return `<div class="pcol ${k}">${top}<div class="ped"><i>${i+1}</i></div></div>`};
     const P2=[{x:50,t:2.1,c:'#F2C14E'},{x:22.7,t:17.2,c:'#D3D8DF'},{x:77.2,t:26.7,c:'#D9925F'}];
-    const pod2=()=>`<div class="pod2"><div class="pim"><img src="bout-assets/podium.webp" alt="">${[0,1,2].map(i=>{const s=c.slots[i],p=P2[i],n=s?s.length:0,base=i===0?84:66,sz=n>=3?Math.round(base*.68):n===2?Math.round(base*.8):base;
+    const pod2=()=>`<div class="pod2"><div class="pim"><img src="bout-assets/podium.webp" alt="">${[0,1,2].map(i=>{const s=c.slots[i],p=P2[i],n=s?s.length:0,base=i===0?84:66,sz=n===2?(i===0?58:48):base;
       let inner;if(!s)inner=`<div class="fr"><span class="opn" style="width:${base}px;height:${base}px">+</span></div><b>Open</b><small>&nbsp;</small>`;
       else{const nm=s.map(r=>isMe(r[0])?'You':first(r[0]));const label=n===1?nm[0]:n===2?nm[0]+' & '+nm[1]:nm[0]+' +'+(n-1);
-        inner=`<div class="fr">${s.slice(0,3).map(r=>`<button class="${isMe(r[0])?'me':''}" data-person="${r[0]}">${av(r[0],sz)}</button>`).join('')}</div><b class="${n>1?'tie':''}">${label}</b><small>Score ${s[0][1]}${n>1?' · tied':''}</small>`}
+        const rb=nm=>{let k='';try{k=rankKey(nm)}catch(e){}return /^[a-z]+$/.test(k||'')?`<img class="prk" src="bout-assets/rank-${k}.png" alt="" onerror="this.remove()">`:''};
+        if(n<=2)inner=`<div class="fr">${s.map(r=>`<button class="${isMe(r[0])?'me':''}" data-person="${r[0]}">${av(r[0],sz)}${n===1?rb(r[0]):''}</button>`).join('')}</div><b class="${n>1?'tie':''}">${label}</b><small>Score ${s[0][1]}${n>1?' · tied':''}</small>`;
+        else{const fs=i===0?46:38,sh=n>3?2:3;inner=`<div class="fr tight" data-tie="${i}">${s.slice(0,sh).map(r=>`<button class="${isMe(r[0])?'me':''}" tabindex="-1">${av(r[0],fs)}</button>`).join('')}${n>3?`<button class="more" tabindex="-1"><span style="width:${fs}px;height:${fs}px">+${n-2}</span></button>`:''}</div><b data-tie="${i}">${s.some(r=>isMe(r[0]))?'You +'+(n-1):n+' tied'}</b><small>Score ${s[0][1]}</small>`}}
       return `<div class="pa p${i+1}" style="left:${p.x}%;top:calc(${p.t}% - 4px);--pr:${p.c}">${inner}</div>`}).join('')}</div></div>`;
+    const tieSheet=(i,cfg)=>{const s=cfg?cfg.rows:c.slots[i];if(!s)return;let el=$('#tieSheet');if(!el){el=document.createElement('div');el.id='tieSheet';document.body.appendChild(el);el.onclick=e=>{if(e.target===el||e.target.closest('.tsx'))el.classList.remove('on');else if(e.target.closest('[data-person]'))setTimeout(()=>el.classList.remove('on'),50)}}
+      el.innerHTML=`<div class="tsc"><div class="tsh"><b>${cfg?cfg.t:['1st','2nd','3rd'][i]+' place · '+s.length+' tied'}</b><span>${cfg?cfg.sub:'Score '+s[0][1]+' · everyone tied at the cutoff goes through'}</span><button class="tsx" aria-label="Close">✕</button></div><div class="tsl">${s.map(r=>`<button class="tsr" data-person="${r[0]}">${av(r[0],44)}<b>${isMe(r[0])?'You':r[0]}</b><i>${rankOf(r[0])||''}</i></button>`).join('')}</div></div>`;requestAnimationFrame(()=>el.classList.add('on'))};
+    const champSheet=m=>{const rs=HOF.filter(r=>r.category===c.cat&&r.month===m),seen={},L=[];rs.forEach(r=>{const pr=r.profile||{},k=pr.id||r.user_id||pr.name;if(!seen[k]){seen[k]=1;L.push(pr.name||'Member')}});tieSheet(-1,{t:`${c.cat} co-champions · ${mon(m)}`,sub:'Shared the title on Championship Night',rows:L.map(n=>[n])})};
+    setTimeout(()=>{$$('#crownIn [data-tie]').forEach(b=>b.onclick=e=>{e.stopPropagation();tieSheet(+b.dataset.tie)});$$('#crownIn [data-champs]').forEach(b=>b.onclick=e=>{e.stopPropagation();champSheet(b.dataset.champs)})},0);
     const rc=(()=>{const d=new Date(),nm=d.toISOString().slice(0,7),pm=new Date(d.getFullYear(),d.getMonth()-1,15).toISOString().slice(0,7);const rs=HOF.filter(r=>r.category===c.cat&&r.month&&r.month<nm);if(!rs.length)return '';const lm=rs.reduce((a,r)=>r.month>a?r.month:a,'');const ws=rs.filter(r=>r.month===lm),seen={},W=[];ws.forEach(r=>{const pr=r.profile||{},k=pr.id||r.user_id||pr.name;if(!seen[k]){seen[k]=1;W.push(pr.name||'Member')}});
       const nms=W.map(n=>isMe(n)?'You':W.length>1?first(n):String(n));const who=nms.length===1?nms[0]:nms.length===2?nms[0]+' & '+nms[1]:nms[0]+' +'+(nms.length-1);const lab=lm===pm?(W.length>1?'Co-champions':'Reigning champion'):(W.length>1?'Last co-champions':'Last champion');
-      return `<button class="rchamp" ${W.length===1?`data-person="${W[0]}"`:''}><img src="bout-assets/crown.png" alt=""><span>${lab}</span><b>${who}</b><i>${mon(lm)}</i></button>`})();
+      return `<button class="rchamp" ${W.length===1?`data-person="${W[0]}"`:`data-champs="${lm}"`}><img src="bout-assets/crown.png" alt=""><span>${lab}</span><b>${who}</b><i>${mon(lm)}</i></button>`})();
     h+=`<div class="cchips">${cats.map(x=>`<button data-cat="${x.cat}" class="${x.cat===c.cat?'on':''}">${x.cat}${x.mine&&x.mine<=3?` · You're ${ordP(x.mine)}`:''}</button>`).join('')}</div>
     <div class="stage ${CRS.built?'quick':'seq'} art"><div class="splate"></div><div class="glow"></div>
       <div class="sk">${MONTH} Championship</div><div class="sh A" style="font-size:${c.cat.length>10?33:c.cat.length>7?40:48}px;white-space:nowrap">The ${c.cat} crown</div>${CR2?rc:''}<div class="cpl">${left} day${left===1?'':'s'} left to qualify</div>
@@ -2566,6 +2603,7 @@ function renderCrown(){const days=Math.max(0,Math.ceil((CN_DATE-Date.now())/864e
     <div class="cw2">
       <div class="aa">${ashSay(line,'crown-cat')}</div>
       ${(()=>{const v=CH.find(x=>x.champ&&x.cat===c.cat&&(x.state==='vote'||x.state==='voted'));return v?`<button class="btn" data-open="${v.id}" style="margin-bottom:12px">${v.state==='voted'?'See the '+c.cat+' Championship':'Vote in the '+c.cat+' Championship'}</button>`:''})()}<button class="btn" id="crFind">Find a challenge</button>
+      ${CR2&&c.rows.length?`<div class="stl"><div class="stlh"><b>${c.cat} standings</b><span>Top three Scores qualify</span></div>${(()=>{let o='',lvlIdx=0,prev=null,cutDone=false;c.rows.slice(0,30).forEach(([n,sc],k)=>{if(sc!==prev){lvlIdx++;prev=sc}if(lvlIdx===4&&!cutDone){cutDone=true;o+=`<div class="stcut">Qualifying line</div>`}o+=`<button class="str ${lvlIdx<=3?'q':''} ${isMe(n)?'me':''}" data-person="${n}"><i>${lvlIdx}</i>${av(n,34)}<b>${isMe(n)?'You':n}</b><span>${sc}</span></button>`});return o})()}${c.rows.length>30?`<div class="stmore">and ${c.rows.length-30} more</div>`:''}</div>`:''}
       ${past.length?`<div class="plab">They wore the ${c.cat} crown</div><div class="plqs four">${past.map((r,k)=>{const pr=r.profile||{};return `<div class="plq" style="animation-delay:${.1+k*.1}s"><span class="mono A">${String(pr.name||'M')[0]}</span>${/^https?:/.test(pr.avatar||'')?`<img class="ph" src="${pr.avatar}" alt="" onerror="this.remove()">`:''}<div class="pb"><b class="A">${String(pr.name||'Member').split(' ')[0]}</b><span>${mon(r.month)}</span></div></div>`}).join('')}</div>`:''}
       <button class="clink" id="crHow">How the title race works</button></div>`;
   }else{
@@ -3403,9 +3441,9 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   if(!wantSample){$('#tag').textContent='Loading staging…';try{ok=await loadReal()}catch(e){LOADERR.push('load: '+String(e&&e.message||e))}}
   REAL=ok;loadAsh();setAcc('Art');
   if(!ok&&!wantSample&&NOSESSION){$('#tag').classList.remove('show');showAuth('in');return}
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v163';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v165';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
   loadStreak();
-  $('#tag').textContent=ok?'Staging data · v163':'Sample · v163';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
+  $('#tag').textContent=ok?'Staging data · v165':'Sample · v165';$('#tag').classList.toggle('show',!ok);renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
