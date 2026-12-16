@@ -84,10 +84,10 @@ const ENTRIES=[
  {n:'Izzy',t:'Funniest sound',cap:'',a:PRD+'5bfa3d90-f983-4a3a-85ef-64e2a7db6523/1792980133843.mp3',p:null,k:'Comedy · production'},
  {n:'P23',t:'Rhyme Fest',cap:'',a:PRD+'96b09e09-33bb-4f00-87d2-ef5c4694ccdb/1791652860075.mp3',p:PRD+'avatars/96b09e09-33bb-4f00-87d2-ef5c4694ccdb/1780005718415.jpg',k:'Rap · production'},
 ];
-const STYLES=[['ember','Emberfield'],['living','Living Artwork'],['performer','The Performer'],['strata','Strata']];
+const STYLES=[['driftline','Driftline'],['ember','Emberfield'],['living','Living Artwork'],['performer','The Performer'],['strata','Strata']];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
-let style=qs.get('style')||'strata',ent=ENTRIES[+(qs.get('e')||0)]||ENTRIES[0],picMode=qs.get('pic')||'profile',ownImg=null,ownAudio=null;
+let style=qs.get('style')||'driftline',ent=ENTRIES[+(qs.get('e')||0)]||ENTRIES[0],picMode=qs.get('pic')||'none',ownImg=null,ownAudio=null;
 
 /* ---------- audio ---------- */
 const au=new Audio();au.crossOrigin='anonymous';au.preload='auto';au.setAttribute('playsinline','');
@@ -121,6 +121,38 @@ function mix(c1,c2,t){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5
 function heat(t){t=cl(t);return t<.33?mix('#E8271B','#FF6A1A',t/.33):t<.66?mix('#FF6A1A','#FFC629',(t-.33)/.33):mix('#FFC629','#FFF4DC',(t-.66)/.34)}
 const grp=(a,n)=>{const o=[],k=a.length/n;for(let i=0;i<n;i++){let s=0,c=0;for(let j=Math.floor(i*k);j<Math.floor((i+1)*k);j++){s+=a[j];c++}o.push(c?s/c:0)}const m=Math.max(...o)||1;return o.map(v=>v/m)};
 const pos=()=>au.duration?au.currentTime/au.duration:0;
+
+/* 0. Driftline: painted layers from the design pack, moved by the recording (motion sheet ranges) */
+const DA={};['bg_stage','beam_main','beam_rim','grain','scrim_bottom'].forEach(k=>{const im=new Image();im.onload=()=>draw(true);im.src='audio-assets/driftline/driftline_'+k+'.webp';DA[k]=im});
+{const im=new Image();im.onload=()=>draw(true);im.src='audio-assets/driftline/driftline_motes.png';DA.motes=im}
+const DS={bm:.35,br:.2,tilt:0,sc:1,img:1,gx:0,gy:0,gt:0,last:0};let DM=[];
+function seedMotes(){const n=RM?40:Math.round(Math.min(90,W*H/4200));DM=[];let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const z=rnd();DM.push({x:rnd()*W,y:rnd()*H*.78,s:Math.floor(rnd()*10),z,sz:(z<.6?10+rnd()*12:22+rnd()*30),v:0,ph:rnd()*6.28})}}
+const ok=im=>im&&im.complete&&im.naturalWidth;
+function ease(cur,to,dt,ms){return cur+(to-cur)*(1-Math.exp(-dt/ms))}
+function driftline(t){const dt=Math.min(64,t-(DS.last||t));DS.last=t;const live=!au.paused,quiet=live&&L.rms<.03;
+  if(!DM.length||DM.W!==W){seedMotes();DM.W=W}
+  /* targets from the motion sheet */
+  const tBm=!live?.35:quiet?.24:cl(.22+L.smR*1.6,.22,.78),tBr=!live?.18:cl((L.rms-.12)*2.2+L.onset*.35,0,.8),tTilt=live&&!RM?(L.smB-.4)*5:0,tSc=live&&!RM?cl(.98+L.smB*.1,.98,1.06):1,tImg=live&&!RM?1+cl(L.onset*.03,0,.03):1;
+  DS.bm=ease(DS.bm,RM?(live?.3:.35):tBm,dt,live?200:250);DS.br=ease(DS.br,RM?.2:tBr,dt,live?180:250);DS.tilt=ease(DS.tilt,tTilt,dt,300);DS.sc=ease(DS.sc,tSc,dt,300);DS.img=ease(DS.img,tImg,dt,500);
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#0B0807';g.fillRect(0,0,W,H);
+  if(ok(DA.bg_stage))cover(DA.bg_stage,0,0,W,H);
+  if(IMG){g.save();g.translate(W/2,H*.4);g.scale(DS.img,DS.img);g.translate(-W/2,-H*.4);cover(IMG,0,0,W,H);g.restore();g.fillStyle='rgba(11,8,7,.38)';g.fillRect(0,0,W,H)}
+  /* beams pivot from their light source (top-left for the main beam, top-right for the rim) */
+  const beam=(im,a,px,py,k)=>{if(!ok(im)||a<.01)return;g.save();g.globalCompositeOperation='screen';g.globalAlpha=a*(IMG?.55:1);g.translate(px,py);g.rotate(DS.tilt*k*Math.PI/180);g.scale(DS.sc,DS.sc);g.translate(-px,-py);cover(im,0,0,W,H);g.restore()};
+  beam(DA.beam_main,DS.bm,0,0,1);beam(DA.beam_rim,DS.br,W,0,-1);
+  /* dust: drifts down the main beam's direction, pushed by hits; brighter inside the light */
+  if(ok(DA.motes)){g.save();g.globalCompositeOperation='screen';const ax=.62,ay=.79,nx=-ay,ny=ax;
+    for(const m of DM){if(live&&!RM){const push=(.15+L.smR*2.2)*(.4+m.z),hit=L.onset>.9?3.5*(.5+m.z):0;m.v=Math.max(m.v*.94,hit);const sp=(push+m.v)*dt/16;
+        m.x+=ax*sp+Math.sin(t*.0007+m.ph)*.25;m.y+=ay*sp+Math.cos(t*.0006+m.ph)*.25;if(m.y>H*.8||m.x>W+30){m.x=Math.random()*W*.7-30;m.y=-20}}
+      const d=Math.abs((m.x)*nx+(m.y)*ny)/W,inLight=Math.exp(-d*d*9),a=cl((live?.15+L.mid*1.1+L.smR*.6:.35)*(.35+inLight*.9),.12,.95),sz=m.sz*(live&&!RM?cl(.75+L.mid*.9,.75,1.3):1);
+      g.globalAlpha=a;g.drawImage(DA.motes,m.s*80,0,80,80,m.x-sz/2,m.y-sz/2,sz,sz)}
+    g.restore()}
+  /* grain: stepped ~10fps while playing, frozen when paused */
+  if(ok(DA.grain)){if(live&&!RM&&t-DS.gt>100){DS.gt=t;DS.gx=Math.random()*256;DS.gy=Math.random()*256}g.save();g.globalCompositeOperation='overlay';g.globalAlpha=!live?.08:quiet||RM?.06:cl(.06+L.smR*.25,.06,.14);
+    const p=g.createPattern(DA.grain,'repeat');g.translate(-DS.gx,-DS.gy);g.fillStyle=p;g.fillRect(0,0,W+512,H+512);g.restore()}
+  if(ok(DA.scrim_bottom)){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(DA.scrim_bottom,0,0,W,H)}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 
 /* 1. Emberfield: particles along sound vectors */
 let PS=[];
@@ -189,7 +221,7 @@ function strata(t){g.fillStyle='#0B0807';g.fillRect(0,0,W,H);const top=H*.12,bot
 /* ---------- loop ---------- */
 let raf=0;
 function frame(t){features();draw(false,t);raf=requestAnimationFrame(frame)}
-function draw(still,t=performance.now()){({ember,living,performer,strata})[style](t);ui()}
+function draw(still,t=performance.now()){({driftline,ember,living,performer,strata})[style](t);ui()}
 function loop(on){cancelAnimationFrame(raf);if(on)raf=requestAnimationFrame(frame);else draw(true)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused)au.pause()});
 
@@ -208,7 +240,7 @@ function setEntry(e){ent=e;au.pause();started=false;$('#big').classList.remove('
   const photo=picMode==='profile'?e.p:picMode==='own'?ownImg:null;loadImg(photo);
   $('#who').innerHTML=(e.p?`<img src="${e.p}" alt="" crossorigin="anonymous">`:`<span class="mono">${initials(e.n)}</span>`)+`<span class="nm">${e.n}</span>`;$('#ttl').textContent=e.cap||e.t;paintPanel();ui()}
 function paintStyles(){$('#styles').innerHTML=STYLES.map(([k,t])=>`<button class="chip ${k===style?'on':''}" data-s="${k}">${t}</button>`).join('');$$('[data-s]').forEach(b=>b.onclick=()=>{style=b.dataset.s;paintStyles();PCAN=null;draw(true)});
-  $('#tag').textContent=({ember:'Particles on sound vectors',living:'The picture, lit by the sound',performer:'Their photo, staged',strata:'The recording as layers · top to bottom is time'})[style]}
+  $('#tag').textContent=({driftline:'Dust in the stage light · from the design pack',ember:'Particles on sound vectors',living:'The picture, lit by the sound',performer:'Their photo, staged',strata:'The recording as layers · top to bottom is time'})[style]}
 const $$=s=>[...document.querySelectorAll(s)];
 function paintPanel(){$('#ents').innerHTML=ENTRIES.map((e,i)=>`<button class="opt ${e===ent&&!ownAudio?'on':''}" data-e="${i}"><span>${e.n} · ${e.t}<small>${e.k}</small></span></button>`).join('');
   $$('[data-e]').forEach(b=>b.onclick=()=>{ownAudio=null;setEntry(ENTRIES[+b.dataset.e])});
