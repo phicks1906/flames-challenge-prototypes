@@ -1906,6 +1906,34 @@ body:has(#ent.on) #filt,body:has(#prof.on) #filt{display:none}
 /* v37 compact create */
 .crow{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);font:700 16px 'DM Sans';color:rgba(255,255,255,.55);text-align:left}
 .crow.set{color:#fff;border-color:var(--ember)}
+#promo{position:fixed;inset:0;z-index:9000;background:#070504;display:grid;place-items:center;opacity:0;transition:opacity .35s;overflow:hidden;color:#FFF4DC}
+#promo.on{opacity:1}
+#promo .pmglow{position:absolute;left:50%;top:38%;width:150vmax;height:150vmax;transform:translate(-50%,-50%) scale(.2);border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.55) 0%,rgba(232,39,27,.28) 22%,rgba(7,5,4,0) 55%);opacity:0;transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .15s,opacity 1.2s .15s}
+#promo.pmhof .pmglow{background:radial-gradient(circle,rgba(255,200,87,.6) 0%,rgba(200,140,40,.28) 24%,rgba(7,5,4,0) 56%)}
+#promo.on .pmglow{transform:translate(-50%,-50%) scale(1);opacity:1}
+#promo .pmrays{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,180,90,.10) 0deg 4deg,transparent 4deg 18deg);opacity:0;transition:opacity 1.4s .6s;animation:pmspin 40s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%)}
+#promo.pmhof .pmrays{background:repeating-conic-gradient(from 0deg,rgba(255,215,120,.14) 0deg 4deg,transparent 4deg 18deg)}
+#promo.on .pmrays{opacity:1}
+@keyframes pmspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#promo .pmin{position:relative;width:min(92vw,420px);text-align:center;padding:calc(var(--st) + 20px) 0 calc(var(--sb) + 20px)}
+#promo .pmk{font:800 13px 'DM Sans';letter-spacing:.32em;text-transform:uppercase;color:#FFB15C;opacity:0;transform:translateY(8px);transition:all .6s .5s}
+#promo.pmhof .pmk{color:#FFC857}
+#promo .pmimg{display:block;width:min(64vw,270px);height:auto;margin:10px auto 0;opacity:0;transform:translateY(70px) scale(.55);filter:drop-shadow(0 0 0 rgba(255,140,40,0));transition:transform 1.3s cubic-bezier(.16,1.1,.3,1) .35s,opacity .8s .35s,filter 1.2s 1s}
+#promo.on .pmimg{opacity:1;transform:none;filter:drop-shadow(0 0 36px rgba(255,140,40,.7))}
+#promo.pmhof.on .pmimg{filter:drop-shadow(0 0 40px rgba(255,200,87,.75))}
+#promo.on .pmk{opacity:1;transform:none}
+#promo .pmn{font-size:min(19vw,84px);line-height:.95;margin-top:6px;letter-spacing:.24em;opacity:0;transition:letter-spacing 1.2s cubic-bezier(.2,.8,.2,1) 1.1s,opacity .7s 1.1s;background:linear-gradient(180deg,#FFF4DC 0%,#FFB15C 55%,#E8271B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#promo.pmhof .pmn{background:linear-gradient(180deg,#FFF6D8 0%,#FFC857 50%,#B8862B 100%);-webkit-background-clip:text;background-clip:text}
+#promo.on .pmn{opacity:1;letter-spacing:.02em}
+#promo .pmash{display:flex;align-items:center;gap:12px;text-align:left;margin:22px 4px 0;padding:10px 14px 10px 10px;border-radius:999px;background:rgba(18,13,11,.78);border:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(12px);transition:all .6s 1.9s}
+#promo .pmash img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;flex:0 0 46px}
+#promo .pmash span{font:600 15.5px/1.35 'DM Sans'}
+#promo.on .pmash{opacity:1;transform:none}
+#promo .pmb{margin-top:22px;opacity:0;transition:opacity .6s 2.4s}
+#promo.on .pmb{opacity:1}
+#promo .pmgo{display:block;margin:12px auto 0;background:none;border:0;color:rgba(255,244,220,.78);font:700 15px 'DM Sans';text-decoration:underline;padding:8px}
+#promo .pmpv{margin-top:10px;font:500 12px 'DM Sans';opacity:.55}
+@media (prefers-reduced-motion:reduce){#promo *{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
 .au18{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 2px;padding:6px 2px;background:none;border:0;color:#FFF4DC;font:600 15px 'DM Sans';text-align:left}.au18 i{flex:0 0 22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center}.au18.on i{background:#FF7A1A;border-color:#FF7A1A}.au18.on i::after{content:'';width:6px;height:11px;border:solid #140805;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 #dlogP{position:fixed;left:0;right:0;bottom:calc(var(--sb) + 64px);z-index:9999;max-height:34vh;display:flex;flex-direction:column;background:rgba(0,0,0,.93);border-top:1px solid #444;font:10.5px/1.4 ui-monospace,Menlo,monospace;color:#9f9}#dlogP .dlh{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#111;color:#fff;font:600 12px 'DM Sans'}#dlogP .dlh button{margin-left:6px;background:none;border:1px solid #555;border-radius:6px;color:#fff;font:600 11px 'DM Sans';padding:4px 8px}#dlogB{margin:0;padding:6px 8px;overflow:auto;flex:1;height:26vh;white-space:pre-wrap;word-break:break-all}
 .yins{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.yinr{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:inherit;font:inherit}.yinr b{display:block;font:700 15px 'DM Sans';margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.yinn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.yinn span{font:500 11px 'DM Sans';opacity:.72;line-height:1.2}.yinn i{display:block;font:800 18px 'DM Sans';font-style:normal;opacity:1;color:#FFF4DC}
@@ -2452,7 +2480,24 @@ function muteIcon(){$('#mute').innerHTML=muted?'<svg viewBox="0 0 24 24"><path d
 $('#mute').onclick=()=>{muted=!muted;if(muted)stopAll();muteIcon()};muteIcon();
 function toast(t){try{dlog('notice',String(t))}catch(e){}const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4200)}
 const SHELL=['home','you','crown'];
-function show(id){try{navDot()}catch(e){}try{AU.stopAll()}catch(e){}try{closeAdmin()}catch(e){}if(id==='create'){try{crAsh()}catch(e){}}if(id!=='home')dropVids($('#home'));else if(heroPg)playFrame(heroPg.querySelector('.hero .f.on'));$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));requestAnimationFrame(()=>{try{fitTitles(document.getElementById(id));if(id==='home')layMedia()}catch(e){}});const sh=SHELL.includes(id);document.body.classList.toggle('shell',sh);document.body.classList.toggle('flow',!sh);if(sh)$$('#nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===id))}
+/* rank promotion moment: shown once per account when the member's rank goes up */
+const RKORD=['Spark','Blaze','Inferno','Legend','Icon','Immortal','G.O.A.T.'];
+const RKKEY=r=>r==='G.O.A.T.'?'goat':String(r).toLowerCase();
+const RKLINE={Blaze:'3 public wins. You’re a Blaze now.',Inferno:'5 public wins. You’re an Inferno now.',Legend:'10 Championship titles. You’re a Legend, in the Hall of Fame for good.',Icon:'20 Championship titles. You’re an Icon.',Immortal:'30 Championship titles. You’re Immortal.','G.O.A.T.':'40 Championship titles. You’re the G.O.A.T.'};
+let PROMOBUSY=false;
+function promoPlay(r,preview){if($('#promo'))return;const hof=RKORD.indexOf(r)>=3,d=document.createElement('div');d.id='promo';d.className=hof?'pmhof':'pmfl';
+  d.innerHTML=`<div class="pmglow"></div><div class="pmrays"></div><div class="pmin"><div class="pmk">New rank</div><img class="pmimg" src="bout-assets/rank-${RKKEY(r)}.png" alt=""><div class="pmn A">${r}</div><div class="pmash"><img src="${ASHIMGS[ASHA]}" alt=""><span>${RKLINE[r]||''}</span></div><div class="pmb"><button class="btn" id="pmYou">See your rank</button><button class="pmgo" id="pmGo">Keep going</button></div>${preview?'<div class="pmpv">Preview. Nothing was saved.</div>':''}</div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));try{play('strike',.9)}catch(e){}setTimeout(()=>{try{flash()}catch(e){}},900);
+  const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),350)};
+  $('#pmGo').onclick=close;$('#pmYou').onclick=()=>{close();try{tab('you')}catch(e){}}}
+async function promoCheck(){try{if(PROMOBUSY||!REAL||!ME||!SUSER||!S_ME||$('#promo')||$('#fv'))return;if(['#ent','#entr','#crop','#tieSheet','#setSheet','#noteSheet'].some(q=>{const e=$(q);return e&&e.classList.contains('on')}))return;
+  const me=S_ME.name;if(!me||!P[me])return;const r=rankOf(me),i=RKORD.indexOf(r);if(i<0)return;
+  const meta=SUSER.user_metadata||{},seen=RKORD.indexOf(meta.fc_rank_seen);
+  if(seen>=i)return;PROMOBUSY=true;
+  const {data,error}=await db.auth.updateUser({data:{fc_rank_seen:r}});PROMOBUSY=false;if(error)return;if(data&&data.user)SUSER=data.user;
+  if(seen<0)return;
+  promoPlay(r,false)}catch(e){PROMOBUSY=false}}
+function show(id){try{navDot()}catch(e){}try{AU.stopAll()}catch(e){}try{closeAdmin()}catch(e){}if(id==='create'){try{crAsh()}catch(e){}}if(id!=='home')dropVids($('#home'));else if(heroPg)playFrame(heroPg.querySelector('.hero .f.on'));$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));requestAnimationFrame(()=>{try{fitTitles(document.getElementById(id));if(id==='home')layMedia()}catch(e){}});const sh=SHELL.includes(id);document.body.classList.toggle('shell',sh);document.body.classList.toggle('flow',!sh);if(sh)$$('#nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));if(id==='home'||id==='you')setTimeout(promoCheck,900)}
 function flash(){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function closeAt(h){const d=new Date();d.setHours(Math.floor(h),Math.round(h%1*60),0,0);if(d-Date.now()<60e3)d.setDate(d.getDate()+1);return d}
 function leftTxt(h){const ms=(cur&&cur.closeAt?cur.closeAt:closeAt(h))-Date.now(),hh=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return hh?hh+'h '+String(m).padStart(2,'0')+'m':m+'m'}
@@ -2847,7 +2892,7 @@ function renderYou(){markDotSeen();const live=c=>c.state==='open'||c.state==='vo
   try{if(false&&NOTES[0])localStorage.setItem('fcArenaNote:'+ME,NOTES[0].created_at)}catch(e){}setTimeout(navDot,0);
   if(REAL&&ME)h+='<div id="yIns"></div>';
   h+=`<button class="yset" id="ySet">Settings</button>`;
-  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 214</div></div>`;$('#youIn').innerHTML=h;try{loadIns(false)}catch(e){}setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=verTap;if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
+  h+=`<div class="ver" id="verLn">${REAL?'Staging data':'Sample data'} · version 215</div></div>`;$('#youIn').innerHTML=h;try{loadIns(false)}catch(e){}setTimeout(()=>$$('#youIn [data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);{const ph=$('#youIn .yhero'),u=ph&&ph.dataset.v;if(u&&!(/\.m3u8/i.test(u)&&!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'))){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.addEventListener('playing',()=>v.classList.add('on'));ph.insertBefore(v,ph.querySelector('.phsh'));fitVid(v,ph,ph.dataset.still);bestSrc(u,x=>{v.src=x;v.play().catch(()=>{})})}}if($('#yCover'))$('#yCover').onclick=()=>openCover(myW,me);$$('#youIn [data-ycat]').forEach(b=>b.onclick=()=>{CRS.seg='month';CRS.cat=b.dataset.ycat;tab('crown')});$('#verLn').onclick=verTap;if($('#yBell'))$('#yBell').onclick=openNotes;if($('#ySet'))$('#ySet').onclick=openSettings;if($('#yGear'))$('#yGear').onclick=openSettings}
 function openCover(list,me){const key=(P[me]||{}).uid||'me',cur0=COVER[key]||'';const sh=$('#coverSheet');
   sh.querySelector('.cvg').innerHTML=`<button data-cv="" class="${cur0?'':'on'}"><i class="none">No cover</i></button>`+list.map(x=>`<button data-cv="${x.e.id}" class="${cur0===x.e.id?'on':''}"><i data-fit="${x.e.img}" style="background-image:url('${x.e.img}')">${x.e.type==='video'?'<s>▶</s>':''}<b>${x.c.title}</b></i>${x.won?'<em>Won</em>':''}</button>`).join('');
   sh.classList.add('on');setTimeout(()=>sh.querySelectorAll('[data-fit]').forEach(el=>fitBg(el,el.dataset.fit)),80);
@@ -2867,7 +2912,7 @@ function openSettings(){const sh=$('#setSheet'),ints=myInts();
   ${S_ME&&S_ME.is_admin?`<div class="fl">Admin</div><button class="srow" id="setAdm">Review and members</button>`:""}
   <div class="fl">Help</div><button class="srow" id="setAsk" style="margin-bottom:8px">Ask Ash</button><button class="srow" id="setFv">Replay the introduction</button><button class="srow" id="setHw" style="margin-top:8px">How FlamesChallenge works</button>${IS_SA?'':'<button class="srow" id="setGa" style="margin-top:8px">Get the app</button>'}<button class="srow" id="setRu" style="margin-top:8px">Competition Rules</button><button class="srow" id="setGd" style="margin-top:8px">Community Guidelines</button>
   <div class="fl">Account</div>${REAL&&S_ME?'<button class="srow" id="setEp" style="margin-bottom:8px">Edit profile</button>':''}<button class="srow" id="setOut">Sign out</button>
-  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 214</div>`;
+  <div class="ver" id="verLn2" style="margin-top:22px">${REAL?'Staging data':'Sample data'} · version 215</div>`;
   noteWire();dmWire();$('#setAsk').onclick=()=>{sh.classList.remove('on');askOpen()};if($('#setEp'))$('#setEp').onclick=openEditProfile;
   $$('#ashPick [data-ash]').forEach(b=>b.onclick=()=>{setAsh(b.dataset.ash);openSettings();renderYou()});
   $$('#thPick [data-th]').forEach(b=>b.onclick=()=>{if(b.dataset.th==='flame'&&!hasFlame()){if(setTheme.pv)return;const back=THEME();setTheme('flame',false);$('#setSheet').classList.remove('on');toast('Preview of the Flame look.');setTheme.pv=setTimeout(()=>{setTheme.pv=0;setTheme(back,false);toast('Vote on 7 different days to keep Flame.')},8000);return}clearTimeout(setTheme.pv);setTheme.pv=0;setTheme(b.dataset.th);openSettings()});
@@ -3911,9 +3956,9 @@ async function loadReal(){db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{p
   REAL=ok;loadAsh();setAcc('Art');if(ok)setTimeout(()=>{try{liveStart()}catch(e){}},1500);
   if(!ok&&!wantSample&&NOSESSION){$('#tag').classList.remove('show');showAuth('in');return}
   if(ok&&GUEST){document.body.classList.add('guest');setTimeout(()=>{if(!$('#gbar')){const g=document.createElement('button');g.id='gbar';g.textContent='Sign in';g.onclick=()=>showAuth('in');document.body.appendChild(g)}},400)}
-  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v214';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
+  if(!ok&&!wantSample){$('#tag').classList.add('show');$('#tag').textContent='Not connected · v215';$('#home').innerHTML=`<div class="hp end"><div style="padding:0 26px"><div class="eyebrow">Couldn't load staging</div><div class="A" style="font-size:40px;margin:8px 0 12px">No real data yet</div><div class="note" style="font-size:14px;margin-bottom:8px">Reason: ${(LOADERR.join(' · ')||'unknown').replace(/[<>&]/g,'')}</div><div class="note" style="font-size:14px;margin-bottom:22px">Open the staging app in this same Safari tab group, sign in, then come back and reload. The home-screen app keeps a separate sign-in.</div><button class="btn" onclick="window.open('https://phicks1906.github.io/flames-challenge-staging/','_blank')">Open staging and sign in</button><div style="height:14px"></div><button class="btn sec" onclick="location.search='?sample=1'">Use sample content instead</button></div></div>`;show('home');return}
   loadStreak();
-  $('#tag').textContent=ok?'Staging data · v214':'Sample · v214';$('#tag').classList.toggle('show',!ok);if(ok)landing();renderHome();show('home');
+  $('#tag').textContent=ok?'Staging data · v215':'Sample · v215';$('#tag').classList.toggle('show',!ok);if(ok)landing();try{const pv=new URLSearchParams(location.search).get('promo');if(pv){const m={blaze:'Blaze',inferno:'Inferno',legend:'Legend',icon:'Icon',immortal:'Immortal',goat:'G.O.A.T.'}[pv.toLowerCase()];if(m)setTimeout(()=>promoPlay(m,true),1200)}}catch(e){}renderHome();show('home');
   if(LOADERR.length)toast('Some staging data did not load: '+LOADERR[0])})();
 </script>
 </body>
