@@ -136,6 +136,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--flame-hot);outl
 .chdim{position:absolute;inset:0;background:#000;opacity:.62}
 #L-cats .cm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
 #L-cats .wd,#L-cats .bar,#L-cats .ix{z-index:2}
+#L-cats .ix{display:none}
 #L-plate .pl{z-index:2}
 #L-plate .pl .eb{color:#ffd166;margin-top:12px;letter-spacing:.26em}
 #L-plate .sh2{position:absolute;top:-20%;bottom:-20%;width:34%;left:0;background:linear-gradient(100deg,transparent,rgba(255,241,184,.34),transparent);pointer-events:none}
@@ -196,7 +197,8 @@ const CONFIG={challenge:'Light Chasers',category:'Photography',
   a:{name:'Maya R.',src:'a/entry-a.jpg',alt:'Mountain and lake landscape by Maya R.',crops:[[50,32,1.9],[30,56,2.2]],punch:[[50,33,2.3],[82,40,2.0]]},
   b:{name:'Jaxon T.',src:'a/entry-b.jpg',alt:'Illuminated city street at night by Jaxon T.',crops:[[40,30,1.8],[56,62,2.1]],punch:[[24,38,2.6],[55,58,2.3]]},
   winner:'a',champion:null,
-  categories:['Art','Music','Comedy','Cooking','Sports','Fitness','Writing'].map(name=>({name,src:null})),
+  /* pictures on the beat, the other categories as words between them; b = length in beats. Sample media: AI dance clips and licensed stock photos, not members */
+  categories:[{name:'Dance',src:'a/cat-dance-salsa.mp4',start:.6,b:1},{name:'Music',b:.5},{name:'Art',src:'a/cat-art-blue.jpg',b:1},{name:'Comedy',b:.5},{name:'Cooking',src:'a/cat-cooking-pasta.jpg',b:1},{name:'Sports',b:.5},{name:'Dance',src:'a/cat-dance-bollywood.mp4',start:.8,b:1},{name:'Fitness',b:.5},{name:'Writing',b:.5},{name:'Cooking',src:'a/cat-cooking-dessert.jpg',b:.5}],
   /* the alternative: four categories, two beats each (0.94 s), long enough for one complete action */
   moments:['Music','Sports','Comedy','Art'].map(name=>({name,src:null}))};
 /* ============ TIMING — both versions at 128 beats per minute ============ */
@@ -279,7 +281,7 @@ function render(t){const rm=S.rm,sc=(a,b,p)=>rm?1:mix(a,b,p),isB=S.ver==='B';
   if(on('ash1',t)){const p=k(t,...T.ash1);L.ash1.querySelector('img').style.transform=`scale(${sc(1,1.07,p)})`;L.ash1.querySelector('.keylight').style.opacity=1-ease(k(t,T.ash1[0],T.ash1[0]+.5))*.55;L.ash1.querySelector('.lt').style.opacity=k(t,T.ash1[0]+.2,T.ash1[0]+.45);}
   /* B · categories: one word per beat, each landing differently */
   [CM8,CM4].forEach(g=>g.forEach(e=>e&&vis(e,false)));
-  if(on('cats',t)){let c;const LIST=S.cats===4?CONFIG.moments:CONFIG.categories,CM=S.cats===4?CM4:CM8,n=LIST.length,D=(T.cats[1]-T.cats[0])/n,i=Math.min(n-1,Math.floor((t-T.cats[0])/D)),a=T.cats[0]+i*D,q=ease(k(t,a,a+.11)),wd=L.cats.querySelector('.wd'),bar=L.cats.querySelector('.bar'),ix=L.cats.querySelector('.ix'),nm=LIST[i].name;c=CATBG[i%4];
+  if(on('cats',t)){let c;const LIST=S.cats===4?CONFIG.moments:CONFIG.categories,CM=S.cats===4?CM4:CM8,n=LIST.length,TB=LIST.reduce((x,c)=>x+(c.b||1),0),U=(T.cats[1]-T.cats[0])/TB;let i=0,a=T.cats[0];while(i<n-1&&t>=a+(LIST[i].b||1)*U){a+=(LIST[i].b||1)*U;i++}const D=(LIST[i].b||1)*U,q=ease(k(t,a,a+.11)),wd=L.cats.querySelector('.wd'),bar=L.cats.querySelector('.bar'),ix=L.cats.querySelector('.ix'),nm=LIST[i].name;c=CATBG[i%4];
     const md=LIST[i].src;CM.forEach((e,j)=>{if(e){vis(e,j===i&&!!md);if(j===i&&md&&e.tagName==='VIDEO'){const want=(LIST[i].start||0)+(t-a);if(Math.abs(e.currentTime-want)>.25){try{e.currentTime=want;}catch(_){}}if(S.playing&&e.paused){const pp=e.play();pp&&pp.catch(()=>{});}else if(!S.playing&&!e.paused)e.pause();}}});L.cats.classList.toggle('moment',!!md&&n===4);if(md){c=['#000','#fffaf4','#ff4a26'];}
     L.cats.querySelector('.bg').style.background=md?'rgba(0,0,0,.38)':c[0];if(wd.textContent!==nm)wd.textContent=nm;wd.style.color=c[1];wd.style.fontSize=Math.min(md&&n===4?72:150,(sw()-28)/(nm.length*.56))+'px';
     const dir=i%2?1:-1;wd.style.transform=rm?'none':`translateX(${dir*(1-q)*26}%) scale(${mix(1.25,1,q)}) skewX(${dir*(1-q)*-8}deg)`;wd.style.opacity=.3+.7*q;
