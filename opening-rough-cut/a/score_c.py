@@ -53,6 +53,10 @@ chord(B(11), ST, [38, 45, 50], 60, .4)
 chord(23.9, ST, [38, 45], 45, B(15) - 23.9 - .05)
 chord(24.9, HN, [50, 53], 55, B(15) - 24.9 - .05)
 for k in range(8): note(B(14, 2) + k * BT / 4, TI, 38, 55 + k * 9, .08)  # roll into "Win."
+# "YOU" (22.97) and "DO." (23.44) slam on screen: two stingers, the second bigger
+YT, DT = 22.97, 23.44
+chord(YT, BR, [26, 38, 45], 124, .42); note(YT, TI, 38, 127, .45); chord(YT, HN, [50, 57], 110, .45)
+chord(DT, BR, [38, 50, 53, 57, 62, 69], 127, .45); chord(DT, CH, [62, 65, 69], 112, .5); note(DT, TI, 38, 127, .6); chord(DT, HN, [50, 57, 62], 120, .5)
 # Bar 15: "Win." — the hit. Bars 15-19: the rise, a heroic trumpet line over brass and strings
 chord(B(15), BR, [38] + Dm + [69], 127, .9); chord(B(15), CH, [62, 65, 69], 105, 1.6); note(B(15), TI, 38, 127, 1.0)
 prog = [(15, Dm), (16, Bb), (17, F), (18, C), (19, Dmaj)]
@@ -169,6 +173,9 @@ for k in range(8): add(dr, B(9, 2) + k * BT / 4, snare(.25 + k * .08))
 add(dr, B(10), crash(.7)); groove(9 * 4, 10 * 4, snare_on=(), hats=8, g=.6)
 # stop at bar 11. silence. a faint heartbeat under "Unless…"
 for t in (24.0, 24.94, 25.4): add(dr, t, kick(.18))
+add(fx, YT, np.stack([impact(1.3, 1.0)] * 2, 1)); add(dr, YT, kick(1.3)); add(dr, YT, tom(75, 1.1))
+add(fx, DT, np.stack([impact(1.8, 1.4)] * 2, 1)); add(dr, DT, kick(1.6)); add(dr, DT, crash(1.3, 1.6))
+add(fx, YT - .9, np.stack([riser(.9, .35)] * 2, 1))
 add(fx, 24.4, np.stack([riser(B(15) - 24.4, .7)] * 2, 1))
 # bar 15: "Win." impact, then the rise
 add(fx, B(15), np.stack([impact(1.1)] * 2, 1)); add(dr, B(15), crash(1.0))
@@ -211,7 +218,7 @@ out = mix * .55 + np.stack([dr * .55, dr * .55], 1) + np.stack([bass * pump * .5
 for dl, g in [(0.023, .18), (0.041, .12)]:
     s = int(dl * SR); out[s:, 0] += out[:-s, 1] * g; out[s:, 1] += out[:-s, 0] * g
 # silence window: hard stop at bar 11 beat 1 + short tail, quiet until 23.9
-cut0, cut1 = int((B(11) + .35) * SR), int(23.85 * SR)
+cut0, cut1 = int((B(11) + .35) * SR), int((22.97 - .9) * SR)
 fade = np.linspace(1, 0, int(.25 * SR)); out[cut0 - len(fade):cut0] *= fade[:, None]; out[cut0:cut1] *= 0.0
 out /= np.percentile(np.abs(out), 99.95) * 1.15
 np.save('/home/claude/opening/score_c.npy', out)

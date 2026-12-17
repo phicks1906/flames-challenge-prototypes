@@ -80,6 +80,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--flame-hot);outl
 #L-champ .wd span{background:linear-gradient(180deg,#fff1b8,#ffd166 38%,#f6b52c 62%,#b9770e);-webkit-background-clip:text;background-clip:text;color:transparent;visibility:hidden;display:inline-block;transform-origin:50% 80%}
 #L-champ .ln{position:absolute;left:18%;right:18%;top:calc(46% + min(13vw,62px));height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
 /* overlays */
+#yd{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:21;pointer-events:none;visibility:hidden;text-align:center;line-height:.86;font-size:min(36vw,190px)}
+#yd span{display:block;opacity:0;color:#fff;text-shadow:0 0 40px rgba(255,150,40,.85),0 6px 30px rgba(0,0,0,.9)}
+#yd span.on{animation:slam .34s cubic-bezier(.2,1.4,.4,1) forwards}
+#ydD.on{color:#ffd27a!important}
+@keyframes slam{0%{opacity:0;transform:scale(2.6);filter:blur(10px)}60%{opacity:1;transform:scale(.94);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+#ydf{position:absolute;inset:0;z-index:22;pointer-events:none;background:#fff;opacity:0}
+#ydf.on{animation:fl .28s ease-out}@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+#stage.shake{animation:shk .22s linear}@keyframes shk{0%{transform:translate(0,0)}25%{transform:translate(-7px,4px)}50%{transform:translate(6px,-5px)}75%{transform:translate(-4px,3px)}100%{transform:translate(0,0)}}
 #big{position:absolute;left:14px;right:14px;z-index:20;pointer-events:none;visibility:hidden;font-size:min(23vw,108px);text-shadow:0 4px 34px rgba(0,0,0,.75)}
 #big.mid{top:50%;transform:translateY(-50%);text-align:center}
 #big.low{bottom:138px}
@@ -167,7 +175,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--flame-hot);outl
   <div class="ly" id="L-be"><img class="full" data-slot="w" alt=""><div class="chdim" style="opacity:.5"></div></div>
   <div class="ly ash" id="L-ash3"><img class="full" data-ashimg alt="Ash" style="display:none"><video class="full av" data-av="ash3" src="a/ash3-f.mp4" muted playsinline preload="auto"></video><video class="full av" data-av="ash4" src="a/ash4-f.mp4" muted playsinline preload="auto"></video><div class="keylight"></div><div class="shade"></div></div>
   <div class="ttl" id="ttl" style="visibility:hidden"><div class="eb" data-cat></div><div class="an" data-ch></div></div>
-  <div class="an" id="big"></div>
+  <div class="an" id="big"></div><div class="an" id="yd"><span id="ydY">You</span><span id="ydD">do.</span></div><div id="ydf"></div>
   <div id="cap" aria-live="off"><span></span></div>
   <div id="paused">Paused · tap to resume</div>
   <button id="skip">Skip</button>
@@ -207,10 +215,10 @@ const V={
  B:{score:'a/mix-'+((new URLSearchParams(location.search).get('ash')==='m')?'m':'f')+'.mp3',END:B(22,3),
   T:{cold:[B(1),B(2)],diag:[B(2),B(3)],logo:[B(3),B(3,2)],ash1:[B(3,2),B(6)],cats:[B(6),B(8)],a:[B(8),B(9)],b:[B(9),B(10)],split:[B(10),B(13)],ash2:[B(13),B(15)],win:[B(15),B(16)],ranks:[B(16),B(17)],champ:[B(17),B(18)],plate:[B(18),B(20)],ash3:[B(20),B(21)],pick:[B(21),B(21,2)],be:[B(21,2),B(22,1)],ash4:[B(22,1),B(22,3)]},
   SC:[['Cold open',0],['Ash',B(3)],['Categories',B(6)],['The contest',B(8)],['Who decides',B(11)],['The rise',B(15)],['Invitation',B(20)],['Climax',B(21)]],
-  LINES:[[4.9,8.7,"I'm Ash. This is FlamesChallenge. Keep your eyes on them."],[9.6,13.0,"Whatever you're good at, someone here thinks they're better."],[13.4,15.6,"Same challenge. Two answers."],[17.1,18.5,"They both want it."],[19.3,20.6,"Who decides?"],
-   [22.8,23.7,"You do."],[23.9,26.2,"Unless you'd rather take them on yourself."],[26.3,27.0,"Win."],[27.4,29.5,"Public wins build your rank."],
+  LINES:[[4.9,8.7,"I'm Ash. This is FlamesChallenge. Keep your eyes on them."],[9.6,13.0,"Whatever you're good at, someone here thinks they're better."],[13.4,15.4,"Same challenge. Two takes."],[17.1,18.5,"They both want it."],[19.3,20.6,"Who decides?"],
+   [23.9,26.2,"Unless you'd rather take them on yourself."],[26.3,27.0,"Win."],[27.4,29.7,"Stack the wins. Feed the fire."],
    [30.2,33.9,"Qualify in your category. Compete for a Championship."],[35.8,37.3,"You've seen what it takes."],[37.5,38.4,"Pick the best."],[38.44,39.75,"Or be the best."]],
-  BIG:[[19.3,B(13),'Who decides?','mid'],[22.8,23.85,'You do.','low'],[B(21),B(21,2),'Pick the\nbest.','mid'],[B(21,2),B(22,1),'Or be the\nbest.','mid']]}};
+  BIG:[[19.3,B(13),'Who decides?','mid'],[B(21),B(21,2),'Pick the\nbest.','mid'],[B(21,2),B(22,1),'Or be the\nbest.','mid']]}};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const au=$('#au'),S={ver:'B',t:0,playing:false,started:false,ended:false,ash:'f',rm:matchMedia('(prefers-reduced-motion:reduce)').matches,cc:true,last:0,audioOK:true,sync:0,blob:{},cats:8};
@@ -240,10 +248,12 @@ const mk=list=>list.map(c=>{if(!c.src)return null;const v=/\.(mp4|webm|mov)$/i.t
 const CM8=mk(CONFIG.categories),CM4=mk(CONFIG.moments);
 function setAsh(a){const ch=S.ash!==a;S.ash=a;AVT=AVTS[a];$$('video.av').forEach(v=>{const src='a/'+v.dataset.av+'-'+a+'.mp4';if(!v.src.endsWith(src))v.src=src;});V.B.score='a/mix-'+a+'.mp3';if(ch&&S.ver==='B'){S.blob.B=null;fetch(V.B.score).then(r=>r.blob()).then(bl=>{S.blob.B=URL.createObjectURL(bl);if(!S.started)au.src=S.blob.B;}).catch(()=>{});setVer('B');}$$('[data-ashimg]').forEach(i=>i.src='a/ash-'+a+'.jpg');$$('#ashsel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ash===a));}
 const CATBG=[['#000','#fffaf4','#ff4a26'],['linear-gradient(135deg,#ff7a2b,#ff4a26)','#0b0908','#0b0908'],['#000','#fffaf4','#ff4a26'],['#fffaf4','#0b0908','#ff4a26']];
-const AVTS={f:{ash1:4.36,ash2:21.76,ash3:35.46},m:{ash1:4.33,ash2:21.76,ash3:35.40}};let AVT=AVTS.f;
+const AVTS={f:{ash1:4.36,ash2:22.5,ash3:35.46,u:1.77},m:{ash1:4.33,ash2:22.5,ash3:35.40,u:1.86}};let AVT=AVTS.f;const YT=22.97,DT=23.44,UT=23.9;let ydState=0;
 function syncAsh(t){$$('video.av').forEach(v=>{const k2=v.dataset.av,win=k2==='ash4'?T.ash4:k2==='ash3'?T.ash3:T[k2],show=!!win&&t>=win[0]&&t<win[1];v.style.visibility=show?'visible':'hidden';
-  if(!show){if(!v.paused)v.pause();return;}const t0=k2==='ash4'?T.ash4[0]:AVT[k2],want=Math.max(0,t-t0);
-  if(Math.abs(v.currentTime-want)>.2){try{v.currentTime=want;}catch(e){}}if(S.playing&&v.paused){const p=v.play();p&&p.catch(()=>{});}else if(!S.playing&&!v.paused)v.pause();});}
+  if(!show){if(!v.paused)v.pause();return;}const t0=k2==='ash4'?T.ash4[0]:AVT[k2];let want=Math.max(0,t-t0);let hold=false;if(k2==='ash2'){if(t<DT)want=Math.min(t-22.5,.9);else if(t<UT){want=.9;hold=true;}else want=AVT.u+(t-UT);if(t>=22.5+.9&&t<UT)hold=true;}
+  if(Math.abs(v.currentTime-want)>.2){try{v.currentTime=want;}catch(e){}}if(S.playing&&!hold&&v.paused){const p=v.play();p&&p.catch(()=>{});}else if((!S.playing||hold)&&!v.paused)v.pause();});
+ const yd=$('#yd'),on=t>=YT-.05&&t<UT+.1;yd.style.visibility=on?'visible':'hidden';const st=t<YT?0:t<DT?1:t<UT+.1?2:0;if(st!==ydState){if(st===0){$('#ydY').className='';$('#ydD').className='';}if(st>=1&&ydState<1){$('#ydY').className='on';hit();}if(st===2){if(!$('#ydY').className)$('#ydY').className='on';$('#ydD').className='on';hit();}ydState=st;}}
+function hit(){if(!S.playing)return;const f=$('#ydf');f.className='';void f.offsetWidth;f.className='on';const sg=$('#stage');if(sg&&!S.rm){sg.classList.remove('shake');void sg.offsetWidth;sg.classList.add('shake');}}
 function render(t){const rm=S.rm,sc=(a,b,p)=>rm?1:mix(a,b,p),isB=S.ver==='B';
   for(const n in L)vis(L[n],on(n,t));
   /* B · cold open: the two entries trade places on every beat, each with its maker's name */
