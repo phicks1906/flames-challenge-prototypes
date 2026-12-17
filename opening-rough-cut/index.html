@@ -150,6 +150,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--flame-hot);outl
 #L-cats.moment .bar{top:auto;bottom:138px;height:6px}
 #L-cats.moment .ix{display:none}
 </style>
+<style>body.embed #rv,body.embed #skip,body.embed #start .note{display:none!important}</style>
 </head>
 <body>
 <div id="rv" role="region" aria-label="Review controls (not part of the product)">
@@ -319,7 +320,7 @@ function frame(now){const dt=(now-S.last)/1000;S.last=now;
     if(S.t>=END){finish(true);}else render(S.t);}
   requestAnimationFrame(frame);}
 function clearStage(){$$('video.av').forEach(v=>{v.style.visibility='hidden';if(!v.paused)v.pause();});for(const n in L)vis(L[n],false);RK.forEach(e=>vis(e,false));CH.forEach(e=>vis(e,false));vis($('#ca'),false);vis($('#cb'),false);vis($('#chimg'),false);vis($('#chvid'),false);vis($('#slam'),false);vis(L.cold.querySelector('.vs'),false);vis($('#big'),false);$('#cap span').style.visibility='hidden';vis($('#ttl'),false);vis($('#paused'),false);}
-function finish(hit){S.playing=false;S.ended=true;clearStage();
+function finish(hit){S.playing=false;S.ended=true;clearStage();if(EMBED){try{parent.postMessage({fc:'opening-done'},'*')}catch(e){}}
   if(hit&&!S.rm){const f=$('#flash');f.style.transition='none';f.style.opacity=.9;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0;});}
   if(!hit)au.pause();                      // skip: stop the music; natural end: let the last hit ring out
   $('#end').hidden=false;$('#sc').textContent='Hand-off';$('#tm').textContent=`0:${Math.min(S.t,END).toFixed(1).padStart(4,'0')}`;$('#replay').focus({preventScroll:true});}
@@ -346,7 +347,7 @@ $$('[data-ph]').forEach(b=>b.onclick=()=>{$('#phn').textContent='Placeholder: in
 document.addEventListener('keydown',e=>{if(e.key===' '&&S.started&&!S.ended&&e.target===document.body){e.preventDefault();pause(S.playing);}});
 // load both scores into memory so they can be scrubbed and restarted on any host
 for(const v of ['A','B'])fetch(V[v].score).then(r=>r.ok?r.blob():Promise.reject()).then(bl=>{S.blob[v]=URL.createObjectURL(bl);if(S.ver===v&&!S.started)au.src=S.blob[v];}).catch(()=>{});
-setAsh('f');setVer('B');S.last=performance.now();requestAnimationFrame(frame);
+const QP=new URLSearchParams(location.search);var EMBED=QP.get('embed')==='1';if(EMBED)document.body.classList.add('embed');setAsh(QP.get('ash')==='m'?'m':'f');setVer('B');S.last=performance.now();requestAnimationFrame(frame);
 window.__S=S;window.__seek=seek;window.__setVer=setVer;window.__V=V;
 </script>
 </body>
