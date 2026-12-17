@@ -145,7 +145,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--flame-hot);outl
 </head>
 <body>
 <div id="rv" role="region" aria-label="Review controls (not part of the product)">
-  <div class="r" style="justify-content:center;font-weight:700;line-height:1.35;text-align:center;padding:3px 0">Rough cut · female Ash · temporary music (not approved) · clips 2 and 3 are older-stage stand-ins · no footage yet</div><div id="versel" hidden></div><div id="ashsel" hidden></div>
+  <div class="r" style="justify-content:center;font-weight:700;text-align:center;padding:2px 0">Rough cut · temporary music (not approved) · no footage yet</div><div class="r"><div id="versel" hidden></div><div class="seg" id="ashsel"><button data-ash="f">Ash F</button><button data-ash="m">Ash M</button></div></div>
   <div class="r"><span class="tm" id="tm">0:00.0</span><input type="range" id="scrub" min="0" max="42.7" step="0.05" value="0" aria-label="Scrub through the opening"><span class="sc" id="sc">Not started</span><button class="tg" id="rm" aria-pressed="false">Less motion</button><button class="tg" id="restart">Restart</button></div>
   <div id="catsel" hidden></div>
   <p>Ash's real recordings and voice are in. Line 11 is left out until a verified Champion exists. Category words have no footage yet. Light Chasers entries are staging test entries.</p>
@@ -204,7 +204,7 @@ const V={
    [33.6,37.2,"Qualify in your category. Compete for a Championship."],[37.8,39.3,"You've seen what it takes."],[39.7,41.2,"Pick the best. Or be the best."],[41.5,42.6,"Your call."]],
   BIG:[[19.6,B(13),'Who decides?','mid'],[23.2,24.7,'You do.','low'],[41.5,B(23,3),'Your call.','low']]},
  /* B · Intense — 22 bars: competition in the first second, categories on the beat, fast cuts, a build into the invitation */
- B:{score:'a/mix-f.mp3',END:B(22,3),
+ B:{score:'a/mix-'+((new URLSearchParams(location.search).get('ash')==='m')?'m':'f')+'.mp3',END:B(22,3),
   T:{cold:[B(1),B(2)],diag:[B(2),B(3)],logo:[B(3),B(3,2)],ash1:[B(3,2),B(6)],cats:[B(6),B(8)],a:[B(8),B(9)],b:[B(9),B(10)],split:[B(10),B(13)],ash2:[B(13),B(15)],win:[B(15),B(16)],ranks:[B(16),B(17)],champ:[B(17),B(18)],plate:[B(18),B(20)],ash3:[B(20),B(21)],pick:[B(21),B(21,2)],be:[B(21,2),B(22,1)],ash4:[B(22,1),B(22,3)]},
   SC:[['Cold open',0],['Ash',B(3)],['Categories',B(6)],['The contest',B(8)],['Who decides',B(11)],['The rise',B(15)],['Invitation',B(20)],['Climax',B(21)]],
   LINES:[[4.9,8.7,"I'm Ash. This is FlamesChallenge. Keep your eyes on them."],[9.6,13.0,"Whatever you're good at, someone here thinks they're better."],[13.4,15.6,"Same challenge. Two answers."],[17.1,18.5,"They both want it."],[19.3,20.6,"Who decides?"],
@@ -238,9 +238,9 @@ $('#chvid').addEventListener('loadedmetadata',()=>{if(S.started&&!S.ended)render
 const on=(n,t)=>T[n]&&t>=T[n][0]&&t<T[n][1],vis=(e,v)=>e.style.visibility=v?'visible':'hidden',sw=()=>$('#stage').clientWidth;
 const mk=list=>list.map(c=>{if(!c.src)return null;const v=/\.(mp4|webm|mov)$/i.test(c.src),e=document.createElement(v?'video':'img');e.src=c.src;e.className='cm';if(v){e.muted=true;e.playsInline=true;e.preload='auto';}L.cats.insertBefore(e,L.cats.firstChild);return e;});
 const CM8=mk(CONFIG.categories),CM4=mk(CONFIG.moments);
-function setAsh(a){S.ash=a;$$('[data-ashimg]').forEach(i=>i.src='a/ash-'+a+'.jpg');$$('#ashsel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ash===a));}
+function setAsh(a){const ch=S.ash!==a;S.ash=a;AVT=AVTS[a];$$('video.av').forEach(v=>{const src='a/'+v.dataset.av+'-'+a+'.mp4';if(!v.src.endsWith(src))v.src=src;});V.B.score='a/mix-'+a+'.mp3';if(ch&&S.ver==='B'){S.blob.B=null;fetch(V.B.score).then(r=>r.blob()).then(bl=>{S.blob.B=URL.createObjectURL(bl);if(!S.started)au.src=S.blob.B;}).catch(()=>{});setVer('B');}$$('[data-ashimg]').forEach(i=>i.src='a/ash-'+a+'.jpg');$$('#ashsel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ash===a));}
 const CATBG=[['#000','#fffaf4','#ff4a26'],['linear-gradient(135deg,#ff7a2b,#ff4a26)','#0b0908','#0b0908'],['#000','#fffaf4','#ff4a26'],['#fffaf4','#0b0908','#ff4a26']];
-const AVT={ash1:4.36,ash2:21.81,ash3:35.45};
+const AVTS={f:{ash1:4.36,ash2:21.76,ash3:35.46},m:{ash1:4.33,ash2:21.76,ash3:35.40}};let AVT=AVTS.f;
 function syncAsh(t){$$('video.av').forEach(v=>{const k2=v.dataset.av,win=k2==='ash4'?T.ash4:k2==='ash3'?T.ash3:T[k2],show=!!win&&t>=win[0]&&t<win[1];v.style.visibility=show?'visible':'hidden';
   if(!show){if(!v.paused)v.pause();return;}const t0=k2==='ash4'?T.ash4[0]:AVT[k2],want=Math.max(0,t-t0);
   if(Math.abs(v.currentTime-want)>.2){try{v.currentTime=want;}catch(e){}}if(S.playing&&v.paused){const p=v.play();p&&p.catch(()=>{});}else if(!S.playing&&!v.paused)v.pause();});}
