@@ -37,7 +37,7 @@ for bar, c in [(4, Dm), (5, Bb)]:
 chord(B(3, 2), ST, [38, 50, 57], 70, BAR * .5 + BT * 2)
 # Bars 6-7: categories, one word per beat — a stab per beat, rising line on top
 top = [62, 64, 65, 67, 69, 70, 72, 74]
-for i in range(8):
+for i in range(1, 8):
     base = Dm if i < 4 else (Bb if i < 6 else C)
     chord(B(6, i), BR, base, 112 + i, .2); note(B(6, i), TP, top[i] + 12 - 12, 100 + i * 3, .2)
 # Bars 8-9: the contest — driving strings ostinato + brass on 1 and 3
