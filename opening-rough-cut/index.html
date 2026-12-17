@@ -216,12 +216,12 @@ const V={
   BIG:[[19.6,B(13),'Who decides?','mid'],[23.2,24.7,'You do.','low'],[41.5,B(23,3),'Your call.','low']]},
  /* B · Intense — 22 bars: competition in the first second, categories on the beat, fast cuts, a build into the invitation */
  B:{score:'a/mix-'+((new URLSearchParams(location.search).get('ash')==='m')?'m':'f')+'.mp3',END:B(22,3),
-  T:{cold:[B(1),B(2)],diag:[B(2),B(3)],logo:[B(3),B(3,2)],ash1:[B(3,2),B(6,1)],cats:[B(6,1),B(8)],a:[B(8),B(9)],b:[B(9),B(10)],split:[B(10),B(13)],ash2:[B(13),B(15)],win:[B(15),B(16)],ranks:[B(16),B(17)],champ:[B(17),B(18)],plate:[B(18),B(20)],ash3:[B(20),B(21)],pick:[B(21),B(21,2)],be:[B(21,2),B(22,1)],ash4:[B(22,1),B(22,3)]},
+  T:{cold:[B(1),B(2)],diag:[B(2),B(3)],logo:[B(3),B(3,2)],ash1:[B(3,2),B(6,1)],cats:[B(6,1),B(8)],a:[B(8),B(9)],b:[B(9),B(10)],split:[B(10),B(13)],ash2:[B(13),B(15)],win:[B(15),B(16)],ranks:[B(16),B(17)],champ:[B(17),B(18)],plate:[B(18),B(20)],ash3:[B(20),B(21)],pick:[B(21),B(21,2)],be:[B(21,2),B(22,3)]},
   SC:[['Cold open',0],['Ash',B(3)],['Categories',B(6)],['The contest',B(8)],['Who decides',B(11)],['The rise',B(15)],['Invitation',B(20)],['Climax',B(21)]],
   LINES:[[4.75,9.65,"I'm Ash. This is FlamesChallenge. Real people. Real competition."],[9.9,13.2,"Whatever you're good at, someone here thinks they're better."],[13.4,15.4,"Same challenge. Two takes."],[17.1,18.5,"They both want it."],[19.3,20.6,"Who decides?"],
    [23.9,26.2,"Unless you'd rather take them on yourself."],[26.3,27.0,"Win."],[27.4,29.7,"Stack the wins. Feed the fire."],
    [30.2,33.9,"Qualify in your category. Compete for a Championship."],[35.8,37.3,"You've seen what it takes."],[37.5,38.4,"Pick the best."],[38.44,39.75,"Or be the best."]],
-  BIG:[[19.3,B(13),'Who decides?','mid'],[B(21),B(21,2),'Pick the\nbest.','mid'],[B(21,2),B(22,1),'Or be the\nbest.','mid']]}};
+  BIG:[[19.3,B(13),'Who decides?','mid'],[B(21),B(21,2),'Pick the\nbest.','mid'],[B(21,2),B(22,3),'Or be the\nbest.','mid']]}};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const au=$('#au'),S={ver:'B',t:0,playing:false,started:false,ended:false,ash:'f',rm:matchMedia('(prefers-reduced-motion:reduce)').matches,cc:true,last:0,audioOK:true,sync:0,blob:{},cats:8};
@@ -325,6 +325,7 @@ function clearStage(){$$('video.av').forEach(v=>{v.style.visibility='hidden';if(
 function finish(hit){S.playing=false;S.ended=true;clearStage();if(EMBED){try{parent.postMessage({fc:'opening-done'},'*')}catch(e){}}
   if(hit&&!S.rm){const f=$('#flash');f.style.transition='none';f.style.opacity=.9;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0;});}
   if(!hit)au.pause();                      // skip: stop the music; natural end: let the last hit ring out
+  if(EMBED)return;                         // inside the app: no hand-off placeholder, the app takes over from black
   $('#end').hidden=false;$('#sc').textContent='Hand-off';$('#tm').textContent=`0:${Math.min(S.t,END).toFixed(1).padStart(4,'0')}`;$('#replay').focus({preventScroll:true});}
 function begin(at=0){S.started=true;S.ended=false;S.t=at;S.playing=true;$('#start').hidden=true;$('#end').hidden=true;vis($('#paused'),false);
   try{au.currentTime=at;}catch(e){}const p=au.play();if(p)p.then(()=>{S.audioOK=true;}).catch(()=>{S.audioOK=false;$('#snd').textContent='Sound unavailable';});render(at);}
