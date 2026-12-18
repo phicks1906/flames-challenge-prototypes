@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Public page — design review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--ink:#FFF4DC;--q:#cbbca9;--blue:#2E8BFF;--orange:#FF6A1A;--red:#E8271B;--yellow:#FFC629;--gold:#ffc857}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--ink);font:500 15px/1.4 'DM Sans',system-ui,sans-serif}
+.A{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.pg{position:relative;min-height:100%;overflow:hidden}
+.tabs{position:fixed;z-index:50;top:calc(var(--st) + 8px);left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(0,0,0,.6);padding:5px;border-radius:99px;border:1px solid rgba(255,255,255,.15);font:800 12px 'DM Sans'}
+.tabs a{color:#cbbca9;text-decoration:none;padding:6px 12px;border-radius:99px}.tabs a.on{background:var(--ink);color:#140805}
+.wm{display:flex;align-items:center;gap:8px;font:800 13px 'DM Sans';letter-spacing:.18em}
+.wm img{width:34px}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--ink);color:#140805;font:400 22px Anton;text-transform:uppercase;letter-spacing:.02em;box-shadow:6px 6px 0 var(--orange)}
+.btn2{display:block;width:100%;padding:14px;border-radius:14px;border:1.5px solid rgba(255,244,220,.5);background:rgba(0,0,0,.25);color:var(--ink);font:800 15px 'DM Sans';margin-top:14px}
+.lnk{display:block;margin:14px auto 0;background:none;border:0;color:var(--ink);font:700 14px 'DM Sans';text-decoration:underline;text-underline-offset:3px}
+.lnk b{font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font:800 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase}
+.pill.v{background:var(--orange);color:#fff}.pill.v i{width:7px;height:7px;border-radius:50%;background:#fff;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+/* the real-competition card */
+.me{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,200,87,.45);background:#120c08;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.me .pair{position:relative;display:grid;grid-template-columns:1fr 1fr;height:170px}
+.me .pair div{background-size:cover;background-position:center}
+.me .pair::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,6,4,.9))}
+.me .vs{position:absolute;left:50%;top:50%;width:64px;transform:translate(-50%,-58%);z-index:2;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+.me .nm{position:absolute;bottom:8px;z-index:2;font:800 12px 'DM Sans'}.me .nm.l{left:12px}.me .nm.r{right:12px}
+.me .tx{padding:12px 14px 14px}
+.me .t{font-size:24px;line-height:1.05;margin-top:7px}
+.me .s{font:600 13px 'DM Sans';color:var(--q);margin-top:5px}
+/* A: stage */
+.va{background:#050302}
+.va .bg{position:absolute;inset:0;background:url(cn-assets/v1/stage/cn-plate-host.jpg) center 60%/cover;filter:brightness(1.45)}
+.va .bg::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 22%,rgba(255,198,120,.28),transparent 70%),linear-gradient(rgba(5,3,2,.2),rgba(5,3,2,0) 30%,rgba(5,3,2,.88) 62%,#050302)}
+.va .in{position:relative;padding:calc(var(--st) + 64px) 22px calc(var(--sb) + 26px);display:flex;flex-direction:column;min-height:100vh}
+.va .crest{width:118px;margin:0 auto;display:block;filter:drop-shadow(0 10px 30px rgba(255,160,60,.35))}
+.va h1{font-size:50px;line-height:.98;text-align:center;margin-top:14px;text-shadow:0 4px 20px rgba(0,0,0,.7)}
+.va h1 em{font-style:normal;color:var(--yellow)}
+.va .sub{text-align:center;color:var(--q);font:600 16px 'DM Sans';margin:10px 0 22px}
+.va .me{margin-top:auto}
+.va .act{margin-top:18px}
+/* B: live first */
+.vb{background:#050302}
+.vb .hero{position:relative;height:58vh;min-height:430px}
+.vb .hero .pair{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.vb .hero .pair div{background-size:cover;background-position:center}
+.vb .hero .pair div:first-child{clip-path:polygon(0 0,100% 0,82% 100%,0 100%);width:118%}
+.vb .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),transparent 22%,transparent 55%,#050302)}
+.vb .vs{position:absolute;left:50%;top:46%;width:96px;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.vb .top{position:absolute;z-index:3;left:18px;right:18px;top:calc(var(--st) + 60px);display:flex;justify-content:space-between;align-items:center}
+.vb .cap{position:absolute;z-index:3;left:20px;right:20px;bottom:18px}
+.vb .cap .t{font-size:40px;line-height:1;margin-top:8px}
+.vb .cap .s{font:600 14px 'DM Sans';color:var(--q);margin-top:6px}
+.vb .low{position:relative;padding:8px 22px calc(var(--sb) + 26px)}
+.vb h1{font-size:34px;line-height:1.02}
+.vb h1 em{font-style:normal;color:var(--yellow)}
+.vb .sub{color:var(--q);font:600 15px 'DM Sans';margin:8px 0 18px}
+/* C: Ash welcomes */
+.vc{background:#050302}
+.vc .bg{position:absolute;inset:0;background:url(cn-assets/v1/stage/cn-plate-host.jpg) center 60%/cover;filter:brightness(1.35)}
+.vc .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,3,2,.25),rgba(5,3,2,0) 25%,rgba(5,3,2,.1) 42%,rgba(5,3,2,.92) 64%,#050302)}
+.vc .in{position:relative;padding:calc(var(--st) + 64px) 22px calc(var(--sb) + 26px);display:flex;flex-direction:column;min-height:100vh}
+.vc .say{display:flex;gap:12px;align-items:center;margin-top:auto;background:rgba(10,6,4,.78);border:1px solid rgba(255,244,220,.14);border-radius:16px;padding:12px 14px;font:600 15px/1.4 'DM Sans';backdrop-filter:blur(8px)}
+.vc .say img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 18%;border:2px solid var(--orange);flex:none}.vc .say b{display:block;font:800 11px 'DM Sans';letter-spacing:.14em;color:var(--orange);margin-bottom:3px}
+.vc h1{font-size:44px;line-height:1}
+.vc h1 em{font-style:normal;color:var(--yellow)}
+.vc .me{margin-top:14px}.vc .me .pair{height:120px}
+.vc .act{margin-top:16px}
+.note{position:fixed;z-index:60;left:10px;bottom:calc(var(--sb) + 6px);font:700 10px 'DM Sans';color:rgba(255,244,220,.45);letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="tabs"><a href="?v=a" id="ta">A · Stage</a><a href="?v=b" id="tb">B · Live</a><a href="?v=c" id="tc">C · Ash</a></div>
+<div id="root"></div>
+<div class="note">SAMPLE CHALLENGE AND NAMES</div>
+<script>
+const v=(new URLSearchParams(location.search).get('v')||'a').toLowerCase();document.getElementById('t'+v)?.classList.add('on');
+const ME={title:'Paint the sunset',cat:'Art',a:'Devon C.',b:'Maya R.',ia:'bout-assets/s1.jpg',ib:'bout-assets/s2.jpg',votes:212,ends:'9:00 PM'};
+const card=(h)=>`<div class="me"><div class="pair"><div style="background-image:url(${ME.ia})"></div><div style="background-image:url(${ME.ib})"></div><img class="vs" src="bout-assets/vs-medallion.png" alt=""><span class="nm l">${ME.a}</span><span class="nm r">${ME.b}</span></div><div class="tx"><span class="pill v"><i></i>Voting now · Main event</span><div class="A t">${ME.title}</div><div class="s">${ME.votes} votes so far · ends ${ME.ends}</div></div></div>`;
+const act=`<div class="act"><button class="btn">Join FlamesChallenge</button><button class="btn2">Look around first</button><button class="lnk">I have an account. <b>Sign in</b></button></div>`;
+const R=document.getElementById('root');
+if(v==='b'){R.innerHTML=`<div class="pg vb"><div class="hero"><div class="pair"><div style="background-image:url(${ME.ia})"></div><div style="background-image:url(${ME.ib})"></div></div><img class="vs" src="bout-assets/vs-medallion.png" alt="">
+  <div class="top"><div class="wm"><img src="bout-assets/crowned-f.png" alt="">FLAMESCHALLENGE</div><span class="pill v"><i></i>Voting now</span></div>
+  <div class="cap"><div class="s" style="color:#ffb27a;font-weight:800;letter-spacing:.1em">MAIN EVENT · ${ME.cat.toUpperCase()}</div><div class="A t">${ME.title}</div><div class="s">${ME.a} vs ${ME.b} · ${ME.votes} votes so far</div></div></div>
+  <div class="low"><h1 class="A">Pick the best.<br><em>Or be the best.</em></h1><div class="sub">Real people compete in art, music, comedy and more. You decide who wins.</div>${act.replace('<div class="act">','<div>')}</div></div>`}
+else if(v==='c'){R.innerHTML=`<div class="pg vc"><div class="bg"></div><div class="in"><div class="wm"><img src="bout-assets/crowned-f.png" alt="">FLAMESCHALLENGE</div>
+  <h1 class="A" style="margin-top:auto">Pick the best.<br><em>Or be the best.</em></h1><div class="say" style="margin-top:14px"><img src="bout-assets/ash-f-1.jpg" alt=""><div><b>ASH · YOUR HOST</b>Real people, real competition. ${ME.votes} people are deciding this one right now.</div></div>${card()}${act}</div></div>`}
+else{R.innerHTML=`<div class="pg va"><div class="bg"></div><div class="in"><img class="crest" src="bout-assets/crowned-f.png" alt="FlamesChallenge">
+  <h1 class="A">Pick the best.<br><em>Or be the best.</em></h1><div class="sub">Real people compete. You decide who wins.</div>${card()}${act}</div></div>`}
+</script>
+</body>
+</html>
