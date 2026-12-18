@@ -9,13 +9,14 @@
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #f{position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 44px);width:100%;height:calc(100% - env(safe-area-inset-top) - 44px);border:0}
 .tabs{position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translateX(-50%);display:flex;gap:3px;background:rgba(0,0,0,.82);padding:4px;border-radius:99px;border:1px solid rgba(255,255,255,.2);font:800 11px system-ui,sans-serif;white-space:nowrap}
-.tabs a{color:#cbbca9;text-decoration:none;padding:6px 9px;border-radius:99px}.tabs a.on{background:#FFF4DC;color:#140805}
+.tabs a{color:#cbbca9;text-decoration:none;padding:6px 7px;border-radius:99px}.tabs a.on{background:#FFF4DC;color:#140805}
 </style>
 </head>
 <body>
 <iframe id="f" src="app.html?sample=1&nointro=1"></iframe>
-<div class="tabs"><a href="?v=month" id="tmonth">All month</a><a href="?v=week" id="tweek">Final week</a><a href="?v=night" id="tnight">The night</a><a href="?v=after" id="tafter">After</a></div>
+<div class="tabs"><a href="?v=month" id="tmonth">Month: strip ✕</a><a href="?v=chip" id="tchip">Month: chip</a><a href="?v=week" id="tweek">Final week</a><a href="?v=night" id="tnight">The night</a><a href="?v=after" id="tafter">After</a></div>
 <script>
+try{localStorage.setItem('fc_ga_seen','1')}catch(e){}
 const v=new URLSearchParams(location.search).get('v')||'month';document.getElementById('t'+v).classList.add('on');
 const CSS=`
 .cnx-strip{position:absolute;z-index:30;left:10px;right:10px;top:calc(var(--st) + 42px);display:flex;align-items:center;gap:10px;padding:7px 8px 7px 8px;border-radius:14px;background:linear-gradient(100deg,rgba(40,26,8,.92),rgba(14,9,5,.9));border:1px solid rgba(255,200,87,.55);box-shadow:0 6px 20px rgba(0,0,0,.45);font:600 12.5px/1.25 'DM Sans',sans-serif;color:#FFF4DC;text-align:left}
@@ -54,19 +55,32 @@ const CSS=`
 .cnx-night .cnx-go2{margin-top:16px;display:block;text-align:center;padding:14px;border-radius:14px;background:#FFF4DC;color:#140805;font:400 20px Anton,sans-serif;text-transform:uppercase;box-shadow:6px 6px 0 #d99a2b}
 .cnx-night .cnx-dn{text-align:center;font:700 12px 'DM Sans';color:#a8998a;margin-top:12px}
 
-#tag{display:none!important}`;
+#tag{display:none!important}
+.cnx-strip .cnx-sx{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#d9cdbd;font:700 13px 'DM Sans';border:1px solid rgba(255,244,220,.2)}
+.cnx-chip{position:absolute;z-index:31;left:50%;top:calc(var(--st) + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 7px;border-radius:99px;background:linear-gradient(180deg,rgba(40,26,8,.95),rgba(14,9,5,.92));border:1px solid rgba(255,200,87,.6);box-shadow:0 0 14px rgba(255,200,87,.22);font-family:'DM Sans',sans-serif;color:#FFF4DC;white-space:nowrap}
+.cnx-chip img{width:18px}.cnx-chip .cnx-c1{font:800 9px/1 'DM Sans';letter-spacing:.12em;color:#ffc857;text-transform:uppercase}.cnx-chip .cnx-c2{font:700 11px/1.1 'DM Sans'}
+.cnx-chip .cnx-dot{width:7px;height:7px;border-radius:50%;background:#ffc857;box-shadow:0 0 8px #ffc857}
+.cnx-sheet{position:absolute;z-index:60;left:0;right:0;bottom:0;padding:18px 18px calc(var(--sb) + 90px);border-radius:22px 22px 0 0;background:#15100c;border-top:1px solid rgba(255,200,87,.4);font-family:'DM Sans',sans-serif;color:#FFF4DC;box-shadow:0 -20px 50px rgba(0,0,0,.6)}
+.cnx-sheet .cnx-k{font:800 10px 'DM Sans';letter-spacing:.15em;color:#ffc857;text-transform:uppercase}
+.cnx-sheet .cnx-t2{font:400 28px/1 Anton,sans-serif;text-transform:uppercase;margin-top:4px}
+.cnx-sheet .cnx-p{font:600 14px/1.4 'DM Sans';color:#d9cdbd;margin-top:8px}.cnx-sheet .cnx-p b{color:#ffc857}
+.cnx-sheet .cnx-r{display:flex;gap:8px;margin-top:14px}.cnx-sheet .cnx-r div{flex:1;text-align:center;padding:11px 0;border-radius:12px;font:800 13px 'DM Sans';border:1px solid rgba(255,200,87,.55);color:#ffc857}.cnx-sheet .cnx-r div:first-child{background:#FFF4DC;color:#140805;border-color:#FFF4DC;font:400 17px Anton,sans-serif;text-transform:uppercase;box-shadow:4px 4px 0 #d99a2b}`;
 const fr=document.getElementById('f');
 fr.onload=()=>{const go=()=>{const d=fr.contentDocument,w=fr.contentWindow;const main=d.querySelector('#home .hp.main2');if(!main||!d.fonts)return setTimeout(go,200);
   ['#tabA','#fv','#gaOk','#tieSheet'].forEach(s=>{const e=d.querySelector(s);if(e)(s==='#tieSheet'?e.classList.remove('on'):e.remove())});
   const st=d.createElement('style');st.textContent=CSS;d.head.appendChild(st);
-  const mine=t=>t&&t.closest&&t.closest('.cnx-week,.cnx-strip');
+  const mine=t=>t&&t.closest&&t.closest('.cnx-week,.cnx-strip,.cnx-chip,.cnx-sheet');
   ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click'].forEach(tp=>w.addEventListener(tp,ev=>{const m=mine(ev.target);if(!m)return;ev.stopImmediatePropagation();if(tp==='click'){const x=ev.target.closest('.cnx-x');if(x&&x.__go)x.__go();else if(m.__go)m.__go()}},true));
   const ui=main.querySelector('.gx-ui'),push=(px)=>{ui.style.setProperty('--cnx-push',px+'px');['.gx-who.l','.gx-who.r','.gx-trk'].forEach(s=>{const e=ui.querySelector(s);if(e)e.classList.add('cnx-push')})};
   const F='bout-assets/crowned-f.png';
   if(v==='month'||v==='after'){const s=d.createElement('div');s.className='cnx-strip';
-    s.innerHTML=v==='month'?`<img src="${F}" alt=""><div class="cnx-t"><div class="cnx-h">Championship Night · Tue, Jan 5</div><div class="cnx-l"><span class="cnx-me">You're 3rd in Art.</span> Top 3 go.</div></div><div class="cnx-go">Standings</div>`
+    s.innerHTML=v==='month'?`<img src="${F}" alt=""><div class="cnx-t"><div class="cnx-h">Championship Night · Jan 5</div><div class="cnx-l"><span class="cnx-me">You're 3rd in Art.</span> Top 3 go.</div></div><div class="cnx-go">Standings</div><div class="cnx-sx cnx-x">✕</div>`
       :`<img src="${F}" alt=""><div class="cnx-t"><div class="cnx-h">Championship Night replay</div><div class="cnx-l">Maya R., Jordan R. and Sam B. crowned</div></div><div class="cnx-go">Watch</div>`;
-    ui.appendChild(s);push(50)}
+    ui.appendChild(s);push(50);if(v==='month')s.querySelector('.cnx-x').__go=()=>{s.remove();push(0)}}
+  if(v==='chip'){const c=d.createElement('div');c.className='cnx-chip';c.innerHTML=`<img src="bout-assets/crown.png" alt=""><div><div class="cnx-c1">Championship Night</div><div class="cnx-c2">Tue, Jan 5</div></div><span class="cnx-dot"></span>`;
+    c.__go=()=>{if(d.querySelector('.cnx-sheet'))return;const sh=d.createElement('div');sh.className='cnx-sheet';
+      sh.innerHTML=`<div class="cnx-k">Championship Night · Tue, Jan 5 · 8 PM ET</div><div class="cnx-t2">You're in the running</div><div class="cnx-p">You're <b>3rd in Art</b> this month. The top 3 in each category go to Championship Night, where Ash crowns the champions.</div><div class="cnx-r"><div>See standings</div><div class="cnx-x">Close</div></div>`;
+      sh.querySelector('.cnx-x').__go=()=>sh.remove();sh.__go=()=>{};main.appendChild(sh)};ui.appendChild(c)}
   if(v==='week'){const s=d.createElement('div');s.className='cnx-week';
     s.innerHTML=`<div class="cnx-x" title="Hide">✕</div><div class="cnx-k">Championship Night · Tue, Jan 5 · 8 PM ET</div><div class="cnx-row"><div class="cnx-tt">Three champions.<br>One night.</div><div class="cnx-cd"><div><div class="cnx-n">3</div><div class="cnx-u">DAYS</div></div><div><div class="cnx-n">07</div><div class="cnx-u">HRS</div></div><div><div class="cnx-n">41</div><div class="cnx-u">MIN</div></div></div></div><div class="cnx-fn">Finalists set in Art, Photography and Comedy · <span class="cnx-em">you follow one</span></div><div class="cnx-bt"><div class="cnx-b1">Remind me</div><div class="cnx-b2">Add to calendar</div></div>`;
     ui.appendChild(s);const rows=['.gx-who.l','.gx-who.r','.gx-trk'].map(q=>ui.querySelector(q)).filter(Boolean);rows.forEach(e=>e.style.visibility='hidden');
