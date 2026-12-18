@@ -28,13 +28,13 @@ const CSS=`
 .cnx-week::before{content:'';position:absolute;inset:0;background:url(cn-assets/v1/stage/cn-plate-trophy.jpg) center 42%/cover;filter:brightness(.7)}
 .cnx-week::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,4,.94) 30%,rgba(10,6,4,.55) 70%,rgba(10,6,4,.85))}
 .cnx-week>*{position:relative;z-index:1}
-.cnx-week .cnx-k{font:800 10px 'DM Sans';letter-spacing:.15em;color:#ffc857;text-transform:uppercase}
+.cnx-week .cnx-x{position:absolute;z-index:2;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,244,220,.25);background:rgba(0,0,0,.5);color:#FFF4DC;font:700 15px 'DM Sans';display:grid;place-items:center;cursor:pointer}.cnx-week .cnx-k{padding-right:34px;font:800 10px 'DM Sans';letter-spacing:.15em;color:#ffc857;text-transform:uppercase}
 .cnx-week .cnx-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:3px}
 .cnx-week .cnx-tt{font:400 26px/1 Anton,sans-serif;text-transform:uppercase;color:#fff3cf}
-.cnx-week .cnx-cd{display:flex;gap:10px;text-align:center}.cnx-week .cnx-cd .cnx-n{display:block;font:400 26px/1 Anton,sans-serif;color:#fff3cf}.cnx-week .cnx-cd .cnx-u{font:800 8.5px 'DM Sans';letter-spacing:.12em;color:#ff9a3d}
-.cnx-week .cnx-fn{font:600 12px 'DM Sans';color:#d9cdbd;margin-top:6px}.cnx-week .cnx-fn .cnx-em{font-style:normal;color:#ffb27a;font-weight:800}
+.cnx-week .cnx-cd{display:flex;gap:10px;text-align:center}.cnx-week .cnx-cd .cnx-n{display:block;font:400 26px/1 Anton,sans-serif;color:#fff3cf}.cnx-week .cnx-cd .cnx-u{font:800 8.5px 'DM Sans';letter-spacing:.12em;color:#ffc857}
+.cnx-week .cnx-fn{font:600 12px 'DM Sans';color:#d9cdbd;margin-top:6px}.cnx-week .cnx-fn .cnx-em{font-style:normal;color:#ffc857;font-weight:800}
 .cnx-week .cnx-bt{display:flex;gap:8px;margin-top:9px}
-.cnx-week .cnx-bt .cnx-b1{flex:1.3;text-align:center;padding:9px 0;border-radius:10px;background:#FFF4DC;color:#140805;font:400 16px Anton,sans-serif;text-transform:uppercase;box-shadow:4px 4px 0 #FF6A1A}
+.cnx-week .cnx-bt .cnx-b1{flex:1.3;text-align:center;padding:9px 0;border-radius:10px;background:#FFF4DC;color:#140805;font:400 16px Anton,sans-serif;text-transform:uppercase;box-shadow:4px 4px 0 #d99a2b}
 .cnx-week .cnx-bt .cnx-b2{flex:1;text-align:center;padding:9px 0;border-radius:10px;border:1px solid rgba(255,200,87,.6);color:#ffc857;font:800 12.5px 'DM Sans';font-style:normal}
 .cnx-push{transform:translateY(var(--cnx-push));transition:none}
 .hp.cnx-night{position:relative;background:#050302;overflow:hidden;color:#FFF4DC;font-family:'DM Sans',sans-serif}
@@ -42,13 +42,13 @@ const CSS=`
 .cnx-night .cnx-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,3,2,.45),rgba(5,3,2,0) 30%,rgba(5,3,2,.2) 60%,#050302)}
 .cnx-night .cnx-in{position:absolute;inset:0;padding:calc(var(--st) + 52px) 18px 96px;display:flex;flex-direction:column}
 .cnx-night .cnx-k{text-align:center;font:800 11px 'DM Sans';letter-spacing:.18em;color:#ffc857;text-transform:uppercase}
-.cnx-night .cnx-pl{align-self:center;margin-top:8px;padding:6px 13px;border-radius:99px;background:#FF6A1A;color:#fff;font:800 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase}
+.cnx-night .cnx-pl{align-self:center;margin-top:8px;padding:6px 13px;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#d99a2b);color:#2a1700;box-shadow:0 0 18px rgba(255,200,87,.35);font:800 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase}
 .cnx-night h2{margin:auto 0 0;text-align:center;font:400 40px/1 Anton,sans-serif;text-transform:uppercase;background:linear-gradient(180deg,#fff6cf 10%,#ffc857 60%,#d08a22);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.8))}
 .cnx-night .cnx-wh{text-align:center;font:600 14px 'DM Sans';color:#d9cdbd;margin-top:8px}
 .cnx-night .cnx-fl{margin-top:14px;border-top:1px solid rgba(255,244,220,.1)}
 .cnx-night .cnx-fr{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,244,220,.1)}
 .cnx-night .cnx-fr .cnx-c{flex:1;font:400 19px Anton,sans-serif;text-transform:uppercase}
-.cnx-night .cnx-fr .cnx-y{font:800 11px 'DM Sans';color:#ffb27a;padding:4px 8px;border-radius:99px;border:1px solid rgba(255,154,61,.5)}
+.cnx-night .cnx-fr .cnx-y{font:800 11px 'DM Sans';color:#ffc857;padding:4px 8px;border-radius:99px;border:1px solid rgba(255,200,87,.5)}
 .cnx-night .cnx-av{display:flex}.cnx-night .cnx-av .cnx-a{width:30px;height:30px;border-radius:50%;border:2px solid #050302;margin-left:-7px;object-fit:cover;background:#3a2516;display:grid;place-items:center;font:800 10px 'DM Sans';font-style:normal}
 .cnx-night .cnx-av>*:first-child{margin-left:0}
 .cnx-night .cnx-go2{margin-top:16px;display:block;text-align:center;padding:14px;border-radius:14px;background:#FFF4DC;color:#140805;font:400 20px Anton,sans-serif;text-transform:uppercase;box-shadow:6px 6px 0 #d99a2b}
@@ -59,6 +59,8 @@ const fr=document.getElementById('f');
 fr.onload=()=>{const go=()=>{const d=fr.contentDocument,w=fr.contentWindow;const main=d.querySelector('#home .hp.main2');if(!main||!d.fonts)return setTimeout(go,200);
   ['#tabA','#fv','#gaOk','#tieSheet'].forEach(s=>{const e=d.querySelector(s);if(e)(s==='#tieSheet'?e.classList.remove('on'):e.remove())});
   const st=d.createElement('style');st.textContent=CSS;d.head.appendChild(st);
+  const mine=t=>t&&t.closest&&t.closest('.cnx-week,.cnx-strip');
+  ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click'].forEach(tp=>w.addEventListener(tp,ev=>{const m=mine(ev.target);if(!m)return;ev.stopImmediatePropagation();if(tp==='click'){const x=ev.target.closest('.cnx-x');if(x&&x.__go)x.__go();else if(m.__go)m.__go()}},true));
   const ui=main.querySelector('.gx-ui'),push=(px)=>{ui.style.setProperty('--cnx-push',px+'px');['.gx-who.l','.gx-who.r','.gx-trk'].forEach(s=>{const e=ui.querySelector(s);if(e)e.classList.add('cnx-push')})};
   const F='bout-assets/crowned-f.png';
   if(v==='month'||v==='after'){const s=d.createElement('div');s.className='cnx-strip';
@@ -66,8 +68,12 @@ fr.onload=()=>{const go=()=>{const d=fr.contentDocument,w=fr.contentWindow;const
       :`<img src="${F}" alt=""><div class="cnx-t"><div class="cnx-h">Championship Night replay</div><div class="cnx-l">Maya R., Jordan R. and Sam B. crowned</div></div><div class="cnx-go">Watch</div>`;
     ui.appendChild(s);push(50)}
   if(v==='week'){const s=d.createElement('div');s.className='cnx-week';
-    s.innerHTML=`<div class="cnx-k">Championship Night · Tue, Jan 5 · 8 PM ET</div><div class="cnx-row"><div class="cnx-tt">Three champions.<br>One night.</div><div class="cnx-cd"><div><div class="cnx-n">3</div><div class="cnx-u">DAYS</div></div><div><div class="cnx-n">07</div><div class="cnx-u">HRS</div></div><div><div class="cnx-n">41</div><div class="cnx-u">MIN</div></div></div></div><div class="cnx-fn">Finalists set in Art, Photography and Comedy · <span class="cnx-em">you follow one</span></div><div class="cnx-bt"><div class="cnx-b1">Remind me</div><div class="cnx-b2">Add to calendar</div></div>`;
-    ui.appendChild(s);['.gx-who.l','.gx-who.r','.gx-trk'].forEach(q=>{const e=ui.querySelector(q);if(e)e.style.visibility='hidden'})}
+    s.innerHTML=`<div class="cnx-x" title="Hide">✕</div><div class="cnx-k">Championship Night · Tue, Jan 5 · 8 PM ET</div><div class="cnx-row"><div class="cnx-tt">Three champions.<br>One night.</div><div class="cnx-cd"><div><div class="cnx-n">3</div><div class="cnx-u">DAYS</div></div><div><div class="cnx-n">07</div><div class="cnx-u">HRS</div></div><div><div class="cnx-n">41</div><div class="cnx-u">MIN</div></div></div></div><div class="cnx-fn">Finalists set in Art, Photography and Comedy · <span class="cnx-em">you follow one</span></div><div class="cnx-bt"><div class="cnx-b1">Remind me</div><div class="cnx-b2">Add to calendar</div></div>`;
+    ui.appendChild(s);const rows=['.gx-who.l','.gx-who.r','.gx-trk'].map(q=>ui.querySelector(q)).filter(Boolean);rows.forEach(e=>e.style.visibility='hidden');
+    const strip=()=>{const t=d.createElement('div');t.className='cnx-strip';t.innerHTML=`<img src="${F}" alt=""><div class="cnx-t"><div class="cnx-h">Championship Night · in 3 days</div><div class="cnx-l">Tue, Jan 5 · 8 PM ET · finalists set</div></div><div class="cnx-go">Open</div>`;t.__go=()=>{t.remove();ui.appendChild(s);rows.forEach(e=>e.style.visibility='hidden')};return t};
+    const block=el=>['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click'].forEach(t=>el.addEventListener(t,ev=>ev.stopPropagation()));block(s);
+    s.querySelector('.cnx-x').__go=()=>{s.remove();const t=strip();ui.appendChild(t);rows.forEach(e=>e.style.visibility='')};
+    push(50)}
   if(v==='night'){const p=d.createElement('div');p.className='hp cnx-night';
     const row=(c,a,y)=>`<div class="cnx-fr"><div class="cnx-c">${c}</div>${y?'<div class="cnx-y">You follow one</div>':''}<div class="cnx-av">${a.map(x=>`<div class="cnx-a">${x}</div>`).join('')}</div></div>`;
     p.innerHTML=`<div class="cnx-bg"></div><div class="cnx-in"><div class="cnx-k">Championship Night · January</div><div class="cnx-pl">Starts in 20 minutes</div><h2>The champions are<br>crowned tonight</h2><div class="cnx-wh">Tue, Jan 5 · 8:00 PM ET · hosted by Ash</div><div class="cnx-fl">${row('Art',['MR','DC','TS'])}${row('Photography',['JR','AL','KW'],1)}${row('Comedy',['SB','PN'])}</div><div class="cnx-go2">Open Championship Night</div><div class="cnx-dn">Swipe up for the Main event</div></div>`;
