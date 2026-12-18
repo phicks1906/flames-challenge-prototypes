@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Share poster — design review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script src="vendor/qrcode.js"></script>
+<style>
+  body{margin:0;background:#0b0807;color:#FFF4DC;font:500 15px/1.4 'DM Sans',system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 18px) 16px 40px}
+  h1{font:400 30px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:0 0 6px}
+  .sub{color:#d9cdbd;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1100px}
+  figure{margin:0}
+  figure img{width:100%;aspect-ratio:9/16;border-radius:14px;display:block;background:#1b130e;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  figcaption{font:700 13px 'DM Sans';margin-top:8px;color:#d9cdbd}
+  #big{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}
+  #big.on{display:flex}
+  #big img{max-width:96vw;max-height:92vh;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>Share poster</h1>
+<p class="sub">Design for review. Four stages, sample work and names. Tap a poster to see it full size.</p>
+<div class="grid" id="g"></div>
+<div id="big"><img alt=""></div>
+<script>
+const W=1080,H=1920,F={blue:'#2E8BFF',orange:'#FF6A1A',red:'#E8271B',yellow:'#FFC629',white:'#FFF4DC'};
+const SAMPLES=[
+ {k:'entries',label:'Taking entries, no entries yet',cat:'Dance',title:'Show your best moves',stage:'Enter by Fri 5:00 PM',cta:'Scan to enter',img:null},
+ {k:'entry',label:'My entry, voting now',cat:'Dance',title:'Show your best moves',stage:'Voting now · ends Sun 8:00 PM',cta:'Scan to watch & vote',img:'bout-assets/dance/hiphop.jpg',who:'Sample Member',rank:'blaze'},
+ {k:'vote',label:'Challenge, voting now',cat:'Dance',title:'Best footwork in one take',stage:'Voting now · 13 votes so far',cta:'Scan to watch & vote',img:'bout-assets/dance/salsa.jpg'},
+ {k:'result',label:'Result',cat:'Dance',title:'Show your best moves',stage:'Winner',cta:'Scan to see the result',img:'bout-assets/dance/ballet.jpg',who:'Sample Member',rank:'inferno'}];
+const load=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function cover(ctx,img,x,y,w,h,fy=.35){const k=Math.max(w/img.width,h/img.height),iw=img.width*k,ih=img.height*k;ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)*fy,iw,ih)}
+function wrap(ctx,t,maxW){const words=t.split(/\s+/),lines=[];let l='';for(const w of words){const n=l?l+' '+w:w;if(ctx.measureText(n).width>maxW&&l){lines.push(l);l=w}else l=n}if(l)lines.push(l);return lines}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function qr(ctx,url,x,y,s){const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),pad=26,c=(s-pad*2)/n;ctx.fillStyle='#fff';rr(ctx,x,y,s,s,28);ctx.fill();ctx.fillStyle='#120a06';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))ctx.fillRect(Math.floor(x+pad+k*c),Math.floor(y+pad+r*c),Math.ceil(c),Math.ceil(c))}
+async function poster(s){
+  const [img,stage,fmark,rank]=await Promise.all([load(s.img),load('cn-assets/v1/stage/cn-plate-host.jpg'),load('bout-assets/crowned-f.png'),load(s.rank?`bout-assets/rank-${s.rank}.png`:null)]);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+  ctx.fillStyle='#0b0807';ctx.fillRect(0,0,W,H);
+  const accent=s.k==='entries'?F.blue:s.k==='result'?F.yellow:F.orange;
+  if(img){cover(ctx,img,0,0,W,H,.3)}else if(stage){cover(ctx,stage,0,0,W,H,.6);ctx.fillStyle='rgba(11,8,7,.35)';ctx.fillRect(0,0,W,H);if(fmark){const fw=480;ctx.drawImage(fmark,(W-fw)/2,300,fw,fw*fmark.height/fmark.width)}}
+  // layout from the bottom up
+  const qs=280,qy=H-qs-96;
+  ctx.font="132px Anton";let tf=132,lines=wrap(ctx,s.title.toUpperCase(),W-144);if(lines.length>2){tf=104;ctx.font=tf+"px Anton";lines=wrap(ctx,s.title.toUpperCase(),W-144).slice(0,3)}
+  const lh=tf*1.0,whoH=s.who?104:0,stageH=s.k!=='result'?72:0,gap=56;
+  const stageY=qy-gap-(stageH?14:0),whoY=stageY-stageH-whoH,titleBottom=whoY-(whoH?18:4),titleTop=titleBottom-lh*lines.length,catY=titleTop-18;
+  // heat glow + fade to stage black behind the text
+  let g=ctx.createRadialGradient(W/2,H,40,W/2,H,W);g.addColorStop(0,accent+'55');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const fadeTop=Math.max(0,(catY-260)/H);
+  g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(11,8,7,.6)');g.addColorStop(.12,'rgba(11,8,7,0)');g.addColorStop(fadeTop,'rgba(11,8,7,0)');g.addColorStop(Math.min(.98,fadeTop+.16),'rgba(11,8,7,.9)');g.addColorStop(1,'#0b0807');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // top: crowned F + stage pill
+  if(fmark&&img){const fw=120;ctx.drawImage(fmark,64,92,fw,fw*fmark.height/fmark.width)}
+  ctx.font="800 30px 'DM Sans'";const kick=(s.k==='entries'?'Taking entries':s.k==='result'?'Final result':'Voting now').toUpperCase();
+  const kw=ctx.measureText(kick).width+56;ctx.fillStyle=accent;rr(ctx,W-64-kw,112,kw,64,32);ctx.fill();ctx.fillStyle=s.k==='result'?'#140805':'#fff';ctx.textBaseline='middle';ctx.fillText(kick,W-64-kw+28,145);
+  // category + title
+  ctx.textBaseline='alphabetic';ctx.fillStyle=F.white;ctx.font="800 32px 'DM Sans'";ctx.globalAlpha=.78;ctx.fillText((s.cat+' challenge').toUpperCase(),72,catY);ctx.globalAlpha=1;
+  ctx.font=tf+"px Anton";ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=24;let y=titleTop+lh*.88;for(const l of lines){ctx.fillText(l,68,y);y+=lh}ctx.shadowBlur=0;
+  // who
+  if(s.who){const cy=whoY+whoH/2,ini=s.who.split(' ').map(w=>w[0]).join('').slice(0,2);ctx.fillStyle='#2a1a12';ctx.beginPath();ctx.arc(116,cy,44,0,7);ctx.fill();ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.stroke();ctx.fillStyle=F.white;ctx.font="800 34px 'DM Sans'";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ini,116,cy+2);ctx.textAlign='left';
+    ctx.font="800 48px 'DM Sans'";const t=(s.k==='result'?'Won by ':'')+s.who;ctx.fillText(t,184,cy+2);const nx=184+ctx.measureText(t).width+14;if(rank)ctx.drawImage(rank,nx,cy-42,84,84);ctx.textBaseline='alphabetic'}
+  if(stageH){ctx.font="700 44px 'DM Sans'";ctx.fillStyle=accent===F.blue?'#8cc2ff':'#ffb27a';ctx.fillText(s.stage,72,stageY)}
+  // bottom: scan code + address + line
+  qr(ctx,'https://flameschallenge.com/?c=sample-'+s.k,72,qy,qs);
+  const tx=72+qs+44;ctx.fillStyle=F.white;ctx.font="800 48px 'DM Sans'";ctx.fillText(s.cta,tx,qy+96);ctx.font="500 36px 'DM Sans'";ctx.globalAlpha=.8;ctx.fillText('flameschallenge.com',tx,qy+152);ctx.globalAlpha=1;
+  ctx.font="400 40px Anton";ctx.fillStyle=accent;ctx.fillText('PICK THE BEST. OR BE THE BEST.',tx,qy+236);
+  return cv.toDataURL('image/jpeg',.9)}
+(async()=>{try{await Promise.all([document.fonts.load('132px Anton'),document.fonts.load("800 48px 'DM Sans'"),document.fonts.load("700 44px 'DM Sans'"),document.fonts.load("500 38px 'DM Sans'")])}catch(e){}
+  const g=document.getElementById('g');for(const s of SAMPLES){const u=await poster(s);const f=document.createElement('figure');f.innerHTML=`<img alt="${s.label}" src="${u}"><figcaption>${s.label}</figcaption>`;f.onclick=()=>{const b=document.getElementById('big');b.querySelector('img').src=u;b.classList.add('on')};g.appendChild(f)}
+  document.getElementById('big').onclick=e=>e.currentTarget.classList.remove('on')})();
+</script>
+</body>
+</html>
