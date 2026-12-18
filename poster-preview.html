@@ -44,7 +44,7 @@ async function poster(s){
   const accent=s.k==='entries'?F.blue:s.k==='result'?F.yellow:F.orange;
   if(img){cover(ctx,img,0,0,W,H,.3)}else if(stage){ctx.filter='brightness(1.55) saturate(1.1)';cover(ctx,stage,0,0,W,H,.55);ctx.filter='none';const sp=ctx.createRadialGradient(W/2,560,20,W/2,560,520);sp.addColorStop(0,'rgba(255,198,120,.30)');sp.addColorStop(1,'rgba(255,198,120,0)');ctx.fillStyle=sp;ctx.fillRect(0,0,W,H);if(fmark){const fw=460;ctx.drawImage(fmark,(W-fw)/2,330,fw,fw*fmark.height/fmark.width)}}
   // layout from the bottom up
-  const qs=280,qy=H-qs-96;
+  const qs=196,qy=H-qs-112;
   ctx.font="132px Anton";let tf=132,lines=wrap(ctx,s.title.toUpperCase(),W-144);if(lines.length>2){tf=104;ctx.font=tf+"px Anton";lines=wrap(ctx,s.title.toUpperCase(),W-144).slice(0,3)}
   const lh=tf*1.0,whoH=s.who?104:0,stageH=s.k!=='result'?72:0,gap=56;
   const stageY=qy-gap-(stageH?14:0),whoY=stageY-stageH-whoH,titleBottom=whoY-(whoH?18:4),titleTop=titleBottom-lh*lines.length,catY=titleTop-18;
@@ -65,8 +65,8 @@ async function poster(s){
   if(stageH){ctx.font="700 44px 'DM Sans'";ctx.fillStyle=accent===F.blue?'#8cc2ff':'#ffb27a';ctx.fillText(s.stage,72,stageY)}
   // bottom: scan code + address + line
   qr(ctx,'https://flameschallenge.com/?c=sample-'+s.k,72,qy,qs);
-  const tx=72+qs+44;ctx.fillStyle=F.white;ctx.font="800 48px 'DM Sans'";ctx.fillText(s.cta,tx,qy+96);ctx.font="500 36px 'DM Sans'";ctx.globalAlpha=.8;ctx.fillText('flameschallenge.com',tx,qy+152);ctx.globalAlpha=1;
-  ctx.font="400 40px Anton";ctx.fillStyle=accent;ctx.fillText('PICK THE BEST. OR BE THE BEST.',tx,qy+236);
+  const tx=72+qs+40;ctx.fillStyle=F.white;ctx.font="800 64px 'DM Sans'";ctx.fillText('flameschallenge.com',tx,qy+62);ctx.font="700 36px 'DM Sans'";ctx.globalAlpha=.78;ctx.fillText(s.cta.replace('Scan to','Scan or visit to'),tx,qy+122);ctx.globalAlpha=1;
+  ctx.font="400 34px Anton";ctx.fillStyle=accent;ctx.fillText('PICK THE BEST. OR BE THE BEST.',tx,qy+190);
   return cv.toDataURL('image/jpeg',.9)}
 (async()=>{try{await Promise.all([document.fonts.load('132px Anton'),document.fonts.load("800 48px 'DM Sans'"),document.fonts.load("700 44px 'DM Sans'"),document.fonts.load("500 38px 'DM Sans'")])}catch(e){}
   const g=document.getElementById('g');for(const s of SAMPLES){const u=await poster(s);const f=document.createElement('figure');f.innerHTML=`<img alt="${s.label}" src="${u}"><figcaption>${s.label}</figcaption>`;f.onclick=()=>{const b=document.getElementById('big');b.querySelector('img').src=u;b.classList.add('on')};g.appendChild(f)}
