@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Public page and Championship Night — design review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--ink:#FFF4DC;--q:#cbbca9;--blue:#2E8BFF;--orange:#FF6A1A;--red:#E8271B;--yellow:#FFC629;--gold:#ffc857}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#050302;color:var(--ink);font:500 15px/1.4 'DM Sans',system-ui,sans-serif}
+.A{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.tabs{position:fixed;z-index:50;top:calc(var(--st) + 6px);left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(0,0,0,.7);padding:4px;border-radius:99px;border:1px solid rgba(255,255,255,.15);font:800 11px 'DM Sans';white-space:nowrap}
+.tabs a{color:#cbbca9;text-decoration:none;padding:6px 10px;border-radius:99px}.tabs a.on{background:var(--ink);color:#140805}
+.note{position:fixed;z-index:60;left:10px;bottom:calc(var(--sb) + 4px);font:700 9px 'DM Sans';color:rgba(255,244,220,.4);letter-spacing:.1em}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--ink);color:#140805;font:400 22px Anton;text-transform:uppercase;letter-spacing:.02em;box-shadow:6px 6px 0 var(--orange)}
+.btn2{display:block;width:100%;padding:13px;border-radius:14px;border:1.5px solid rgba(255,244,220,.45);background:rgba(0,0,0,.25);color:var(--ink);font:800 15px 'DM Sans'}
+.lnk{background:none;border:0;color:var(--ink);font:700 14px 'DM Sans';text-decoration:underline;text-underline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font:800 11px 'DM Sans';letter-spacing:.11em;text-transform:uppercase;background:var(--orange);color:#fff}
+.pill i{width:7px;height:7px;border-radius:50%;background:#fff;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+/* public page */
+.pub{position:relative;padding:calc(var(--st) + 54px) 0 calc(var(--sb) + 18px);overflow:hidden}
+.pub::before{content:'';position:absolute;inset:0 0 auto;height:640px;background:radial-gradient(45% 22% at 12% 36%,rgba(255,170,90,.22),transparent 70%),radial-gradient(45% 22% at 88% 36%,rgba(255,170,90,.22),transparent 70%),radial-gradient(70% 40% at 50% 0,rgba(255,120,40,.18),transparent 70%);pointer-events:none}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font:800 13px 'DM Sans';letter-spacing:.2em}.brand img{width:34px}
+.pub h1{font-size:40px;line-height:.98;text-align:center;margin:10px 16px 0;text-shadow:0 4px 20px rgba(0,0,0,.6)}.pub h1 em{font-style:normal;color:var(--yellow)}
+.pub .sub{text-align:center;color:var(--q);font:600 15px 'DM Sans';margin-top:8px}
+.pub .pl{text-align:center;margin-top:12px}
+.duel{position:relative;height:218px;margin-top:12px}
+.duel .side{position:absolute;top:0;bottom:0;background-size:cover;background-position:center}
+.duel .a{left:0;width:62%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%)}
+.duel .b{right:0;width:62%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+.duel .seam{position:absolute;left:38%;width:24%;top:0;bottom:0;background:linear-gradient(to bottom right,transparent calc(50% - 2px),rgba(255,198,41,.95) 50%,transparent calc(50% + 2px));filter:drop-shadow(0 0 8px rgba(255,140,40,.9))}
+.duel::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,3,2,.35),transparent 25%,transparent 70%,rgba(5,3,2,.85));pointer-events:none}
+.duel .vs{position:absolute;left:50%;top:50%;width:84px;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 6px 18px rgba(0,0,0,.7))}
+.duel .nm{position:absolute;z-index:3;bottom:10px;font:800 14px 'DM Sans'}.duel .nm.l{left:14px}.duel .nm.r{right:14px;text-align:right}
+.duel .nm small{display:block;font:700 12px 'DM Sans';color:#ffb27a}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.votes button{padding:10px;border-radius:12px;border:1.5px solid var(--orange);background:rgba(255,106,26,.12);color:var(--ink);font:400 18px Anton;text-transform:uppercase;letter-spacing:.03em}
+.votes button+button{border-color:var(--red);background:rgba(232,39,27,.14)}
+.cnt{text-align:center;color:var(--q);font:600 13px 'DM Sans';margin-top:9px}
+.cn{position:relative;display:flex;gap:12px;align-items:center;margin:12px 16px 0;padding:8px 10px 8px 8px;border-radius:16px;border:1px solid rgba(255,200,87,.55);background:linear-gradient(100deg,#1d1307,#0d0805 70%);overflow:hidden}
+.cn::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 120% at 0 50%,rgba(255,200,87,.18),transparent 70%)}
+.cn .th{position:relative;flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#000}
+.cn .th video,.cn .th img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.cn .tx{position:relative;flex:1;min-width:0}
+.cn .k{font:800 10px 'DM Sans';letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.cn .w{font-size:18px;white-space:nowrap;line-height:1.05;margin-top:2px;color:#fff3cf}
+.cn .s{font:600 12.5px 'DM Sans';color:var(--q);margin-top:2px}
+.cn .rm{position:relative;flex:none;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,200,87,.6);background:none;color:var(--gold);font:800 12px 'DM Sans'}
+.panel{margin:12px 16px 0;padding:14px;border-radius:18px;background:rgba(255,244,220,.05);border:1px solid rgba(255,244,220,.12)}
+.panel .row2{display:flex;align-items:center;gap:12px;margin-top:14px}.panel .row2 .btn2{flex:1;padding:11px}.panel .lnk{flex:none}
+/* arena card */
+.ar{padding:calc(var(--st) + 58px) 16px calc(var(--sb) + 30px)}
+.ar .lead{font:600 13px 'DM Sans';color:var(--q);margin:0 2px 12px}
+.cnA{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,200,87,.6);background:#0b0705}
+.cnA .bg{position:absolute;inset:0;background:url(cn-assets/v1/stage/cn-plate-trophy.jpg) center 55%/cover;filter:brightness(.85)}
+.cnA .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(10,6,4,.2),rgba(10,6,4,.35) 35%,rgba(10,6,4,.95) 78%)}
+.cnA .in{position:relative;padding:16px 16px 18px;min-height:470px;display:flex;flex-direction:column}
+.cnA .top{display:flex;justify-content:space-between;align-items:center}
+.cnA .top img{width:44px}
+.cnA .gp{padding:6px 12px;border-radius:99px;background:linear-gradient(180deg,#ffd86b,#d99a2b);color:#2a1700;font:800 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase}
+.cnA .k{margin-top:auto;font:800 11px 'DM Sans';letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.cnA .t{font-size:40px;line-height:1;margin-top:4px;color:#fff3cf}
+.cnA .when{font:700 15px 'DM Sans';margin-top:6px}
+.cd{display:flex;gap:8px;margin-top:12px}
+.cd div{flex:1;text-align:center;padding:8px 0;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,200,87,.3)}
+.cd b{display:block;font:400 28px Anton;color:#fff3cf}.cd small{font:700 10px 'DM Sans';letter-spacing:.12em;color:var(--q);text-transform:uppercase}
+.fin{margin-top:14px}
+.fin .row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,244,220,.08)}
+.fin .row:first-child{border-top:0}
+.fin .cat{width:92px;font:800 11px 'DM Sans';letter-spacing:.1em;color:var(--q);text-transform:uppercase}
+.fin .avs{display:flex}.fin .avs i{width:30px;height:30px;border-radius:50%;border:2px solid #0b0705;margin-left:-6px;background:#3a2516;display:grid;place-items:center;font:800 10px 'DM Sans';font-style:normal}
+.fin .avs i:first-child{margin-left:0}
+.fin .you{margin-left:auto;font:800 11px 'DM Sans';color:var(--gold)}
+.cnA .acts{display:flex;gap:10px;margin-top:16px}
+.cnA .acts .btn{flex:1.4;font-size:19px;padding:13px}
+.cnA .acts .btn2{flex:1;font-size:14px;border-color:rgba(255,200,87,.6);color:var(--gold)}
+.ar .under{margin-top:16px;padding:14px;border-radius:16px;border:1px dashed rgba(255,244,220,.2);color:var(--q);font:600 13px 'DM Sans';text-align:center}
+.nightOn .gp{background:var(--orange);color:#fff}
+</style>
+</head>
+<body>
+<div class="tabs"><a href="?v=pub" id="tpub">Public page</a><a href="?v=week" id="tweek">Arena · that week</a><a href="?v=night" id="tnight">Arena · the night</a></div>
+<div id="root"></div>
+<div class="note">SAMPLE CHALLENGE, NAMES AND FINALISTS</div>
+<script>
+const v=(new URLSearchParams(location.search).get('v')||'pub');document.getElementById('t'+v)?.classList.add('on');
+const R=document.getElementById('root');
+const fin=[['Art',['MR','DC','TS'],false],['Photography',['JR','AL','KW'],true],['Comedy',['SB','PN'],false]];
+const finRows=fin.map(([c,a,y])=>`<div class="row"><span class="cat">${c}</span><span class="avs">${a.map(x=>`<i>${x}</i>`).join('')}</span>${y?'<span class="you">You follow one</span>':''}</div>`).join('');
+if(v==='pub'){R.innerHTML=`<div class="pub">
+  <div class="brand"><img src="bout-assets/crowned-f.png" alt="">FLAMESCHALLENGE</div>
+  <h1 class="A">Pick the best.<br><em>Or be the best.</em></h1>
+  <div class="sub">Real people compete. You decide who wins.</div>
+  <div class="pl"><span class="pill"><i></i>Voting now · Main event · Paint the sunset</span></div>
+  <div class="duel"><div class="side a" style="background-image:url(bout-assets/s1.jpg)"></div><div class="side b" style="background-image:url(bout-assets/s2.jpg)"></div><div class="seam"></div><img class="vs" src="bout-assets/vs-medallion.png" alt=""><span class="nm l">Devon C.<small>54%</small></span><span class="nm r">Maya R.<small>46%</small></span></div>
+  <div class="votes"><button>Vote Devon</button><button>Vote Maya</button></div>
+  <div class="cnt">212 votes so far · ends 9:00 PM</div>
+  <div class="cn"><div class="th"><video src="ash/f-cn01.mp4" muted autoplay loop playsinline poster="cn-assets/v1/ash-stills/cn-ash-female-still.jpg"></video></div><div class="tx"><div class="k">Championship Night</div><div class="A w">Tue, Jan 5 · 8 PM ET</div><div class="s">Watch the champions get crowned.</div></div><button class="rm">Remind me</button></div>
+  <div class="panel"><button class="btn">Join FlamesChallenge</button><div class="row2"><button class="btn2">Look around first</button><button class="lnk">Sign in</button></div></div>
+</div>`}
+else{const night=v==='night';R.innerHTML=`<div class="ar"><div class="lead">${night?'The top card in the Arena on the night:':'A card in the Arena the week before (after the Main event):'}</div>
+  <div class="cnA ${night?'nightOn':''}"><div class="bg"></div><div class="in">
+   <div class="top"><img src="bout-assets/crowned-f.png" alt=""><span class="gp">${night?'Starts in 20 minutes':'In 3 days'}</span></div>
+   <div class="k">Championship Night · January</div>
+   <div class="A t">${night?'The champions are crowned tonight':'Three champions. One night.'}</div>
+   <div class="when">Tue, Jan 5 · 8:00 PM ET · hosted by Ash</div>
+   ${night?'':'<div class="cd"><div><b>3</b><small>days</small></div><div><b>07</b><small>hours</small></div><div><b>41</b><small>min</small></div></div>'}
+   <div class="fin">${finRows}</div>
+   <div class="acts">${night?'<button class="btn">Open Championship Night</button>':'<button class="btn">Remind me</button><button class="btn2">Add to calendar</button>'}</div>
+  </div></div>
+  <div class="under">${night?'After the broadcast this becomes “Championship Night replay” with the new champions.':'Finalists are the real qualifiers once voting ends; before that the card shows “Finalists are being decided”.'}</div>
+ </div>`}
+</script>
+</body>
+</html>
