@@ -42,7 +42,7 @@ async function poster(s){
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
   ctx.fillStyle='#0b0807';ctx.fillRect(0,0,W,H);
   const accent=s.k==='entries'?F.blue:s.k==='result'?F.yellow:F.orange;
-  if(img){cover(ctx,img,0,0,W,H,.3)}else if(stage){cover(ctx,stage,0,0,W,H,.6);ctx.fillStyle='rgba(11,8,7,.35)';ctx.fillRect(0,0,W,H);if(fmark){const fw=480;ctx.drawImage(fmark,(W-fw)/2,300,fw,fw*fmark.height/fmark.width)}}
+  if(img){cover(ctx,img,0,0,W,H,.3)}else if(stage){ctx.filter='brightness(1.55) saturate(1.1)';cover(ctx,stage,0,0,W,H,.55);ctx.filter='none';const sp=ctx.createRadialGradient(W/2,560,20,W/2,560,520);sp.addColorStop(0,'rgba(255,198,120,.30)');sp.addColorStop(1,'rgba(255,198,120,0)');ctx.fillStyle=sp;ctx.fillRect(0,0,W,H);if(fmark){const fw=460;ctx.drawImage(fmark,(W-fw)/2,330,fw,fw*fmark.height/fmark.width)}}
   // layout from the bottom up
   const qs=280,qy=H-qs-96;
   ctx.font="132px Anton";let tf=132,lines=wrap(ctx,s.title.toUpperCase(),W-144);if(lines.length>2){tf=104;ctx.font=tf+"px Anton";lines=wrap(ctx,s.title.toUpperCase(),W-144).slice(0,3)}
@@ -51,7 +51,7 @@ async function poster(s){
   // heat glow + fade to stage black behind the text
   let g=ctx.createRadialGradient(W/2,H,40,W/2,H,W);g.addColorStop(0,accent+'55');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const fadeTop=Math.max(0,(catY-260)/H);
-  g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(11,8,7,.6)');g.addColorStop(.12,'rgba(11,8,7,0)');g.addColorStop(fadeTop,'rgba(11,8,7,0)');g.addColorStop(Math.min(.98,fadeTop+.16),'rgba(11,8,7,.9)');g.addColorStop(1,'#0b0807');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,img?'rgba(11,8,7,.6)':'rgba(11,8,7,.25)');g.addColorStop(.12,'rgba(11,8,7,0)');g.addColorStop(fadeTop,'rgba(11,8,7,0)');g.addColorStop(Math.min(.98,fadeTop+(img?.16:.22)),img?'rgba(11,8,7,.9)':'rgba(11,8,7,.78)');g.addColorStop(1,'#0b0807');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   // top: crowned F + stage pill
   if(fmark&&img){const fw=120;ctx.drawImage(fmark,64,92,fw,fw*fmark.height/fmark.width)}
   ctx.font="800 30px 'DM Sans'";const kick=(s.k==='entries'?'Taking entries':s.k==='result'?'Final result':'Voting now').toUpperCase();
