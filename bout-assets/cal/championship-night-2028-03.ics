@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FlamesChallenge//Championship Night//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:championship-night-2028-03@flameschallenge.com
+DTSTAMP:20261219T004738Z
+DTSTART:20280306T010000Z
+DTEND:20280306T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:February 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR

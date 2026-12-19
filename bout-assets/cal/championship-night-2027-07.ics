@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FlamesChallenge//Championship Night//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:championship-night-2027-07@flameschallenge.com
+DTSTAMP:20261219T004738Z
+DTSTART:20270706T000000Z
+DTEND:20270706T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:June 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
