@@ -1,0 +1,346 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FlamesChallenge//Championship Night//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:FlamesChallenge Championship Night
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:championship-night-2027-01@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270106T010000Z
+DTEND:20270106T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:December 2026 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-02@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270206T010000Z
+DTEND:20270206T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:January 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-03@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270306T010000Z
+DTEND:20270306T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:February 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-04@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270406T000000Z
+DTEND:20270406T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:March 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-05@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270506T000000Z
+DTEND:20270506T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:April 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-06@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270606T000000Z
+DTEND:20270606T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:May 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-07@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270706T000000Z
+DTEND:20270706T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:June 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-08@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270806T000000Z
+DTEND:20270806T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:July 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-09@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20270906T000000Z
+DTEND:20270906T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:August 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-10@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20271006T000000Z
+DTEND:20271006T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:September 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-11@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20271106T000000Z
+DTEND:20271106T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:October 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2027-12@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20271206T010000Z
+DTEND:20271206T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:November 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-01@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280106T010000Z
+DTEND:20280106T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:December 2027 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-02@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280206T010000Z
+DTEND:20280206T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:January 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-03@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280306T010000Z
+DTEND:20280306T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:February 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-04@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280406T000000Z
+DTEND:20280406T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:March 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-05@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280506T000000Z
+DTEND:20280506T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:April 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-06@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280606T000000Z
+DTEND:20280606T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:May 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-07@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280706T000000Z
+DTEND:20280706T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:June 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-08@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280806T000000Z
+DTEND:20280806T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:July 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-09@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20280906T000000Z
+DTEND:20280906T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:August 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-10@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20281006T000000Z
+DTEND:20281006T010000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:September 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-11@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20281106T010000Z
+DTEND:20281106T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:October 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:championship-night-2028-12@flameschallenge.com
+DTSTAMP:20261219T010108Z
+DTSTART:20281206T010000Z
+DTEND:20281206T020000Z
+SUMMARY:FlamesChallenge Championship Night
+DESCRIPTION:November 2028 champions are crowned. Watch in the FlamesChallenge app.
+URL:https://phicks1906.github.io/flames-challenge-staging/
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Championship Night starts in 10 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
