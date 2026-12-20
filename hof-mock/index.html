@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hall of Fame — mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#080504;color:#FFF4DC;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.A{font-family:Anton,'Bebas Neue',sans-serif;font-weight:400}
+.mockbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(8,5,4,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,244,220,.08)}
+.mockbar button{border:1px solid rgba(255,244,220,.25);background:none;color:#cfc3b3;font:700 12px 'DM Sans';padding:8px 12px;border-radius:999px}
+.mockbar button.on{background:#FFF4DC;color:#140805;border-color:#FFF4DC}
+.mocknote{text-align:center;font:600 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#8d8177;padding:8px 16px 0}
+.seg{display:flex;margin:10px 16px 0;border-bottom:1px solid rgba(255,244,220,.1)}
+.seg span{flex:1;text-align:center;padding:12px 0;font:700 12px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:#7d7168}
+.seg span.on{color:#FFF4DC;box-shadow:inset 0 -2px #F2C14E}
+/* hero */
+.hero{position:relative;height:min(150vw,640px);overflow:hidden;background:#050302}
+.plate{position:absolute;inset:40px 0 0;background:url(../cn-assets/v1/stage/cn-plate-trophy.jpg) center top/cover no-repeat;animation:breathe 7s ease-in-out infinite}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(#080504 0%,rgba(8,5,4,.7) 12%,transparent 34%,transparent 70%,#080504 100%);pointer-events:none}
+.sweep{position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 38%,rgba(255,230,170,.0) 42%,rgba(255,230,170,.22) 50%,rgba(255,230,170,0) 58%,transparent 62%);background-size:300% 100%;mix-blend-mode:screen;animation:sweep 6.5s ease-in-out 1.2s infinite}
+.halo{position:absolute;left:50%;top:44%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;background:radial-gradient(closest-side,rgba(255,200,87,.35),transparent);animation:halo 4s ease-in-out infinite;mix-blend-mode:screen}
+canvas#emb{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.ht{position:absolute;left:0;right:0;top:56px;z-index:4;text-align:center}
+.ht .k{font:700 12px 'DM Sans';letter-spacing:.32em;text-transform:uppercase;color:#F2C14E;opacity:0;animation:up .7s .2s ease-out forwards}
+.ht h1{margin-top:6px;font-size:54px;text-transform:uppercase;line-height:1;letter-spacing:.01em;color:transparent;background:linear-gradient(100deg,#b9862a 0%,#f3cf6a 30%,#fff6cf 46%,#f3cf6a 60%,#b9862a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;opacity:0;animation:up .8s .4s ease-out forwards,shine 3.2s 1.3s ease-in-out 1}
+.hs{position:relative;z-index:4;margin:-64px 24px 0;text-align:center;font:500 17px/1.45 'DM Sans';color:#e8dccb;opacity:0;animation:up .7s 1s ease-out forwards}
+/* your path */
+.path{margin:26px 16px 0;padding:16px;border-radius:16px;background:linear-gradient(160deg,rgba(242,193,78,.12),rgba(255,244,220,.03));border:1px solid rgba(242,193,78,.28);display:flex;align-items:center;gap:14px;opacity:0;animation:up .7s 1.3s ease-out forwards}
+.path .l{font:700 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:#bfa77a}
+.path .v{margin-top:4px;font:600 15px 'DM Sans';color:#d8cdbf}.path .v b{font:400 26px Anton;color:#FFF4DC;margin-right:4px}
+.bar{margin-top:10px;height:6px;border-radius:6px;background:rgba(255,244,220,.1);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#b9862a,#f3cf6a,#fff6cf);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+.path img{width:58px;height:58px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 12px rgba(242,193,78,.45))}
+/* ladder */
+.lad{position:relative;margin:30px 16px 0;padding-left:0}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}
+.lh b{font:400 24px Anton;letter-spacing:.01em;text-transform:uppercase}.lh span{font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#8d8177}
+.rail{position:absolute;left:37px;top:64px;bottom:44px;width:2px;background:rgba(242,193,78,.18);border-radius:2px;overflow:hidden}
+.rail i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#f3cf6a,#b9862a);box-shadow:0 0 10px #f3cf6a;transition:height 2.2s cubic-bezier(.3,.8,.2,1)}
+.rung{position:relative;display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,244,220,.07);opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rung.in{opacity:1;transform:none}
+.ins{position:relative;width:76px;height:76px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,78,.22),transparent 72%)}
+.ins img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.ins img.legend{transform:scale(1.2)}
+.rung.in .ins img{animation:pop .7s cubic-bezier(.2,.9,.3,1.4) both}
+.rung .tx{flex:1;min-width:0}
+.rung .tx b{display:block;font:400 26px/1 Anton;letter-spacing:.01em;text-transform:uppercase;color:#F2C14E}
+.rung .tx small{display:block;margin-top:5px;font:700 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:#bfa77a}
+.who{display:flex;align-items:center;flex:0 0 auto}
+.who .op{font:600 13px 'DM Sans';color:#8d8177;border:1px dashed rgba(242,193,78,.35);padding:6px 10px;border-radius:999px}
+.who .av{width:38px;height:38px;border-radius:50%;margin-left:-10px;border:2px solid #080504;display:flex;align-items:center;justify-content:center;font:400 17px Anton;color:#140805;background:linear-gradient(150deg,#fff6cf,#f3cf6a 40%,#b9862a)}
+.who .av:first-child{margin-left:0}
+.who .n{margin-left:8px;font:700 13px 'DM Sans';color:#e8dccb}
+.how{display:block;margin:26px auto 40px;background:none;border:0;color:#a99c8c;font:600 15px 'DM Sans';letter-spacing:.04em}
+.notes{margin:0 16px 60px;padding:16px;border-radius:14px;border:1px dashed rgba(255,244,220,.2);font:500 14px/1.5 'DM Sans';color:#bfb3a3}
+.notes b{color:#FFF4DC}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes sweep{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+@keyframes halo{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ht .k,.ht h1,.hs,.path,.rung{opacity:1!important;transform:none!important}}
+</style></head><body>
+<div class="mockbar"><button class="on" data-s="empty">Today: no inductees</button><button data-s="full">With members (preview)</button></div>
+<div class="mocknote" id="mn">Mock · real artwork · not built</div>
+<div class="seg"><span>This month</span><span class="on">Hall of Fame</span></div>
+<div class="hero"><div class="plate"></div><div class="halo"></div><div class="sweep"></div><canvas id="emb"></canvas>
+<div class="ht"><div class="k">Champions forever</div><h1 class="A">Hall of Fame</h1></div></div>
+<div class="hs">Win 10 Championship titles and your name stays here.</div>
+<div class="path"><div style="flex:1"><div class="l">Your path</div><div class="v"><b id="pt">0</b><span id="pv">titles · 10 to Legend</span></div><div class="bar"><i id="pb"></i></div></div><img src="../bout-assets/rank-legend.png" alt=""></div>
+<div class="lad"><div class="lh"><b>The ranks</b><span>Earned for good</span></div><div class="rail"><i id="rail"></i></div><div id="rungs"></div></div>
+<button class="how">How the title race works</button>
+<div class="notes"><b>What this mock changes</b><br>• The trophy glows and a light passes over it; embers rise. The title shines once when you arrive.<br>• "Win 10 titles" said once, not twice.<br>• One ladder replaces the tier row plus four big "?" boxes. Each rank is one row; empty ranks say "First seat open".<br>• All four insignia the same size (Legend's artwork had extra padding).<br>• The gold rail fills up to your rank; the ranks rise in from Legend up.<br>• Tapping a rank with members would list them.</div>
+<script>
+const T=[['G.O.A.T.',40,'goat'],['Immortal',30,'immortal'],['Icon',20,'icon'],['Legend',10,'legend']];
+const FULL={legend:['M','D','J','A','R'],icon:['N'],immortal:[],goat:[]};
+let state='empty';
+function draw(){const full=state==='full';const me=full?14:0;const next=T.slice().reverse().find(t=>me<t[1]);
+ document.getElementById('pt').textContent=me;document.getElementById('pv').textContent=(me===1?'title':'titles')+(next?' · '+(next[1]-me)+' to '+next[0]:'');
+ document.querySelector('.path img').src='../bout-assets/rank-'+(next?next[2]:'goat')+'.png';
+ const pb=document.getElementById('pb');pb.style.width='0';setTimeout(()=>pb.style.width=Math.max(3,Math.round(me/(next?next[1]:40)*100))+'%',50);
+ document.getElementById('mn').textContent=full?'Mock · preview members and titles, not real':'Mock · real artwork · not built';
+ document.getElementById('rungs').innerHTML=T.map(([n,t,k])=>{const m=full?FULL[k]:[];const who=m.length?m.slice(0,4).map(c=>`<span class="av">${c}</span>`).join('')+(m.length>4?`<span class="n">+${m.length-4}</span>`:`<span class="n">${m.length===1?'1 member':''}</span>`):`<span class="op">First seat open</span>`;
+  return `<div class="rung" data-k="${k}"><div class="ins"><img class="${k}" src="../bout-assets/rank-${k}.png" alt=""></div><div class="tx"><b>${n}</b><small>${t}+ titles</small></div><div class="who">${who}</div></div>`}).join('');
+ const rs=[...document.querySelectorAll('.rung')].reverse();rs.forEach((r,i)=>setTimeout(()=>r.classList.add('in'),1500+i*260));
+ const rail=document.getElementById('rail');rail.style.transition='none';rail.style.height='0';
+ const lvl=full?(me>=20?2:me>=10?1:0):0;setTimeout(()=>{rail.style.transition='';rail.style.height=(lvl/3*100||4)+'%'},1700)}
+document.querySelectorAll('.mockbar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mockbar button').forEach(x=>x.classList.toggle('on',x===b));state=b.dataset.s;draw()});
+draw();
+/* embers */
+(()=>{const c=document.getElementById('emb'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let W,H,P=[];const dpr=Math.min(2,devicePixelRatio||1);
+function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+function add(){P.push({x:W*(.25+Math.random()*.5),y:H*(.55+Math.random()*.35),r:.6+Math.random()*1.8,vy:.25+Math.random()*.6,vx:(Math.random()-.5)*.25,a:0,life:0,max:220+Math.random()*200})}
+for(let i=0;i<26;i++){add();P[i].life=Math.random()*200}
+(function f(){x.clearRect(0,0,W,H);if(P.length<34&&Math.random()<.35)add();P=P.filter(p=>p.life<p.max);for(const p of P){p.life++;p.y-=p.vy;p.x+=p.vx+Math.sin(p.life/30)*.15;const t=p.life/p.max;p.a=t<.15?t/.15:1-(t-.15)/.85;x.globalAlpha=p.a*.85;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,'rgba(255,236,180,1)');g.addColorStop(.35,'rgba(255,190,90,.6)');g.addColorStop(1,'rgba(255,140,40,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(f)})()})();
+</script></body></html>
