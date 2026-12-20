@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Days-voted rewards — mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#080504;color:#FFF4DC;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.A{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.bar{position:sticky;top:0;z-index:30;padding:calc(env(safe-area-inset-top) + 8px) 12px 10px;background:rgba(8,5,4,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,244,220,.08)}
+.bar .l{text-align:center;font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#8d8177;margin-bottom:8px}
+.days{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.days button{border:1px solid rgba(255,244,220,.25);background:none;color:#cfc3b3;font:800 13px 'DM Sans';padding:7px 11px;border-radius:999px}.days button.on{background:#FFF4DC;color:#140805;border-color:#FFF4DC}
+.wrap{max-width:430px;margin:0 auto}
+/* profile hero */
+.hero{position:relative;height:420px;overflow:hidden;background:#120c08 url(../bout-assets/dance/salsa.jpg) center 30%/cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,rgba(8,5,4,.92) 92%)}
+.frame{position:absolute;inset:0;z-index:2;pointer-events:none;display:none}
+.r14 .frame{display:block}
+.frame::before{content:'';position:absolute;inset:0;padding:3px;border-radius:0 0 28px 28px;background:conic-gradient(from var(--a),#E8271B,#FF7A2E,#FFC629,#FFF4DC,#FFC629,#FF7A2E,#E8271B);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;filter:drop-shadow(0 0 8px rgba(255,122,46,.8))}
+.frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:radial-gradient(60% 100% at 50% 100%,rgba(255,106,26,.35),transparent 70%);animation:flick 1.6s ease-in-out infinite alternate}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}@keyframes flick{0%{opacity:.6}100%{opacity:1}}
+.hero .in{position:absolute;left:0;right:0;bottom:22px;z-index:3;text-align:center}
+.pav{position:relative;display:inline-block;width:104px;height:104px}
+.pav .face{position:absolute;inset:6px;border-radius:50%;background:#6b3a22;display:flex;align-items:center;justify-content:center;font:400 44px Anton;color:#FFF4DC;box-shadow:0 0 0 3px #120c08}
+.ring{position:absolute;inset:-4px;border-radius:50%;display:none}
+.r100 .ring{display:block;background:conic-gradient(from var(--a),#E8271B,#FF7A2E,#FFC629,#FFF4DC,#8EC3FF,#FFF4DC,#FFC629,#FF7A2E,#E8271B);animation:spin 3s linear infinite;-webkit-mask:radial-gradient(closest-side,transparent 84%,#000 86%);mask:radial-gradient(closest-side,transparent 84%,#000 86%);filter:drop-shadow(0 0 10px rgba(255,150,60,.9))}
+.emb{position:absolute;inset:-30px;pointer-events:none;display:none}.r100 .emb{display:block}
+.emb i{position:absolute;bottom:30%;width:4px;height:4px;border-radius:50%;background:#FFD48a;box-shadow:0 0 6px #FF9a3a;animation:rise 2.4s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+.nm{display:block;margin-top:12px;font-size:44px;line-height:1;color:#FFF4DC;text-shadow:0 3px 16px rgba(0,0,0,.8)}
+.r60 .fn{color:transparent!important;background:linear-gradient(90deg,#E8271B,#FF7A2E,#FFC629,#FFF4DC,#FFC629,#FF7A2E,#E8271B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:flow 3.5s linear infinite;text-shadow:none;filter:drop-shadow(0 2px 8px rgba(255,90,20,.45))}
+@keyframes flow{to{background-position:300% 0}}
+.sub{margin-top:6px;font:700 12px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#bfa77a}
+.plq{display:none;margin:16px 16px 0;padding:14px 16px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1b2a3d,#0e1622 55%,#22344a);border:1px solid rgba(142,195,255,.45);align-items:center;gap:14px}
+.r365 .plq{display:flex}.plq::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(200,230,255,.28) 50%,transparent 60%);background-size:300% 100%;animation:sw 4s ease-in-out infinite}
+@keyframes sw{0%{background-position:120% 0}70%,100%{background-position:-60% 0}}
+.plq b{display:block;font-size:30px;color:#dcebff;line-height:1}.plq span{display:block;margin-top:6px;font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#9fbde0}.plq img{width:40px;filter:hue-rotate(185deg) saturate(1.2) brightness(1.2)}
+.look{display:none;margin:16px 16px 0;padding:12px 14px;border-radius:14px;border:1px dashed rgba(255,244,220,.25);font:600 13.5px 'DM Sans';color:#cfc3b3}.look b{color:#FFF4DC}.r7 .look{display:block}
+/* in lists */
+.sec{margin:26px 16px 0}.sec h3{font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#8d8177;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid rgba(255,244,220,.07);font:600 15px 'DM Sans'}.row i{width:18px;color:#F2C14E;font-style:normal;font-weight:800}.row .a{position:relative;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 16px Anton;color:#FFF4DC}.row .s{margin-left:auto;font-weight:800;color:#cfc3b3}
+.row .a .ring{inset:-3px}.me{background:rgba(255,244,220,.05);border-radius:12px}
+.cmt{display:flex;gap:10px;padding:10px 0}.cmt .a{position:relative;width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font:400 15px Anton}.cmt b{font:700 14px 'DM Sans'}.cmt p{font:500 14px/1.4 'DM Sans';color:#d8cdbf}
+.why{margin:28px 16px 60px;padding:14px;border-radius:14px;border:1px dashed rgba(255,244,220,.2);font:500 14px/1.55 'DM Sans';color:#bfb3a3}.why b{color:#FFF4DC}
+.unl{margin:18px 16px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font:600 13.5px 'DM Sans';color:#a99c8c}.unl .k{font:800 13px 'DM Sans';color:#8d8177}.unl .got{color:#FFF4DC}.unl .got.k{color:#FF7A2E}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="bar"><div class="l">Days voted — tap to see what's unlocked · mock</div><div class="days">
+<button data-d="0">0</button><button data-d="7">7</button><button data-d="14">14</button><button data-d="30">30</button><button data-d="60">60</button><button data-d="100">100</button><button data-d="365" class="on">365</button></div></div>
+<div class="wrap" id="W">
+ <div class="hero"><div class="frame"></div><div class="in"><span class="pav"><span class="ring"></span><span class="face">P</span><span class="emb"><i style="left:20%;animation-delay:0s"></i><i style="left:45%;animation-delay:.8s"></i><i style="left:70%;animation-delay:1.6s"></i><i style="left:85%;animation-delay:.4s"></i><i style="left:30%;animation-delay:2s"></i></span></span><b class="nm A fn">Paul H.</b><div class="sub" id="dv">365 days voted</div></div></div>
+ <div class="plq"><div><b class="A">A year of votes</b><span>365 days voted · since Dec 2026</span></div></div>
+ <div class="look"><b>Flame look</b> unlocked at 7 · <b>second new look</b> at 30 (designed separately)</div>
+ <div class="unl" id="U"></div>
+ <div class="sec"><h3>How it shows in standings</h3>
+  <div class="row"><i>1</i><span class="a" style="background:#7a3b22">M</span>Maya R.<span class="s">41</span></div>
+  <div class="row me"><i>2</i><span class="a" style="background:#6b3a22"><span class="ring"></span>P</span><span class="fn">Paul H.</span><span class="s">38</span></div>
+  <div class="row"><i>3</i><span class="a" style="background:#5a3a1a">J</span>Jordan R.<span class="s">27</span></div></div>
+ <div class="sec"><h3>How it shows in comments</h3>
+  <div class="cmt"><span class="a" style="background:#6b3a22"><span class="ring"></span>P</span><div><b class="fn">Paul H.</b><p>That light on the water is unreal.</p></div></div></div>
+ <div class="why"><b>Every reward moves.</b> 14 lights a flame frame around your cover. 60 makes your name flow through the flame colours everywhere it appears. 100 adds a turning flame ring with embers around your picture. 365 adds a "year of votes" plaque in blue, the hottest flame colour, because gold belongs to Championships. In long lists the movement stays slow so a page of names isn't busy, and phones set to reduce motion get the still version.</div>
+</div>
+<script>
+const M=[[7,'Flame look'],[14,'Flame frame on your cover'],[30,'A second new look'],[60,'Name in flowing flame colours'],[100,'Flame ring around your picture'],[365,'Year of votes plaque']];
+function set(d){const W=document.getElementById('W');W.className='wrap '+M.filter(m=>d>=m[0]).map(m=>'r'+m[0]).join(' ');document.getElementById('dv').textContent=d+' days voted';
+ document.getElementById('U').innerHTML=M.map(m=>`<span class="k ${d>=m[0]?'got':''}">${m[0]}</span><span class="${d>=m[0]?'got':''}">${d>=m[0]?'✓ ':''}${m[1]}</span>`).join('');
+ document.querySelectorAll('.days button').forEach(b=>b.classList.toggle('on',+b.dataset.d===d))}
+document.querySelectorAll('.days button').forEach(b=>b.onclick=()=>set(+b.dataset.d));set(365);
+</script></body></html>
