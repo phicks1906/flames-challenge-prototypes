@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your flame — mock</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#080504;color:#FFF4DC;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;min-height:100%}
+.A{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}button{font:inherit;color:inherit;background:none;border:0}
+.mock{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(8,5,4,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,244,220,.08)}
+.mock button{border:1px solid rgba(255,244,220,.25);color:#cfc3b3;font:700 13px 'DM Sans';padding:8px 14px;border-radius:999px}.mock button.on{background:#FFF4DC;color:#140805;border-color:#FFF4DC}
+.note{text-align:center;font:600 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#8d8177;padding:8px 16px 0}
+.wrap{max-width:430px;margin:0 auto;position:relative;min-height:calc(100vh - 90px);padding-bottom:90px}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}@keyframes flow{to{background-position:300% 0}}
+.ring{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from var(--a),#E8271B,#FF7A2E,#FFC629,#FFF4DC,#FFC629,#FF7A2E,#E8271B);animation:spin 4s linear infinite;-webkit-mask:radial-gradient(closest-side,transparent 84%,#000 86%);mask:radial-gradient(closest-side,transparent 84%,#000 86%)}
+.fn{color:transparent!important;background:linear-gradient(90deg,#E8271B,#FF7A2E,#FFC629,#FFF4DC,#FFC629,#FF7A2E,#E8271B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:flow 4s linear infinite}
+/* tray */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;align-items:flex-end;padding:10px 8px calc(env(safe-area-inset-bottom) + 10px);background:#0d0907;border-top:1px solid rgba(255,244,220,.08);max-width:430px;margin:0 auto}
+.tray span{display:flex;flex-direction:column;align-items:center;gap:4px;font:800 9.5px 'DM Sans';letter-spacing:.14em;color:#8d8177}.tray svg{width:24px;height:24px}
+.tray .fl{color:#FFF4DC;position:relative}.tray .fl svg{filter:drop-shadow(0 0 8px rgba(255,122,46,.9));animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.tap{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#FFF4DC;color:#140805;font:800 11px 'DM Sans';padding:5px 9px;border-radius:8px}
+.tap::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#FFF4DC;border-bottom:0}
+/* sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:430px;margin:0 auto;max-height:86vh;overflow:auto;background:linear-gradient(180deg,#1a0f0a,#0c0806 30%);border-radius:24px 24px 0 0;border-top:1px solid rgba(255,122,46,.35);padding:10px 18px calc(env(safe-area-inset-bottom) + 90px);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.sheet.on{transform:none}.grab{width:40px;height:5px;border-radius:5px;background:rgba(255,244,220,.25);margin:0 auto 14px}
+.hdr{display:flex;align-items:center;gap:16px}.big{position:relative;width:86px;height:86px;flex:0 0 auto}
+.big svg{width:86px;height:86px;filter:drop-shadow(0 0 18px rgba(255,122,46,.8));animation:pulse 2.4s ease-in-out infinite}
+.hdr b{display:block;font-size:54px;line-height:.9}.hdr small{font:700 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:#bfa77a}
+.nx{margin:16px 0 6px;font:600 14.5px 'DM Sans';color:#e8dccb}.nx b{color:#FFF4DC}
+.pb{height:8px;border-radius:8px;background:rgba(255,244,220,.1);overflow:hidden}.pb i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#E8271B,#FF7A2E,#FFC629);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.ash{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(8,5,4,.7);border:1px solid rgba(255,255,255,.14);font:600 14px/1.3 'DM Sans'}.ash img{width:40px;height:40px;border-radius:14px;object-fit:cover;border:1px solid #FF7A2E}
+.lad{margin-top:14px}.st{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,244,220,.07)}
+.st .d{flex:0 0 44px;text-align:center}.st .d b{display:block;font-size:24px;line-height:1}.st .d small{font:700 9px 'DM Sans';letter-spacing:.12em;color:#8d8177}
+.st .t{flex:1}.st .t b{display:block;font:700 15px 'DM Sans'}.st .t small{font:600 12px 'DM Sans';color:#a99c8c}
+.st .pv{flex:0 0 64px;height:52px;display:flex;align-items:center;justify-content:center}
+.st.got .d b{color:#FF7A2E}.st.next{background:rgba(255,122,46,.07);border-radius:14px;padding-left:8px;padding-right:8px;border:1px solid rgba(255,122,46,.35)}.st.lock{opacity:.5}
+.chip{font:800 9.5px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}.chip.y{background:#3a1d10;color:#FF7A2E}.chip.n{background:#FF7A2E;color:#140805}
+.av{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 18px Anton;background:#6b3a22;color:#FFF4DC}
+.sw{width:54px;height:40px;border-radius:10px;border:1px solid rgba(255,244,220,.2)}
+.cov{position:relative;width:46px;height:52px;border-radius:0 0 10px 10px;background:url(../bout-assets/dance/salsa.jpg) center/cover;overflow:hidden}.cov::before{content:'';position:absolute;inset:0;padding:2px;border-radius:0 0 10px 10px;background:conic-gradient(from var(--a),#E8271B,#FF7A2E,#FFC629,#FFF4DC,#FFC629,#FF7A2E,#E8271B);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite}
+.plq{width:58px;height:38px;border-radius:8px;background:linear-gradient(135deg,#1b2a3d,#0e1622 55%,#22344a);border:1px solid rgba(142,195,255,.45);display:flex;align-items:center;justify-content:center;font:400 13px Anton;color:#dcebff}
+.dim{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}.dim.on{opacity:1;pointer-events:auto}
+/* others view */
+.sec{padding:16px}.sec h2{font-size:26px;margin:6px 0 4px}.sec p.s{color:#a99c8c;font:600 13px 'DM Sans';margin-bottom:12px}
+.row{position:relative;display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid rgba(255,244,220,.07);font:600 15px 'DM Sans'}.row i{width:18px;color:#F2C14E;font-style:normal;font-weight:800}.row .s{margin-left:auto;font-weight:800;color:#cfc3b3}
+.row .av{width:36px;height:36px;font-size:16px}.tapme{cursor:pointer}
+.pop{position:absolute;left:44px;top:52px;z-index:5;width:250px;padding:12px 14px;border-radius:14px;background:#1d130e;border:1px solid rgba(255,122,46,.45);box-shadow:0 14px 30px rgba(0,0,0,.6);font:600 13.5px/1.4 'DM Sans';display:none}
+.pop.on{display:block;animation:popin .25s ease-out}@keyframes popin{from{opacity:0;transform:translateY(-6px)}}
+.pop b{color:#FFF4DC}.pop .go{display:block;margin-top:10px;width:100%;padding:9px 0;border-radius:10px;background:#FFF4DC;color:#140805;font:800 13px 'DM Sans'}
+.pop::before{content:'';position:absolute;left:18px;top:-6px;width:10px;height:10px;background:#1d130e;border-left:1px solid rgba(255,122,46,.45);border-top:1px solid rgba(255,122,46,.45);transform:rotate(45deg)}
+.hint{margin:14px 6px 0;font:600 12px 'DM Sans';color:#8d8177}
+.yf{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(255,122,46,.14),rgba(255,244,220,.03));border:1px solid rgba(255,122,46,.4);text-align:left}.yf .yt{flex:1}.yf b{display:block;font:800 16px 'DM Sans'}.yf small{display:block;font:600 12.5px 'DM Sans';color:#cfc3b3;margin:2px 0 8px}.yf .pb{display:block;height:6px}.yf .pb i{width:77%;transition:none}.yf .ch{font-size:24px;color:#FF7A2E}
+.pfl{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:16px;background:rgba(255,122,46,.08);border:1px solid rgba(255,122,46,.35)}.pfl div{flex:1}.pfl b{display:block;font:800 15px 'DM Sans'}.pfl small{font:600 12px 'DM Sans';color:#a99c8c}.pfl button{font:800 13px 'DM Sans';color:#FF7A2E}
+.v{display:none}.v.on{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="mock"><button class="on" data-v="a">Your flame</button><button data-v="b">On someone else</button></div>
+<div class="note">Mock · you have 23 days voted · not built</div>
+<div class="wrap">
+ <div class="v on" id="va"><div class="sec"><h2 class="A">You</h2><p class="s">The You tab gets a "Your flame" row near the top. Tap it.</p>
+  <button class="yf" id="fl"><span class="av" style="width:52px;height:52px;font-size:22px"><span class="ring"></span>P</span><span class="yt"><b>Your flame</b><small>23 days voted · 7 to your next reward</small><span class="pb"><i style="width:77%"></i></span></span><span class="ch">›</span></button>
+  <div style="height:260px;margin-top:14px;border-radius:18px;background:rgba(255,244,220,.04);border:1px dashed rgba(255,244,220,.12);display:flex;align-items:center;justify-content:center;color:#6f655c;font:600 13px 'DM Sans'">rest of the You tab</div></div></div>
+ <div class="v" id="vb"><div class="sec"><h2 class="A">Art standings</h2><p class="s">Tap Devon — names and pictures open the profile, as everywhere</p>
+  <div class="row"><i>1</i><span class="av" style="background:#7a3b22">M</span>Maya R.<span class="s">41</span></div>
+  <div class="row tapme" id="dev"><i>2</i><span class="av" style="background:#22406a"><span class="ring"></span>D</span><span class="fn">Devon C.</span><span class="s">38</span>
+   </div>
+  <div class="row"><i>3</i><span class="av" style="background:#5a3a1a">J</span>Jordan R.<span class="s">27</span></div>
+  <div class="row"><i>4</i><span class="av" style="background:#4a2a5a">A</span>Aria K.<span class="s">12</span></div>
+  <div class="hint">Anyone who notices a ring or flame name and opens that profile sees how it was earned.</div></div></div>
+</div>
+<div class="dim" id="dim"></div><div class="dim" id="dim2"></div><div class="sheet" id="pf"><div class="grab"></div>
+ <div style="height:160px;margin:-10px -18px 0;border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(0,0,0,.1),#0c0806),url(../bout-assets/dance/hiphop.jpg) center 30%/cover"></div>
+ <div style="text-align:center;margin-top:-46px"><span class="av" style="display:inline-flex;width:86px;height:86px;font-size:36px;background:#22406a"><span class="ring"></span>D</span><b class="A fn" style="display:block;font-size:34px;margin-top:8px">Devon C.</b><small style="font:700 11px 'DM Sans';letter-spacing:.14em;color:#bfa77a">BLAZE · 3 WINS</small></div>
+ <div class="pfl"><span class="big" style="width:44px;height:44px"><svg viewBox="0 0 24 24" style="width:44px;height:44px"><path fill="url(#g)" d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.6C9.6 9.4 11 10 11 10c-.3-2.6.3-5.4 1-8zm0 20a7 7 0 0 1-7-7c0-3 1.6-5.4 3-7 0 2.4 1.4 4 3 4-1-3 1-6 1-6 3 2 7 5 7 9a7 7 0 0 1-7 7z"/></svg></span><div><b>34 days voted</b><small>Flame ring at 14 · flame-coloured name at 30</small></div><button data-goflame>Yours ›</button></div>
+ <div style="margin-top:14px;color:#6f655c;font:600 13px 'DM Sans';text-align:center">rest of Devon's profile</div></div>
+<div class="sheet" id="sh"><div class="grab"></div>
+ <div class="hdr"><span class="big"><svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8271B"/><stop offset=".5" stop-color="#FF7A2E"/><stop offset="1" stop-color="#FFC629"/></linearGradient></defs><path fill="url(#g)" d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.6C9.6 9.4 11 10 11 10c-.3-2.6.3-5.4 1-8zm0 20a7 7 0 0 1-7-7c0-3 1.6-5.4 3-7 0 2.4 1.4 4 3 4-1-3 1-6 1-6 3 2 7 5 7 9a7 7 0 0 1-7 7z"/></svg></span>
+  <div><b class="A">23</b><small>Days voted · never resets</small></div></div>
+ <div class="nx">7 more days to <b>your name in flame colours</b></div><div class="pb"><i id="pb"></i></div>
+ <div class="ash"><img src="../bout-assets/ash-f-1.jpg" alt="">Every day you vote, your flame earns more. It never goes backwards.</div>
+ <div class="lad">
+  <div class="st got"><div class="d"><b class="A">7</b><small>DAYS</small></div><div class="t"><b>Flame look<span class="chip y">Yours</span></b><small>A new look for the whole app</small></div><div class="pv"><span class="sw" style="background:linear-gradient(135deg,#2a0d06,#E8271B 60%,#FFC629)"></span></div></div>
+  <div class="st got"><div class="d"><b class="A">14</b><small>DAYS</small></div><div class="t"><b>Flame ring<span class="chip y">Yours</span></b><small>Around your picture, seen everywhere</small></div><div class="pv"><span class="av"><span class="ring"></span>P</span></div></div>
+  <div class="st next"><div class="d"><b class="A">30</b><small>DAYS</small></div><div class="t"><b>Name in flame colours<span class="chip n">Next</span></b><small>Everywhere your name appears</small></div><div class="pv"><b class="fn" style="font:800 15px 'DM Sans'">Paul H.</b></div></div>
+  <div class="st lock"><div class="d"><b class="A">60</b><small>DAYS</small></div><div class="t"><b>A second new look</b><small>Designed later</small></div><div class="pv"><span class="sw" style="background:repeating-linear-gradient(45deg,#2a221d 0 6px,#1a1411 6px 12px)"></span></div></div>
+  <div class="st lock"><div class="d"><b class="A">100</b><small>DAYS</small></div><div class="t"><b>Full flame ring + cover frame</b><small>Turning flames and embers</small></div><div class="pv"><span class="cov"></span></div></div>
+  <div class="st lock"><div class="d"><b class="A">365</b><small>DAYS</small></div><div class="t"><b>A year of votes</b><small>Plaque on your profile, mark by your name</small></div><div class="pv"><span class="plq">365</span></div></div>
+ </div></div>
+<div class="tray"><span class="fl"><svg viewBox="0 0 24 24"><path fill="url(#g)" d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.6C9.6 9.4 11 10 11 10c-.3-2.6.3-5.4 1-8zm0 20a7 7 0 0 1-7-7c0-3 1.6-5.4 3-7 0 2.4 1.4 4 3 4-1-3 1-6 1-6 3 2 7 5 7 9a7 7 0 0 1-7 7z"/></svg>ARENA</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>CROWN</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>CREATE</span><span style="color:#FFF4DC"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7z"/></svg>YOU</span></div>
+<script>
+const sh=document.getElementById('sh'),dim=document.getElementById('dim'),pb=document.getElementById('pb');
+const open=()=>{sh.classList.add('on');dim.classList.add('on');pb.style.width='0';setTimeout(()=>pb.style.width=Math.round(23/30*100)+'%',50)},close=()=>{sh.classList.remove('on');dim.classList.remove('on')};
+document.getElementById('fl').onclick=open;dim.onclick=close;const pf=document.getElementById('pf'),d2=document.getElementById('dim2');const pclose=()=>{pf.classList.remove('on');d2.classList.remove('on')};d2.onclick=pclose;
+document.getElementById('dev').onclick=()=>{pf.classList.add('on');d2.classList.add('on')};pf.querySelector('[data-goflame]').onclick=()=>{pclose();setTimeout(open,250)};
+document.querySelectorAll('.mock button').forEach(b=>b.onclick=()=>{close();try{pclose()}catch(e){}document.querySelectorAll('.mock button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v'+b.dataset.v))});
+</script></body></html>
