@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin — two directions (mock)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#080504;color:#FFF4DC;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.A{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+button{font:inherit;color:inherit;background:none;border:0}
+.mock{position:sticky;top:0;z-index:30;display:flex;gap:8px;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(8,5,4,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,244,220,.08)}
+.mock button{border:1px solid rgba(255,244,220,.25);color:#cfc3b3;font:700 13px 'DM Sans';padding:8px 14px;border-radius:999px}.mock button.on{background:#FFF4DC;color:#140805;border-color:#FFF4DC}
+.note{text-align:center;font:600 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#8d8177;padding:10px 16px 0}
+.wrap{max-width:430px;margin:0 auto;padding:12px 16px 60px}
+.hd{display:flex;align-items:center;gap:10px;margin:6px 0 12px}.hd img{width:30px;height:30px}.hd b{font-size:34px;line-height:1}.tag{font:700 10px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#a99c8c;border:1px dashed rgba(255,244,220,.3);padding:3px 8px;border-radius:999px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.tabs span{text-align:center;padding:9px 0;border-radius:999px;border:1px solid rgba(255,244,220,.14);font:700 13px 'DM Sans';color:#d8cdbf}.tabs span.on{background:#FFF4DC;color:#140805;border-color:#FFF4DC}
+h3{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}h3 b{font-size:22px}h3 span{font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#8d8177}
+/* needs-you pills */
+.ny{display:flex;gap:8px;flex-wrap:wrap}.ny span{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(232,39,27,.12);border:1px solid rgba(232,39,27,.55);font:700 13px 'DM Sans'}.ny span i{font:400 20px Anton;font-style:normal;color:#ff6a4d}
+/* arena cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#140d0a center/cover;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.cc::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 45%,rgba(0,0,0,.88))}
+.cc>*{position:relative;z-index:1}.cc .top{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:center}
+.cat{font:800 9.5px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,244,220,.2)}
+.alert{font:800 9.5px 'DM Sans';letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#E8271B;color:#fff}
+.cc .bot{position:absolute;left:10px;right:10px;bottom:10px}.cc .t{font-size:19px;line-height:1.02}
+.trk{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:7px 0 6px}.trk i{height:3px;border-radius:3px;background:rgba(255,244,220,.25)}
+.cc .m{font:600 11.5px 'DM Sans';color:#e8dccb}
+.ent .trk i:nth-child(1){background:#5AA9FF}.vot .trk i:nth-child(-n+2){background:linear-gradient(90deg,#FF7A2E,#E8271B)}.res .trk i{background:#FFC629}
+.cc.bad{outline:2px solid #E8271B;outline-offset:-2px}
+.main{grid-column:1/-1;aspect-ratio:16/9}.main.cc{outline:1.5px solid rgba(233,196,106,.8);outline-offset:-1.5px}.main .t{font-size:26px;color:#F2C14E}.vs{position:absolute;right:12px;bottom:14px;width:54px}
+/* championship race */
+.race{border-radius:16px;border:1px solid rgba(233,196,106,.3);background:linear-gradient(160deg,rgba(233,196,106,.1),rgba(255,244,220,.02));padding:6px 14px}
+.rr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,244,220,.07)}.rr:last-child{border:0}
+.rr b{flex:0 0 92px;font-size:16px}.pod{display:flex;gap:10px;flex:1}.pod div{display:flex;flex-direction:column;align-items:center;font:700 11px 'DM Sans';color:#e8dccb;width:46px}
+.lw{position:relative;width:44px;height:44px}.lw img{position:absolute;inset:-7px;width:58px;height:58px}.lw span{position:absolute;inset:6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 15px Anton;background:#2a1a12;color:#FFF4DC}
+.pod small{color:#bfa77a;font-size:10px}
+.cn{display:flex;align-items:center;gap:10px;margin-top:10px;font:700 13px 'DM Sans';color:#F2C14E}.cn img{width:26px}
+.today{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;border-radius:14px;border:1px solid rgba(255,244,220,.1)}.today div{text-align:center;padding:10px 0}.today b{display:block;font:400 22px Anton}.today span{font:600 11px 'DM Sans';color:#a99c8c}
+/* front office */
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 18px Anton;color:#140805;flex:0 0 auto;position:relative}
+.av .rk{position:absolute;right:-8px;bottom:-8px;width:26px;height:26px}
+.held{border-radius:16px;overflow:hidden;border:1px solid rgba(232,39,27,.5);background:#140d0a;margin-bottom:10px}
+.held .img{aspect-ratio:16/10;background:center/cover;position:relative}.held .img .alert{position:absolute;left:10px;top:10px}
+.held .who{display:flex;align-items:center;gap:10px;padding:12px}.held .who b{display:block;font:700 15px 'DM Sans'}.held .who small{color:#a99c8c;font:600 12px 'DM Sans'}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}.act span{text-align:center;padding:11px 0;border-radius:12px;font:800 14px 'DM Sans'}.ok{background:#FFF4DC;color:#140805}.no{border:1px solid rgba(232,39,27,.6);color:#ff7a5c}
+.bub{margin:0 12px 10px;padding:12px 14px;border-radius:14px 14px 14px 4px;background:#241a15;font:500 14px/1.4 'DM Sans'}
+.new{display:flex;gap:14px;overflow-x:auto;padding:5px 4px 4px}.new div{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 12px 'DM Sans';min-width:56px}.new .av{width:54px;height:54px;box-shadow:0 0 0 2px #080504,0 0 0 4px #5AA9FF}.new small{color:#8d8177;font-weight:600;font-size:10.5px}
+.ppl .p{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,244,220,.07)}.ppl .p b{display:block;font:700 15px 'DM Sans'}.ppl .p small{color:#a99c8c;font:600 12px 'DM Sans'}.ppl .p .n{margin-left:auto;text-align:right;font:400 22px Anton;color:#FF7A2E}.ppl .p .n small{display:block;font:700 10px 'DM Sans';color:#8d8177;letter-spacing:.1em}
+.watch .p .n{color:#ff6a4d;font:800 10px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(232,39,27,.5);border-radius:999px;padding:4px 8px}
+.why{margin:26px 0 0;padding:14px;border-radius:14px;border:1px dashed rgba(255,244,220,.2);font:500 14px/1.5 'DM Sans';color:#bfb3a3}.why b{color:#FFF4DC}
+.v{display:none}.v.on{display:block}
+</style></head><body>
+<div class="mock"><button class="on" data-v="a">1 · Control room</button><button data-v="b">2 · Front office</button></div>
+<div class="note">Mock · sample data · not built</div>
+<div class="wrap">
+<div class="hd"><img src="../bout-assets/crowned-f.png" alt=""><b class="A">Admin</b><span class="tag">Sample data</span></div>
+<div class="tabs"><span class="on">Overview</span><span>Performance</span><span>Review</span><span>Members</span><span>Content</span><span>Switches</span></div>
+
+<!-- A: CONTROL ROOM -->
+<div class="v on" id="va">
+<div class="ny"><span><i>2</i>Held for review</span><span><i>2</i>Reports</span><span><i>1</i>Result overdue</span></div>
+<h3><b class="A">Right now in the Arena</b><span>7 running</span></h3>
+<div class="grid">
+ <div class="cc main vot" style="background-image:url(../bout-assets/s3.jpg)"><div class="top"><span class="cat">Main event · Art</span></div><img class="vs" src="../bout-assets/vs-medallion.png" alt=""><div class="bot"><div class="t A">Paint the sunset</div><div class="trk"><i></i><i></i><i></i></div><div class="m">212 votes · 4 competing · ends 9:00 PM</div></div></div>
+ <div class="cc vot bad" style="background-image:url(../bout-assets/dance/hiphop.jpg)"><div class="top"><span class="cat">Dance</span><span class="alert">1 held</span></div><div class="bot"><div class="t A">Show your best moves</div><div class="trk"><i></i><i></i><i></i></div><div class="m">38 votes · ends Tue</div></div></div>
+ <div class="cc ent" style="background-image:url(../bout-assets/c2.jpg)"><div class="top"><span class="cat">Photography</span></div><div class="bot"><div class="t A">Golden hour portrait</div><div class="trk"><i></i><i></i><i></i></div><div class="m">5 entries · voting opens Mon</div></div></div>
+ <div class="cc res bad" style="background-image:url(../bout-assets/d1.jpg)"><div class="top"><span class="cat">Writing</span><span class="alert">Overdue</span></div><div class="bot"><div class="t A">Six-word story</div><div class="trk"><i></i><i></i><i></i></div><div class="m">Voting ended Dec 15 · no result yet</div></div></div>
+ <div class="cc vot" style="background-image:url(../bout-assets/b2.jpg)"><div class="top"><span class="cat">Sports</span></div><div class="bot"><div class="t A">Trick shot</div><div class="trk"><i></i><i></i><i></i></div><div class="m">17 votes · ends 6:00 PM</div></div></div>
+ <div class="cc ent" style="background-image:url(../bout-assets/b1.jpg)"><div class="top"><span class="cat">Music</span></div><div class="bot"><div class="t A">Hum a hook</div><div class="trk"><i></i><i></i><i></i></div><div class="m">2 entries · open till Wed</div></div></div>
+</div>
+<h3><b class="A">December title race</b><span>11 days left</span></h3>
+<div class="race">
+ <div class="rr"><b class="A">Art</b><div class="pod"><div><span class="lw"><img src="../bout-assets/laurel-gold.webp" alt=""><span style="background:#7a3b22">M</span></span>41</div><div><span class="lw"><img src="../bout-assets/laurel-silver.webp" alt=""><span style="background:#22406a">D</span></span>38</div><div><span class="lw"><img src="../bout-assets/laurel-bronze.webp" alt=""><span style="background:#5a3a1a">J</span></span>27</div></div></div>
+ <div class="rr"><b class="A">Photography</b><div class="pod"><div><span class="lw"><img src="../bout-assets/laurel-gold.webp" alt=""><span style="background:#1f3d5c">N</span></span>33</div><div><span class="lw"><img src="../bout-assets/laurel-silver.webp" alt=""><span style="background:#3b2a1a">S</span></span>30</div><div><span class="lw"><img src="../bout-assets/laurel-bronze.webp" alt=""><span style="background:#4a2a3a">L</span></span>9</div></div></div>
+ <div class="rr"><b class="A">Dance</b><div class="pod"><div><span class="lw"><img src="../bout-assets/laurel-gold.webp" alt=""><span style="background:#5a2a4a">R</span></span>22</div><div style="opacity:.5"><span class="lw"><span style="background:transparent;border:1.5px dashed rgba(233,196,106,.5);color:#bfa77a">?</span></span>Open</div><div style="opacity:.5"><span class="lw"><span style="background:transparent;border:1.5px dashed rgba(233,196,106,.5);color:#bfa77a">?</span></span>Open</div></div></div>
+ <div class="cn"><img src="../bout-assets/crown.png" alt="">Championship Night · Tue, Jan 5 · 8:00 PM ET</div>
+</div>
+<h3><b class="A">Today</b><span>Last 24 hours</span></h3>
+<div class="today"><div><b>49</b><span>Votes</span></div><div><b>5</b><span>Entries</span></div><div><b>0</b><span>Joined</span></div><div><b>27</b><span>Active</span></div></div>
+<div class="why"><b>The idea:</b> admin looks like the Arena. Every running challenge is a card with its own picture, stage track and heat colour; a red edge means it needs you. The title race uses the real laurels. Numbers stay small; the charts live on Performance.</div>
+</div>
+
+<!-- B: FRONT OFFICE -->
+<div class="v" id="vb">
+<h3 style="margin-top:4px"><b class="A">Needs you</b><span>4 waiting</span></h3>
+<div class="held"><div class="img" style="background-image:url(../bout-assets/dance/salsa.jpg)"><span class="alert">Possible weapon · 62%</span></div>
+ <div class="who"><span class="av" style="background:#c98257">R</span><div><b>Ruby K.</b><small>Entry in Show your best moves · 2h ago</small></div></div>
+ <div class="act"><span class="ok">Approve</span><span class="no">Reject</span></div></div>
+<div class="held"><div class="who"><span class="av" style="background:#9aa1ab">T</span><div><b>Tara S.</b><small>Comment reported by Nina P. · Rude or unkind</small></div></div>
+ <div class="bub">“Sample comment. This one was reported.”</div>
+ <div class="act"><span class="ok">Keep it</span><span class="no">Remove it</span></div></div>
+<h3><b class="A">New this week</b><span>5 joined</span></h3>
+<div class="new"><div><span class="av" style="background:#d9925f">V</span>Vic G.<small>2h ago</small></div><div><span class="av" style="background:#8ec3ff">N</span>Nell S.<small>Yesterday</small></div><div><span class="av" style="background:#f2c14e">H</span>Hugo D.<small>Tue</small></div><div><span class="av" style="background:#e3a171">P</span>Pia F.<small>Mon</small></div><div><span class="av" style="background:#b9862a">O</span>Owen L.<small>Sun</small></div></div>
+<h3><b class="A">Most active this week</b><span>Votes · entries · wins</span></h3>
+<div class="ppl">
+ <div class="p"><span class="av" style="background:#d97a50">M<img class="rk" src="../bout-assets/rank-inferno.png" alt=""></span><div><b>Maya R.</b><small>31 votes · 4 entries · 2 wins</small></div><div class="n">37<small>ACTIONS</small></div></div>
+ <div class="p"><span class="av" style="background:#5a8ed9">D<img class="rk" src="../bout-assets/rank-blaze.png" alt=""></span><div><b>Devon C.</b><small>22 votes · 3 entries · 1 win</small></div><div class="n">26<small>ACTIONS</small></div></div>
+ <div class="p"><span class="av" style="background:#e3c06a">J<img class="rk" src="../bout-assets/rank-spark.png" alt=""></span><div><b>Jordan R.</b><small>19 votes · 2 entries</small></div><div class="n">21<small>ACTIONS</small></div></div>
+</div>
+<h3><b class="A">Watch list</b><span>Reported or suspended</span></h3>
+<div class="ppl watch">
+ <div class="p"><span class="av" style="background:#6f655c">T</span><div><b>Ty M.</b><small>Suspended Dec 14 · 2 reports</small></div><div class="n">Suspended</div></div>
+ <div class="p"><span class="av" style="background:#9aa1ab">T</span><div><b>Tara S.</b><small>1 open report</small></div><div class="n">Reported</div></div>
+</div>
+<h3><b class="A">Today</b><span>Last 24 hours</span></h3>
+<div class="today"><div><b>49</b><span>Votes</span></div><div><b>5</b><span>Entries</span></div><div><b>0</b><span>Joined</span></div><div><b>27</b><span>Active</span></div></div>
+<div class="why"><b>The idea:</b> admin is about people. What needs you shows the actual picture or words with the member's face, and you act right there. Then who's new, who's most active (with rank insignia) and who to keep an eye on. Challenges and numbers come second.</div>
+</div>
+</div>
+<script>document.querySelectorAll('.mock button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mock button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v'+b.dataset.v));scrollTo(0,0)})</script>
+</body></html>
