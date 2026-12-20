@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Main button — options (mock)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#080504;color:#FFF4DC;font-family:'DM Sans',sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 18px 60px}
+h1{font:400 26px Anton;text-transform:uppercase;margin-bottom:4px}p.s{color:#a99c8c;font:600 13px 'DM Sans';margin-bottom:6px}
+.opt{margin-top:26px;padding:18px 16px 22px;border-radius:18px;background:linear-gradient(180deg,#1a1210,#0d0907);border:1px solid rgba(255,244,220,.08)}
+.opt h2{font:800 12px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:#FF7A2E;margin-bottom:4px}.opt .d{font:600 13px/1.4 'DM Sans';color:#bfb3a3;margin-bottom:16px}
+.btn{position:relative;display:block;width:calc(100% - 14px);margin:0 auto 18px;padding:16px 20px 15px;border:0;border-radius:5px;background:#f7f2ea;color:#140805;font:400 23px Anton;letter-spacing:.05em;text-transform:uppercase;transform:skewX(-9deg);box-shadow:7px 7px 0 #FF7A2E;transition:transform .09s,box-shadow .09s;overflow:hidden;cursor:pointer}
+.btn em{font-style:normal;opacity:.55}.btn:last-child{margin-bottom:0}
+/* B: bevel */
+.b .btn{background:linear-gradient(180deg,#fffaf0 0%,#f7f0e2 55%,#ecdfc8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(150,90,40,.28),inset 0 0 0 1px rgba(150,90,40,.12),7px 7px 0 #FF7A2E}
+/* C: bevel + flame edge */
+.c .btn{background:linear-gradient(180deg,#fffaf0 0%,#f7f0e2 55%,#ecdfc8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(150,90,40,.28),inset 0 0 0 1px rgba(150,90,40,.12)}
+.c .btn::before{content:'';position:absolute;inset:0;z-index:-1}
+.c .wrap{position:relative;width:calc(100% - 14px);margin:0 auto 18px}.c .wrap:last-child{margin-bottom:0}
+.c .wrap::before{content:'';position:absolute;left:7px;top:7px;right:-7px;bottom:-7px;border-radius:5px;transform:skewX(-9deg);background:linear-gradient(90deg,#E8271B,#FF7A2E 45%,#FFC629);filter:drop-shadow(0 6px 14px rgba(255,100,30,.35))}
+.c .wrap .btn{width:100%;margin:0}
+/* D: bevel + flame edge + press + sweep */
+.d2 .wrap{position:relative;width:calc(100% - 14px);margin:0 auto 18px}.d2 .wrap:last-child{margin-bottom:0}
+.d2 .wrap::before{content:'';position:absolute;left:7px;top:7px;right:-7px;bottom:-7px;border-radius:5px;transform:skewX(-9deg);background:linear-gradient(90deg,#E8271B,#FF7A2E 45%,#FFC629);filter:drop-shadow(0 6px 14px rgba(255,100,30,.35))}
+.d2 .btn{width:100%;margin:0;background:linear-gradient(180deg,#fffaf0 0%,#f7f0e2 55%,#ecdfc8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(150,90,40,.28),inset 0 0 0 1px rgba(150,90,40,.12)}
+.d2 .btn.go::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,200,120,.55) 50%,transparent 65%);background-size:300% 100%;animation:sw 4.5s ease-in-out infinite}
+@keyframes sw{0%{background-position:130% 0}55%,100%{background-position:-40% 0}}
+.d2 .btn:active,.d2 .btn.pr{transform:skewX(-9deg) translate(5px,5px)}
+.tip{display:block;text-align:center;margin-top:10px;font:700 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#8d8177}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<h1>Main button</h1><p class="s">Mock · tap any button to feel the press. Same buttons in every look.</p>
+<div class="opt"><h2>Now</h2><div class="d">Flat cream slab with a solid orange offset.</div>
+<button class="btn"><em>You voted ·</em> See standings</button><button class="btn">Start a challenge</button></div>
+<div class="opt b"><h2>A · Bevel</h2><div class="d">A light top edge and a soft darker bottom edge, so it reads as a raised piece instead of a flat sticker.</div>
+<button class="btn"><em>You voted ·</em> See standings</button><button class="btn">Start a challenge</button></div>
+<div class="opt c"><h2>B · Bevel + flame edge</h2><div class="d">The offset under the button runs red → orange → yellow with a soft glow, like the button sits on fire.</div>
+<div class="wrap"><button class="btn"><em>You voted ·</em> See standings</button></div><div class="wrap"><button class="btn">Start a challenge</button></div></div>
+<div class="opt d2"><h2>C · B + press + light sweep</h2><div class="d">Tapping pushes the button down onto its flame edge. A slow light passes over it only when it's something you haven't done yet ("Start a challenge", "Watch &amp; vote"), not on "You voted".</div>
+<div class="wrap"><button class="btn"><em>You voted ·</em> See standings</button></div><div class="wrap"><button class="btn go">Start a challenge</button></div><span class="tip">Recommended</span></div>
+<script>document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointerdown',()=>b.classList.add('pr'));['pointerup','pointerleave'].forEach(e=>b.addEventListener(e,()=>b.classList.remove('pr')))})</script>
+</body></html>
